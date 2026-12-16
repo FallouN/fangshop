@@ -1,0 +1,415 @@
+{
+  "season": {
+    "id": "s01",
+    "slug": "saison-01",
+    "title": "Nell Fang",
+    "subtitle": "Saison 0, Nell Fang",
+    "tagline": "L’ordre et la numérotation des collections suivent le dossier atelier Saison 0, Nell Fang.",
+    "sourceRoot": "SAISON 1  neel fang",
+    "chapterOrder": [
+      "tambali",
+      "passage",
+      "exposition",
+      "feu",
+      "ge-am",
+      "racine",
+      "mbougir"
+    ]
+  },
+  "chapters": [
+    {
+      "order": 1,
+      "id": "tambali",
+      "slug": "tambali",
+      "index": "01",
+      "name": "Tambali",
+      "sourceFolder": "CHAPITRE 1 TAMBALI",
+      "characters": [
+        {
+          "id": "tambali-jant",
+          "slug": "jant",
+          "name": "Jant",
+          "sourceFolder": "JANT",
+          "cover": "collection/s01/tambali/personnages/jant/produit-09.jpg",
+          "images": [
+            "collection/s01/tambali/personnages/jant/produit-09.jpg",
+            "collection/s01/tambali/personnages/jant/produit-02.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "tambali-fod",
+          "slug": "fod",
+          "name": "Fod",
+          "sourceFolder": "FOD",
+          "cover": "collection/s01/tambali/personnages/fod/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/fod/produit-01.png",
+            "collection/s01/tambali/personnages/fod/produit-02.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "tambali-mossane",
+          "slug": "mossane",
+          "name": "Mossane",
+          "sourceFolder": "MOSSANE",
+          "cover": "collection/s01/tambali/personnages/mossane/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/mossane/produit-01.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "tambali-gue-am",
+          "slug": "gue-am",
+          "name": "Gé Am",
+          "sourceFolder": "Gue Am",
+          "cover": "collection/s01/tambali/personnages/gue-am/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/gue-am/produit-01.png",
+            "collection/s01/tambali/personnages/gue-am/produit-02.png",
+            "collection/s01/tambali/personnages/gue-am/produit-03.png"
+          ],
+          "productCount": 3
+        },
+        {
+          "id": "tambali-diaak",
+          "slug": "diaak",
+          "name": "Diaak",
+          "sourceFolder": "DIAAK",
+          "cover": "collection/s01/tambali/personnages/diaak/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/diaak/produit-01.png",
+            "collection/s01/tambali/personnages/diaak/produit-02.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "tambali-racine",
+          "slug": "racine",
+          "name": "Racine",
+          "sourceFolder": "RACINE",
+          "cover": "collection/s01/tambali/personnages/racine/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/racine/produit-01.png",
+            "collection/s01/tambali/personnages/racine/produit-02.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "tambali-sukox",
+          "slug": "sukox",
+          "name": "Sukoh",
+          "sourceFolder": "SUKOH",
+          "cover": "collection/s01/tambali/personnages/sukox/produit-01.png",
+          "images": [
+            "collection/s01/tambali/personnages/sukox/produit-01.png"
+          ],
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "passage",
+      "slug": "passage",
+      "index": "02",
+      "name": "Miik fi djaalan",
+      "sourceFolder": "Chap2 MIK  fi djaalan",
+      "characters": [
+        {
+          "id": "passage-miik",
+          "slug": "miik",
+          "name": "Miik",
+          "sourceFolder": "MIIK",
+          "cover": "collection/s01/passage/personnages/miik/produit-01.png",
+          "images": [
+            "collection/s01/passage/personnages/miik/produit-01.png",
+            "collection/s01/passage/personnages/miik/produit-02.png",
+            "collection/s01/passage/personnages/miik/produit-03.png",
+            "collection/s01/passage/personnages/miik/produit-04.png"
+          ],
+          "productCount": 4
+        },
+        {
+          "id": "passage-gue-am",
+          "slug": "gue-am",
+          "name": "Gé Am",
+          "sourceFolder": "Gue Am",
+          "cover": "collection/s01/passage/personnages/gue-am/produit-04.png",
+          "images": [
+            "collection/s01/passage/personnages/gue-am/produit-04.png",
+            "collection/s01/passage/personnages/gue-am/produit-05.png",
+            "collection/s01/passage/personnages/gue-am/produit-06.png",
+            "collection/s01/passage/personnages/gue-am/produit-07.png"
+          ],
+          "productCount": 4
+        },
+        {
+          "id": "passage-jant",
+          "slug": "jant",
+          "name": "Jant",
+          "sourceFolder": "JANT",
+          "cover": "collection/s01/passage/personnages/jant/produit-03.png",
+          "images": [
+            "collection/s01/passage/personnages/jant/produit-03.png",
+            "collection/s01/passage/personnages/jant/produit-04.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "passage-djalann",
+          "slug": "djalann",
+          "name": "Djaalan",
+          "sourceFolder": "DJAALAN",
+          "cover": "collection/s01/passage/personnages/djalann/produit-01.png",
+          "images": [
+            "collection/s01/passage/personnages/djalann/produit-01.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "passage-racine",
+          "slug": "racine",
+          "name": "Racine",
+          "sourceFolder": "RACINE",
+          "cover": "collection/s01/passage/personnages/racine/produit-03.png",
+          "images": [
+            "collection/s01/passage/personnages/racine/produit-03.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "passage-fod",
+          "slug": "fod",
+          "name": "Fod",
+          "sourceFolder": "FOD",
+          "cover": "collection/s01/passage/personnages/fod/produit-02.png",
+          "images": [
+            "collection/s01/passage/personnages/fod/produit-02.png"
+          ],
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "exposition",
+      "slug": "exposition",
+      "index": "03",
+      "name": "Ohaso a roka",
+      "sourceFolder": "Ohaso a roka",
+      "characters": [
+        {
+          "id": "exposition-jant",
+          "slug": "jant",
+          "name": "Jant",
+          "sourceFolder": "JANT",
+          "cover": "collection/s01/exposition/personnages/jant/produit-05.png",
+          "images": [
+            "collection/s01/exposition/personnages/jant/produit-05.png",
+            "collection/s01/exposition/personnages/jant/produit-07.png",
+            "collection/s01/exposition/personnages/jant/produit-08.png"
+          ],
+          "productCount": 3
+        },
+        {
+          "id": "exposition-gue-am",
+          "slug": "gue-am",
+          "name": "Gé Am",
+          "sourceFolder": "Gue Am",
+          "cover": "collection/s01/exposition/personnages/gue-am/produit-08.png",
+          "images": [
+            "collection/s01/exposition/personnages/gue-am/produit-08.png",
+            "collection/s01/exposition/personnages/gue-am/produit-11.png",
+            "collection/s01/exposition/personnages/gue-am/produit-12.png"
+          ],
+          "productCount": 3
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "feu",
+      "slug": "feu",
+      "index": "04",
+      "name": "Panda fi yaranka",
+      "sourceFolder": "Panda fi yaranka",
+      "characters": [
+        {
+          "id": "feu-yaranka",
+          "slug": "yaranka",
+          "name": "Yaranka",
+          "sourceFolder": "YARANKA",
+          "cover": "collection/s01/feu/personnages/yaranka/produit-01.png",
+          "images": [
+            "collection/s01/feu/personnages/yaranka/produit-01.png",
+            "collection/s01/feu/personnages/yaranka/produit-02.png"
+          ],
+          "productCount": 2
+        },
+        {
+          "id": "feu-jant",
+          "slug": "jant",
+          "name": "Jant",
+          "sourceFolder": "JANT",
+          "cover": "collection/s01/feu/personnages/jant/produit-08.png",
+          "images": [
+            "collection/s01/feu/personnages/jant/produit-08.png",
+            "collection/s01/feu/personnages/jant/produit-09.png",
+            "collection/s01/feu/personnages/jant/produit-10.png"
+          ],
+          "productCount": 3
+        },
+        {
+          "id": "feu-panda",
+          "slug": "panda",
+          "name": "Panda",
+          "sourceFolder": "PANDA",
+          "cover": "collection/s01/feu/personnages/panda/produit-11.png",
+          "images": [
+            "collection/s01/feu/personnages/panda/produit-11.png"
+          ],
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "ge-am",
+      "slug": "ge-am",
+      "index": "05",
+      "name": "Gé Am",
+      "sourceFolder": "5 GUE AM",
+      "characters": [
+        {
+          "id": "ge-am-panda",
+          "slug": "panda",
+          "name": "Panda",
+          "sourceFolder": "PANDA",
+          "cover": "collection/s01/ge-am/personnages/panda/produit-01.png",
+          "images": [
+            "collection/s01/ge-am/personnages/panda/produit-01.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "ge-am-gue-am",
+          "slug": "gue-am",
+          "name": "Gé Am",
+          "sourceFolder": "Gue Am",
+          "cover": "collection/s01/ge-am/personnages/gue-am/produit-12.png",
+          "images": [
+            "collection/s01/ge-am/personnages/gue-am/produit-12.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-13.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-14.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-15.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-16.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-17.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-18.png",
+            "collection/s01/ge-am/personnages/gue-am/produit-19.png"
+          ],
+          "productCount": 8
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "racine",
+      "slug": "racine",
+      "index": "06",
+      "name": "Racine a wata",
+      "sourceFolder": "6 RACINE",
+      "characters": [
+        {
+          "id": "racine-racine",
+          "slug": "racine",
+          "name": "Racine",
+          "sourceFolder": "RACINE",
+          "cover": "collection/s01/racine/personnages/racine/produit-04.png",
+          "images": [
+            "collection/s01/racine/personnages/racine/produit-04.png",
+            "collection/s01/racine/personnages/racine/produit-05.png",
+            "collection/s01/racine/personnages/racine/produit-06.png",
+            "collection/s01/racine/personnages/racine/produit-07.png",
+            "collection/s01/racine/personnages/racine/produit-08.png"
+          ],
+          "productCount": 5
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "mbougir",
+      "slug": "mbougir",
+      "index": "07",
+      "name": "Mbougirr",
+      "sourceFolder": "Mbougirr",
+      "characters": [
+        {
+          "id": "mbougir-djalann",
+          "slug": "djalann",
+          "name": "Djaalan",
+          "sourceFolder": "DJAALAN",
+          "cover": "collection/s01/mbougir/personnages/djalann/produit-02.png",
+          "images": [
+            "collection/s01/mbougir/personnages/djalann/produit-02.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "mbougir-fod",
+          "slug": "fod",
+          "name": "Fod",
+          "sourceFolder": "FOD",
+          "cover": "collection/s01/mbougir/personnages/fod/produit-03.png",
+          "images": [
+            "collection/s01/mbougir/personnages/fod/produit-03.png",
+            "collection/s01/mbougir/personnages/fod/produit-04.png",
+            "collection/s01/mbougir/personnages/fod/produit-05.png"
+          ],
+          "productCount": 3
+        },
+        {
+          "id": "mbougir-gue-am",
+          "slug": "gue-am",
+          "name": "Gé Am",
+          "sourceFolder": "GUE AM",
+          "cover": "collection/s01/mbougir/personnages/gue-am/produit-20.png",
+          "images": [
+            "collection/s01/mbougir/personnages/gue-am/produit-20.png",
+            "collection/s01/mbougir/personnages/gue-am/produit-21.png",
+            "collection/s01/mbougir/personnages/gue-am/produit-22.png",
+            "collection/s01/mbougir/personnages/gue-am/produit-23.png"
+          ],
+          "productCount": 4
+        },
+        {
+          "id": "mbougir-jant",
+          "slug": "jant",
+          "name": "Jant",
+          "sourceFolder": "JANT",
+          "cover": "collection/s01/mbougir/personnages/jant/produit-11.png",
+          "images": [
+            "collection/s01/mbougir/personnages/jant/produit-11.png"
+          ],
+          "productCount": 1
+        },
+        {
+          "id": "mbougir-mossane",
+          "slug": "mossane",
+          "name": "Mossane",
+          "sourceFolder": "MOSSANE",
+          "cover": "collection/s01/mbougir/personnages/mossane/produit-02.png",
+          "images": [
+            "collection/s01/mbougir/personnages/mossane/produit-02.png",
+            "collection/s01/mbougir/personnages/mossane/produit-03.png"
+          ],
+          "productCount": 2
+        }
+      ]
+    }
+  ],
+  "syncedAt": "2026-06-09T03:29:06.306Z"
+}

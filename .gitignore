@@ -1,0 +1,34 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.local
+.env.*.local
+.vite
+coverage
+.next
+.claude
+.review
+.cursor/
+
+# Assets sources locaux (trop volumineux pour Git)
+COLLECTION 1 NEEL FANG TE DUNDU/
+Ohasso-Regular 2.ttf
+# Sous-projet atelier (repo Git séparé)
+fang-atelier/
+
+# Données prod — jamais versionner (backups hors repo)
+data/
+cms-media/
+
+# Backups data/
+backups/
+
+# Backups générés par scripts/test-runner.mjs
+data.testbackup-*/
+src/content/siteOverrides.json.testbackup-*
+
+# Fichiers de référence temporaires (debug)
+ref-boutique.css
+ref-boutique.js

@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npx vite build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/((?!api/|assets/|fonts/|collection/|chapters/|video/|audio/|recognition/|logo/).*)", "destination": "/index.html" }
+  ]
+}

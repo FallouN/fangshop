@@ -1,0 +1,212 @@
+{
+  "tambali": {
+    "jant": {
+      "cover": "collection/s01/tambali/personnages/jant/produit-09.jpg",
+      "images": [
+        "collection/s01/tambali/personnages/jant/produit-09.jpg",
+        "collection/s01/tambali/personnages/jant/produit-02.png"
+      ]
+    },
+    "fod": {
+      "cover": "collection/s01/tambali/personnages/fod/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/fod/produit-01.png",
+        "collection/s01/tambali/personnages/fod/produit-02.png"
+      ]
+    },
+    "mossane": {
+      "cover": "collection/s01/tambali/personnages/mossane/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/mossane/produit-01.png"
+      ]
+    },
+    "gue-am": {
+      "cover": "collection/s01/tambali/personnages/gue-am/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/gue-am/produit-01.png",
+        "collection/s01/tambali/personnages/gue-am/produit-02.png",
+        "collection/s01/tambali/personnages/gue-am/produit-03.png"
+      ]
+    },
+    "diaak": {
+      "cover": "collection/s01/tambali/personnages/diaak/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/diaak/produit-01.png",
+        "collection/s01/tambali/personnages/diaak/produit-02.png"
+      ]
+    },
+    "racine": {
+      "cover": "collection/s01/tambali/personnages/racine/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/racine/produit-01.png",
+        "collection/s01/tambali/personnages/racine/produit-02.png"
+      ]
+    },
+    "sukox": {
+      "cover": "collection/s01/tambali/personnages/sukox/produit-01.png",
+      "images": [
+        "collection/s01/tambali/personnages/sukox/produit-01.png"
+      ]
+    }
+  },
+  "passage": {
+    "miik": {
+      "cover": "collection/s01/passage/personnages/miik/produit-01.png",
+      "images": [
+        "collection/s01/passage/personnages/miik/produit-01.png",
+        "collection/s01/passage/personnages/miik/produit-02.png",
+        "collection/s01/passage/personnages/miik/produit-03.png",
+        "collection/s01/passage/personnages/miik/produit-04.png"
+      ]
+    },
+    "gue-am": {
+      "cover": "collection/s01/passage/personnages/gue-am/produit-04.png",
+      "images": [
+        "collection/s01/passage/personnages/gue-am/produit-04.png",
+        "collection/s01/passage/personnages/gue-am/produit-05.png",
+        "collection/s01/passage/personnages/gue-am/produit-06.png",
+        "collection/s01/passage/personnages/gue-am/produit-07.png"
+      ]
+    },
+    "jant": {
+      "cover": "collection/s01/passage/personnages/jant/produit-03.png",
+      "images": [
+        "collection/s01/passage/personnages/jant/produit-03.png",
+        "collection/s01/passage/personnages/jant/produit-04.png"
+      ]
+    },
+    "djalann": {
+      "cover": "collection/s01/passage/personnages/djalann/produit-01.png",
+      "images": [
+        "collection/s01/passage/personnages/djalann/produit-01.png"
+      ]
+    },
+    "racine": {
+      "cover": "collection/s01/passage/personnages/racine/produit-03.png",
+      "images": [
+        "collection/s01/passage/personnages/racine/produit-03.png"
+      ]
+    },
+    "fod": {
+      "cover": "collection/s01/passage/personnages/fod/produit-02.png",
+      "images": [
+        "collection/s01/passage/personnages/fod/produit-02.png"
+      ]
+    }
+  },
+  "exposition": {
+    "jant": {
+      "cover": "collection/s01/exposition/personnages/jant/produit-05.png",
+      "images": [
+        "collection/s01/exposition/personnages/jant/produit-05.png",
+        "collection/s01/exposition/personnages/jant/produit-06.png",
+        "collection/s01/exposition/personnages/jant/produit-07.png",
+        "collection/s01/exposition/personnages/jant/produit-08.png"
+      ]
+    },
+    "gue-am": {
+      "cover": "collection/s01/exposition/personnages/gue-am/produit-08.png",
+      "images": [
+        "collection/s01/exposition/personnages/gue-am/produit-08.png",
+        "collection/s01/exposition/personnages/gue-am/produit-09.png",
+        "collection/s01/exposition/personnages/gue-am/produit-10.png",
+        "collection/s01/exposition/personnages/gue-am/produit-11.png",
+        "collection/s01/exposition/personnages/gue-am/produit-12.png"
+      ]
+    }
+  },
+  "feu": {
+    "yaranka": {
+      "cover": "collection/s01/feu/personnages/yaranka/produit-01.png",
+      "images": [
+        "collection/s01/feu/personnages/yaranka/produit-01.png",
+        "collection/s01/feu/personnages/yaranka/produit-02.png"
+      ]
+    },
+    "jant": {
+      "cover": "collection/s01/feu/personnages/jant/produit-08.png",
+      "images": [
+        "collection/s01/feu/personnages/jant/produit-08.png",
+        "collection/s01/feu/personnages/jant/produit-09.png",
+        "collection/s01/feu/personnages/jant/produit-10.png"
+      ]
+    },
+    "panda": {
+      "cover": "collection/s01/feu/personnages/panda/produit-11.png",
+      "images": [
+        "collection/s01/feu/personnages/panda/produit-11.png"
+      ]
+    }
+  },
+  "ge-am": {
+    "panda": {
+      "cover": "collection/s01/ge-am/personnages/panda/produit-01.png",
+      "images": [
+        "collection/s01/ge-am/personnages/panda/produit-01.png"
+      ]
+    },
+    "gue-am": {
+      "cover": "collection/s01/ge-am/personnages/gue-am/produit-12.png",
+      "images": [
+        "collection/s01/ge-am/personnages/gue-am/produit-12.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-13.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-14.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-15.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-16.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-17.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-18.png",
+        "collection/s01/ge-am/personnages/gue-am/produit-19.png"
+      ]
+    }
+  },
+  "racine": {
+    "racine": {
+      "cover": "collection/s01/racine/personnages/racine/produit-04.png",
+      "images": [
+        "collection/s01/racine/personnages/racine/produit-04.png",
+        "collection/s01/racine/personnages/racine/produit-05.png",
+        "collection/s01/racine/personnages/racine/produit-06.png",
+        "collection/s01/racine/personnages/racine/produit-07.png",
+        "collection/s01/racine/personnages/racine/produit-08.png"
+      ]
+    }
+  },
+  "mbougir": {
+    "gue-am": {
+      "cover": "collection/s01/mbougir/personnages/gue-am/produit-20.png",
+      "images": [
+        "collection/s01/mbougir/personnages/gue-am/produit-20.png",
+        "collection/s01/mbougir/personnages/gue-am/produit-21.png",
+        "collection/s01/mbougir/personnages/gue-am/produit-22.png",
+        "collection/s01/mbougir/personnages/gue-am/produit-23.png"
+      ]
+    },
+    "fod": {
+      "cover": "collection/s01/mbougir/personnages/fod/produit-03.png",
+      "images": [
+        "collection/s01/mbougir/personnages/fod/produit-03.png",
+        "collection/s01/mbougir/personnages/fod/produit-04.png",
+        "collection/s01/mbougir/personnages/fod/produit-05.png"
+      ]
+    },
+    "mossane": {
+      "cover": "collection/s01/mbougir/personnages/mossane/produit-02.png",
+      "images": [
+        "collection/s01/mbougir/personnages/mossane/produit-02.png",
+        "collection/s01/mbougir/personnages/mossane/produit-03.png"
+      ]
+    },
+    "jant": {
+      "cover": "collection/s01/mbougir/personnages/jant/produit-11.png",
+      "images": [
+        "collection/s01/mbougir/personnages/jant/produit-11.png"
+      ]
+    },
+    "djalann": {
+      "cover": "collection/s01/mbougir/personnages/djalann/produit-02.png",
+      "images": [
+        "collection/s01/mbougir/personnages/djalann/produit-02.png"
+      ]
+    }
+  }
+}
