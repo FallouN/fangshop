@@ -4,7 +4,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getArchetypeRoster } from "@/content/characterArchetypeRoster";
 import { publicUrl } from "@/lib/publicUrl";
 import { GlossedTerm } from "@/components/ui/GlossedTerm";
-import { CharacterTurntable } from "@/components/collection/CharacterTurntable";
+import { ArchetypeModel } from "@/components/collection/ArchetypeModel";
 const roster = getArchetypeRoster();
 
 function slotOffset(index: number, selected: number, count: number): number {
@@ -82,7 +82,7 @@ export function CharacterRosterSection() {
     if (reduced || autoPaused || count < 2) return;
     const id = window.setInterval(() => {
       setSelected((current) => (current + 1) % count);
-    }, 3000);
+    }, 7000);
     return () => window.clearInterval(id);
   }, [autoPaused, count, reduced]);
 
@@ -224,10 +224,10 @@ export function CharacterRosterSection() {
                           className={`archetype-screen__figure-model-stage${isCenter ? " is-center" : ""}`}
                         >
                           {isCenter ? (
-                            <CharacterTurntable
+                            <ArchetypeModel
                               key={entry.clipId}
-                              framePath={entry.framePath}
-                              frameCount={entry.frameCount}
+                              modelPath={entry.modelPath}
+                              coverPath={entry.coverPath}
                               name={entry.name}
                               className="archetype-screen__figure-model"
                             />
@@ -341,15 +341,16 @@ export function CharacterRosterSection() {
             </ul>
           ) : null}
 
-          <Link
-            className="archetype-screen__cta"
-            to={`/collection/${active.chapterSlug}/${active.characterSlug}`}
-          >
-            <span>Découvrir son univers</span>
-            <span className="archetype-screen__cta-arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
+          {active.chapterSlug ? (
+            <Link
+              className="archetype-screen__cta"
+              to={`/collection/${active.chapterSlug}/${active.characterSlug}`}
+            >
+              <span>Voir ses pièces, chapitre {active.chapterName}</span>
+            </Link>
+          ) : (
+            <p className="archetype-screen__cta archetype-screen__cta--soon">Arrive en saison 1</p>
+          )}
         </aside>
       </div>
     </section>

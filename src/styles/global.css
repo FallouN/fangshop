@@ -12601,3 +12601,80 @@ h2 .manifest__gloss:focus-within .glossed-term__hint {
 
 /* Pas de coupure de mot avec trait d'union dans les fiches */
 .archetype-screen__attr-value, .archetype-screen p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Archétypes en 3D (modèles .glb), plus grands, comme sur FANG Univers */
+.archetype-screen__stage {
+  min-height: clamp(560px, 74vh, 820px);
+}
+.archetype-screen__figure.is-center .archetype-screen__figure-body {
+  height: clamp(440px, 58vh, 640px);
+}
+.archetype-screen__figure-body {
+  height: clamp(280px, 40vh, 420px);
+}
+.archetype-model {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.archetype-screen__figure.is-center .archetype-model.archetype-screen__figure-model {
+  width: clamp(300px, 30vw, 440px);
+  height: clamp(440px, 58vh, 640px);
+  max-height: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+.archetype-model__cover {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: opacity 0.4s ease;
+  -webkit-user-drag: none;
+}
+.archetype-screen__figure.is-center .archetype-model__cover {
+  height: 100%;
+}
+.archetype-model__canvas {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  touch-action: pan-y;
+}
+.archetype-model.is-ready .archetype-model__canvas {
+  opacity: 1;
+}
+.archetype-model.is-ready .archetype-model__cover {
+  opacity: 0;
+}
+.archetype-screen__figure:not(.is-center) .archetype-screen__figure-model {
+  max-width: clamp(160px, 18vw, 250px);
+}
+.archetype-screen__thumb img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.archetype-screen__cta--soon {
+  opacity: 0.7;
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .archetype-screen__stage { min-height: 480px; }
+  .archetype-screen__figure.is-center .archetype-screen__figure-body,
+  .archetype-screen__figure.is-center .archetype-model.archetype-screen__figure-model {
+    height: clamp(420px, 60vh, 560px);
+  }
+  .archetype-screen__figure.is-center .archetype-model.archetype-screen__figure-model {
+    width: min(80vw, 420px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archetype-model__canvas, .archetype-model__cover { transition: none; }
+}
+.archetype-screen__panel p, .archetype-screen__attr-value { text-align: left; }
+@media (max-width: 640px) {
+  .three-toggle { right: auto; left: var(--space-md); }
+}

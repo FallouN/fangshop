@@ -1,26 +1,27 @@
 import { collectionChapters } from "@/content/collectionCatalog";
 import { getCharacterProfile } from "@/content/characterProfiles";
 
-/** Rendu 3D turntable — dossier sous public/collection/s01/_3d-renders/ */
+/** Modèle 3D d'un archétype : .glb allégé dans public/models/, image fixe dans public/models/covers/ */
 export type Character3DClip = {
   /** Slug archétype (characterProfiles + atelier) */
   characterSlug: string;
-  /** Dossier extrait des vidéos (clip-01 … clip-06) */
+  /** Nom du fichier sans extension */
   clipId: string;
-  frameCount: number;
 };
 
-/**
- * Correspondance clip vidéo → archétype.
- * Ajuster si un nom sur le socle 3D ne correspond pas.
- */
+/** Un modèle par archétype, dans l'ordre du parcours */
 export const character3DClips: Character3DClip[] = [
-  { characterSlug: "gue-am", clipId: "clip-01", frameCount: 12 },
-  { characterSlug: "racine", clipId: "clip-02", frameCount: 12 },
-  { characterSlug: "fod", clipId: "clip-03", frameCount: 12 },
-  { characterSlug: "mossane", clipId: "clip-04", frameCount: 12 },
-  { characterSlug: "jant", clipId: "clip-05", frameCount: 12 },
-  { characterSlug: "miik", clipId: "clip-06", frameCount: 12 },
+  { characterSlug: "gue-am", clipId: "ge-am" },
+  { characterSlug: "jant", clipId: "jant" },
+  { characterSlug: "miik", clipId: "miik" },
+  { characterSlug: "djalann", clipId: "djaalan" },
+  { characterSlug: "panda", clipId: "panda" },
+  { characterSlug: "diaak", clipId: "diaak" },
+  { characterSlug: "yaranka", clipId: "yaranka" },
+  { characterSlug: "racine", clipId: "racine" },
+  { characterSlug: "mossane", clipId: "mossane" },
+  { characterSlug: "fod", clipId: "fod" },
+  { characterSlug: "sukox", clipId: "sukoh" },
 ];
 
 export type Character3DRosterEntry = Character3DClip & {
@@ -31,19 +32,19 @@ export type Character3DRosterEntry = Character3DClip & {
   energyLine?: string;
   style?: string;
   visualContent?: string;
-  chapterSlug: string;
-  chapterName: string;
+  /** null quand l'archétype n'est pas encore sorti en collection */
+  chapterSlug: string | null;
+  chapterName: string | null;
   coverPath: string;
-  framePath: (index: number) => string;
+  modelPath: string;
 };
 
-export function frameAssetPath(clipId: string, index: number): string {
-  const n = String(index + 1).padStart(2, "0");
-  return `collection/s01/_3d-renders/${clipId}/frame-${n}.webp`;
+export function modelAssetPath(clipId: string): string {
+  return `models/${clipId}.glb`;
 }
 
 export function coverAssetPath(clipId: string): string {
-  return `collection/s01/_3d-renders/${clipId}/cover.webp`;
+  return `models/covers/${clipId}.webp`;
 }
 
 export function getPrimaryChapterForCharacter(characterSlug: string): {
@@ -66,9 +67,8 @@ export function getPrimaryChapterForCharacter(characterSlug: string): {
 export function getCharacter3DRoster(): Character3DRosterEntry[] {
   return character3DClips.flatMap((clip) => {
     const profile = getCharacterProfile(clip.characterSlug);
+    if (!profile) return [];
     const chapter = getPrimaryChapterForCharacter(clip.characterSlug);
-    if (!profile || !chapter) return [];
-
     return [
       {
         ...clip,
@@ -79,10 +79,10 @@ export function getCharacter3DRoster(): Character3DRosterEntry[] {
         energyLine: profile.energyLine,
         style: profile.style,
         visualContent: profile.visualContent,
-        chapterSlug: chapter.chapterSlug,
-        chapterName: chapter.chapterName,
+        chapterSlug: chapter?.chapterSlug ?? null,
+        chapterName: chapter?.chapterName ?? null,
         coverPath: coverAssetPath(clip.clipId),
-        framePath: (index: number) => frameAssetPath(clip.clipId, index),
+        modelPath: modelAssetPath(clip.clipId),
       },
     ];
   });
