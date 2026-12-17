@@ -1,3 +1,4 @@
+import { getCharacterProfile } from "@/content/characterProfiles";
 import { useEffect, useMemo } from "react";
 import type { CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -13,7 +14,7 @@ const FILTERS = [
   { id: "all", label: "Toutes" },
   ...collectionChapters
     .filter((c) => activeChapters.some((a) => a.id === c.id))
-    .map((c) => ({ id: c.id, label: `${c.index} · ${c.name}` })),
+    .map((c) => ({ id: c.id, label: c.name })),
 ];
 
 const SORT_OPTIONS = [
@@ -39,6 +40,9 @@ export function ShopPage() {
   const search = searchParams.get("q") ?? "";
   const sort = (searchParams.get("tri") as SortId) ?? "default";
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  /** Toutes les pièces d'un archétype, tous chapitres confondus */
+  const archetypeSlug = searchParams.get("archetype");
+  const archetypeProfile = archetypeSlug ? getCharacterProfile(archetypeSlug) : undefined;
 
   const updateParam = (mutations: Record<string, string | null>) => {
     const next = new URLSearchParams(searchParams);
@@ -68,6 +72,9 @@ export function ShopPage() {
   const filtered = useMemo(() => {
     let list =
       filter === "all" ? [...getShopProducts()] : getProductsForChapter(filter);
+    if (archetypeProfile) {
+      list = list.filter((p) => p.characterSlug === archetypeProfile.slug);
+    }
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(
@@ -96,7 +103,7 @@ export function ShopPage() {
         break;
     }
     return list;
-  }, [filter, search, sort]);
+  }, [filter, search, sort, archetypeProfile]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -118,7 +125,7 @@ export function ShopPage() {
 
       <header className="shop-catalog-header">
         <Link to="/collection" className="shop-catalog-header__back">
-          ← Collection
+          Les chapitres
         </Link>
         <div className="shop-catalog-header__row">
           <h1 className="shop-catalog-header__title">Boutique</h1>
@@ -127,6 +134,14 @@ export function ShopPage() {
             {activeChapterName ? `, ${activeChapterName}` : ""}
           </p>
         </div>
+        {archetypeProfile ? (
+          <p className="shop-catalog-header__archetype">
+            Les pièces de {archetypeProfile.name}, dans tous les chapitres.{" "}
+            <button type="button" onClick={() => updateParam({ archetype: null, page: null })}>
+              Voir toute la boutique
+            </button>
+          </p>
+        ) : null}
       </header>
 
       <div className="shop-catalog-bar">

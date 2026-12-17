@@ -1,9 +1,9 @@
-import { CharacterRosterSection } from "@/components/collection/CharacterRosterSection";
+import { ArchetypeShowcase } from "@/components/collection/ArchetypeShowcase";
 
 export function ArchetypePage() {
   return (
     <main id="contenu-principal" className="archetype-page">
-      <CharacterRosterSection />
+      <ArchetypeShowcase />
     </main>
   );
 }

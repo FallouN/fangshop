@@ -93,11 +93,7 @@ export function ProductCard({ product, variant = "default" }: Props) {
           {isCatalog ? (
             <p className="product-card-shop__meta">
               <GlossedTerm term={product.characterName} />
-              <span className="product-card-shop__meta-sep" aria-hidden="true">
-                ·
-              </span>
-              {/* chapterLabel = "Chapitre et archétype" — on n'affiche que le chapitre pour éviter le doublon */}
-              {product.chapterLabel.split(" · ")[0]}
+              <span className="product-card-shop__meta-chapter">, {product.chapterLabel.split(" · ")[0]}</span>
             </p>
           ) : (
             <p className="product-card-shop__kind">{product.kind}</p>

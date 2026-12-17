@@ -12678,3 +12678,6 @@ h2 .manifest__gloss:focus-within .glossed-term__hint {
 @media (max-width: 640px) {
   .three-toggle { right: auto; left: var(--space-md); }
 }
+
+.shop-catalog-header__archetype { margin: 0.75rem 0 0; color: rgba(240,232,211,0.75); font-size: 0.95rem; }
+.shop-catalog-header__archetype button { margin-left: 0.5rem; padding: 0; border: 0; background: none; color: var(--color-ciel); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
