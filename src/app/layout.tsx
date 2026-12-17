@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
+/** Les pages relisent le catalogue au plus toutes les 60 secondes : un prix changé par l'équipe apparaît vite. */
+export const revalidate = 60;
+
 export const viewport: Viewport = { themeColor: "#1e1917", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
