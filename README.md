@@ -15,3 +15,9 @@ Next.js 15, Supabase, Vercel. Suit le cahier des charges « Boutique FANG ».
 
 ## Règles
 Voir le cahier des charges : prix calculés sur le serveur, aucune clé dans Git, rien en production sans accord.
+
+## Base de données
+
+La boutique vit dans le projet Supabase FRD, dans des tables préfixées `boutique_` pour ne jamais toucher aux tables de FRD.
+Migrations : `supabase/migrations/0001_socle.sql` (tables et sécurité par ligne) et `0002_commande.sql` (fonction `boutique_passer_commande`, qui recalcule les prix dans la base et enregistre la commande).
+Variables Vercel (Preview) : `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Aucune clé secrète n'est utilisée ni versionnée.

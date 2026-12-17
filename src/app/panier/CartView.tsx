@@ -7,7 +7,7 @@ import styles from "./panier.module.css";
 
 const fmt = (n: number) => `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, " ")} FCFA`;
 
-type Ready = { subtotalXof: number; whatsappUrl: string };
+type Ready = { subtotalXof: number; whatsappUrl: string; numero: string | null };
 
 export function CartView() {
   const { lines, setQty, remove, ready } = useCart();
@@ -42,7 +42,7 @@ export function CartView() {
       });
       const data = (await res.json()) as Ready & { error?: string };
       if (!res.ok) setError(data.error ?? "La commande n'a pas pu être préparée.");
-      else setDone({ subtotalXof: data.subtotalXof, whatsappUrl: data.whatsappUrl });
+      else setDone({ subtotalXof: data.subtotalXof, whatsappUrl: data.whatsappUrl, numero: data.numero ?? null });
     } catch {
       setError("Pas de connexion. Vérifie ton réseau puis réessaie.");
     } finally {
@@ -99,7 +99,7 @@ export function CartView() {
 
           {done ? (
             <div className={styles.ready} role="status">
-              <p>Ta commande est prête. Envoie la sur WhatsApp : l&apos;atelier te confirme la livraison et le paiement (Wave, Orange Money).</p>
+              <p>{done.numero ? `Ta commande ${done.numero} est enregistrée.` : "Ta commande est prête."} Envoie la sur WhatsApp : l&apos;atelier te confirme la livraison et le paiement (Wave, Orange Money).</p>
               <a href={done.whatsappUrl} className="btn btn--plein">Envoyer sur WhatsApp</a>
               <button type="button" className={styles.link} onClick={() => setDone(null)}>Modifier la commande</button>
             </div>

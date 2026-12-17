@@ -4,6 +4,7 @@
  * Ne contient aucun client ni aucune commande : ceux-là se migrent à part, après sauvegarde.
  */
 import fs from "node:fs";
+/* tables préfixées boutique_ : la base est partagée avec le projet FRD */
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -44,7 +45,7 @@ for (const p of profilesMod.castCharacterProfiles) {
     modelPath: clip ? `models/${clip}.glb` : null, coverPath: clip ? `models/covers/${clip}.webp` : null,
   });
   out.push(
-    `insert into public.archetypes (slug,name,meaning,story,wears,for_whom,released,model_path,cover_path) values (${[
+    `insert into public.boutique_archetypes (slug,name,meaning,story,wears,for_whom,released,model_path,cover_path) values (${[
       q(p.slug), q(p.name), q(p.meaning), q(p.description), q(p.style ?? null), q(p.visualContent ?? null),
       released.has(p.slug) ? "true" : "false",
       q(clip ? `models/${clip}.glb` : null), q(clip ? `models/covers/${clip}.webp` : null),
@@ -56,7 +57,7 @@ const chapters = [...catalog.chapters].sort((a, b) => (a.order ?? 0) - (b.order 
 chapters.forEach((ch, i) => {
   snapshot.chapters.push({ id: ch.id, slug: ch.slug, position: ch.order ?? i + 1, name: ch.name, meaning: meaningById[ch.id] ?? null, story: bodyById[ch.id] ?? null });
   out.push(
-    `insert into public.chapters (id,slug,position,name,meaning,story) values (${q(ch.id)},${q(ch.slug)},${ch.order ?? i + 1},${q(ch.name)},${q(meaningById[ch.id] ?? null)},${q(bodyById[ch.id] ?? null)}) on conflict (id) do nothing;`,
+    `insert into public.boutique_chapters (id,slug,position,name,meaning,story) values (${q(ch.id)},${q(ch.slug)},${ch.order ?? i + 1},${q(ch.name)},${q(meaningById[ch.id] ?? null)},${q(bodyById[ch.id] ?? null)}) on conflict (id) do nothing;`,
   );
 });
 
@@ -83,14 +84,14 @@ for (const ch of chapters) {
         variants: vlist.map((v, n) => ({ label: v.label, priceXof: v.priceXof, isDefault: Boolean(v.default) || (n === 0 && !vlist.some((x) => x.default)) })),
       });
       out.push(
-        `with p as (insert into public.products (legacy_key,slug,chapter_id,archetype_slug,name,description,material,images,sizes,published) values (${[
+        `with p as (insert into public.boutique_products (legacy_key,slug,chapter_id,archetype_slug,name,description,material,images,sizes,published) values (${[
           q(key), q(slug), q(ch.id), knownArchetypes.has(c.slug) ? q(c.slug) : "null", q(name),
           q(ov.description ?? null), q(ov.material ?? "Tissus locaux, confection à Dakar"), arr(images),
           arr(ov.sizes?.length ? ov.sizes : ["S", "M", "L", "XL"]), "true",
         ].join(",")}) on conflict (legacy_key) do nothing returning id)`,
       );
       out.push(
-        `insert into public.variants (product_id,label,price_xof,is_default,position) select p.id, v.label, v.price, v.def, v.pos from p, (values ${vlist
+        `insert into public.boutique_variants (product_id,label,price_xof,is_default,position) select p.id, v.label, v.price, v.def, v.pos from p, (values ${vlist
           .map((v, n) => `(${q(v.label)},${v.priceXof},${v.default || (n === 0 && !vlist.some((x) => x.default)) ? "true" : "false"},${n})`)
           .join(",")}) as v(label,price,def,pos);`,
       );
