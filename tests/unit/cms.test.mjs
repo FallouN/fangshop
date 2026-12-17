@@ -44,7 +44,7 @@ describe("CMS module", () => {
 
   it("getCmsPublished retourne les defaults quand le fichier est vide", () => {
     const pub = cms.getCmsPublished();
-    assert.equal(pub["home.hero"].title, "Le futur a des racines.");
+    assert.equal(pub["home.hero"].title, "À chaque chapitre, quelqu'un sort de sa case.");
     assert.ok(Array.isArray(pub["home.story"].fragments));
     assert.ok(pub["home.story"].fragments.length > 0);
   });
