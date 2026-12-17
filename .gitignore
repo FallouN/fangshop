@@ -1,34 +1,42 @@
-node_modules
-dist
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-*.local
-.env
-.env.local
-.env.*.local
-.vite
-coverage
-.next
-.claude
-.review
-.cursor/
+*.pem
 
-# Assets sources locaux (trop volumineux pour Git)
-COLLECTION 1 NEEL FANG TE DUNDU/
-Ohasso-Regular 2.ttf
-# Sous-projet atelier (repo Git séparé)
-fang-atelier/
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Données prod — jamais versionner (backups hors repo)
-data/
-cms-media/
+# env files (can opt-in for committing if needed)
+.env*
 
-# Backups data/
-backups/
+# vercel
+.vercel
 
-# Backups générés par scripts/test-runner.mjs
-data.testbackup-*/
-src/content/siteOverrides.json.testbackup-*
-
-# Fichiers de référence temporaires (debug)
-ref-boutique.css
-ref-boutique.js
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+!.env.example
