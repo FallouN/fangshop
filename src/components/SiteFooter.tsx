@@ -15,6 +15,8 @@ export function SiteFooter() {
           <Link href="/boutique">Les chapitres</Link>
           <Link href="/boutique/catalogue">Toutes les pièces</Link>
           <Link href="/archetypes">Les archétypes</Link>
+          <Link href="/jeu">Le jeu, sors de ta case</Link>
+          <Link href="/compte">Mon compte et mes points</Link>
         </nav>
         <nav aria-label="Aide">
           <p className={styles.label}>Aide</p>

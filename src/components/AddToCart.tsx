@@ -1,4 +1,5 @@
 "use client";
+import { formatXof as fmt } from "@/lib/format";
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
@@ -12,7 +13,6 @@ type Props = {
   variants: { label: string; priceXof: number; isDefault: boolean }[];
 };
 
-const fmt = (n: number) => `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, " ")} FCFA`;
 
 export function AddToCart({ slug, name, image, sizes, variants }: Props) {
   const { add } = useCart();

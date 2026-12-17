@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       { source: "/pages/about", destination: "/", permanent: true },
       { source: "/pages/mentions-legales", destination: "/mentions-legales", permanent: true },
       { source: "/commande", destination: "/panier", permanent: false },
-      { source: "/compte/:path*", destination: "/", permanent: false },
+      { source: "/compte/:path((?!mot-de-passe$).+)", destination: "/compte", permanent: true },
       { source: "/evenements", destination: "/", permanent: false },
     ];
   },

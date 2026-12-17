@@ -48,7 +48,11 @@ async function load(): Promise<Catalogue> {
       .select("legacy_key,slug,chapter_id,archetype_slug,name,description,material,images,sizes,boutique_variants(label,price_xof,is_default,position)")
       .eq("published", true),
   ]);
-  if (ch.error || ar.error || pr.error) throw new Error("Catalogue indisponible");
+  if (ch.error || ar.error || pr.error) {
+    // Base injoignable : on affiche l'export local plutôt qu'une page cassée. Les prix d'une commande restent calculés par la base.
+    console.warn("Catalogue : base injoignable, export local utilisé");
+    return snapshot as Catalogue;
+  }
   return {
     chapters: ch.data,
     archetypes: ar.data.map((a) => ({
@@ -78,9 +82,7 @@ export function defaultVariant(p: Product): Variant {
   return p.variants.find((v) => v.isDefault) ?? p.variants[0];
 }
 
-export function formatXof(n: number): string {
-  return `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, " ")} FCFA`;
-}
+export { formatXof } from "./format";
 
 /** Ordre des archétypes dans le parcours */
 export const ARCHETYPE_ORDER = ["gue-am", "jant", "miik", "djalann", "panda", "diaak", "yaranka", "racine", "mossane", "fod", "sukox"];
