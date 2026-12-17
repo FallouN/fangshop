@@ -1,9 +1,13 @@
 import "@/styles/archetypes.css";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCharacter3DRoster } from "@/content/character3DAssets";
-import { ArchetypeModel } from "@/components/collection/ArchetypeModel";
 import { publicUrl } from "@/lib/publicUrl";
+
+/* three.js (environ 290 Ko compressés) ne se charge que sur cette page */
+const ArchetypeModel = lazy(() =>
+  import("@/components/collection/ArchetypeModel").then((m) => ({ default: m.ArchetypeModel })),
+);
 
 /**
  * Les archétypes, un à la fois : le modèle 3D à gauche, sa fiche à droite,
@@ -74,13 +78,21 @@ export function ArchetypeShowcase() {
       <div className="arch__main">
         <div className="arch__stage">
           <div className="arch__halo" aria-hidden="true" />
-          <ArchetypeModel
-            key={active.clipId}
-            modelPath={active.modelPath}
-            coverPath={active.coverPath}
-            name={active.name}
-            className="arch__model"
-          />
+          <Suspense
+            fallback={
+              <div className="archetype-model arch__model">
+                <img src={publicUrl(active.coverPath)} alt={active.name} className="archetype-model__cover" />
+              </div>
+            }
+          >
+            <ArchetypeModel
+              key={active.clipId}
+              modelPath={active.modelPath}
+              coverPath={active.coverPath}
+              name={active.name}
+              className="arch__model"
+            />
+          </Suspense>
           <div className="arch__ground" aria-hidden="true" />
           <button
             type="button"
