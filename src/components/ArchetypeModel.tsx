@@ -46,7 +46,7 @@ type Props = {
 
 /**
  * Archétype en 3D, qu'on fait tourner au doigt.
- * L'image fixe reste affichée tant que le modèle (environ 500 Ko) n'est pas prêt.
+ * L'image fixe reste affichée tant que le modèle (environ 1,5 Mo) n'est pas prêt.
  */
 export function ArchetypeModel({ modelPath, coverPath, name, className }: Props) {
   const webgl = useWebGLSupport();

@@ -439,3 +439,12 @@
 }
 
 .arch__ohaso { font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: var(--ciel); margin-bottom: 1rem; }
+
+/* Le modèle 3D et son image fixe se superposent : l'image s'efface quand la 3D est prête */
+.archetype-model { position: relative; }
+.archetype-model__cover {
+  position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%;
+  object-fit: contain; transition: opacity 0.45s ease; user-select: none;
+}
+.archetype-model.is-ready .archetype-model__cover { opacity: 0; }
+.archetype-model__canvas { position: absolute !important; inset: 0; touch-action: pan-y; }

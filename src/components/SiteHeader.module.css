@@ -36,6 +36,7 @@
 }
 @media (max-width: 720px) {
   .header { grid-template-columns: auto auto; height: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; row-gap: 0.4rem; justify-content: space-between; }
+  .tools { justify-self: end; }
   .nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; overflow-x: auto; gap: 0.5rem; }
   .nav a { font-size: 0.6rem; letter-spacing: 0.06em; white-space: nowrap; }
   .logo span { font-size: 0.85rem; }
