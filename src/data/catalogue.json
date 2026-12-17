@@ -1,0 +1,1857 @@
+{
+ "archetypes": [
+  {
+   "slug": "gue-am",
+   "name": "Gé Am",
+   "meaning": "« Voyez-moi », en sérère",
+   "story": "On le remarque de loin et il a l'air très sûr de lui. Pourtant il a grandi les épaules rentrées, et quand Tenku frappe, le passé le rattrape. Sa confiance est réelle, encore fragile.",
+   "wears": "Il porte des coupes asymétriques, des couleurs franches qu'on n'attend pas ensemble, des motifs atypiques, du velours et des broderies.",
+   "forWhom": "Si la couleur est ta façon de parler, si on t'a déjà dit que tu en faisais trop, Gé Am est pour toi.",
+   "released": true,
+   "modelPath": "models/ge-am.glb",
+   "coverPath": "models/covers/ge-am.webp"
+  },
+  {
+   "slug": "jant",
+   "name": "Jant",
+   "meaning": "« Soleil », en sérère",
+   "story": "Il a mis longtemps à se construire, et il a vaincu Tenku à force de travail et de patience. On le croit hautain. Il est très humble. La lumière tombe sur lui sans qu'il la cherche.",
+   "wears": "Ses pièces sont sobres : coupes nettes, noir ou blanc, un peu d'or, des finitions soignées.",
+   "forWhom": "Si tu aimes les couleurs sobres et les vêtements qui durent, Jant est pour toi.",
+   "released": true,
+   "modelPath": "models/jant.glb",
+   "coverPath": "models/covers/jant.webp"
+  },
+  {
+   "slug": "miik",
+   "name": "Miik",
+   "meaning": "« Silencieuse », en sérère",
+   "story": "Elle parle peu et s'habille pour elle, pas pour le regard des autres. On la résume à une seule image alors qu'elle en a plusieurs.",
+   "wears": "Ses vêtements sont confortables, souvent streetwear, avec un détail inattendu qu'on ne voit qu'en regardant de près.",
+   "forWhom": "Si tu choisis d'abord d'être bien dans tes vêtements, Miik est pour toi.",
+   "released": true,
+   "modelPath": "models/miik.glb",
+   "coverPath": "models/covers/miik.webp"
+  },
+  {
+   "slug": "djalann",
+   "name": "Djaalan",
+   "meaning": "« Souriante », en sérère",
+   "story": "Fan de mangas et de jeux vidéo, elle souriait tout le temps. Tenku l'a tellement attaquée qu'elle a oublié sa joie. Son sourire reviendra, mais seulement quand il sera vrai.",
+   "wears": "Elle porte des kimonos en brocart, de l'orange et du beige, une allure qui vient de la mode japonaise.",
+   "forWhom": "Si tu as grandi avec les mangas et les jeux vidéo, Djaalan est pour toi.",
+   "released": true,
+   "modelPath": "models/djaalan.glb",
+   "coverPath": "models/covers/djaalan.webp"
+  },
+  {
+   "slug": "panda",
+   "name": "Panda",
+   "meaning": "L'animal fort et drôle",
+   "story": "On se moque de son corps depuis l'enfance. Panda en rit le premier, et il prend sa place sans s'excuser.",
+   "wears": "Il porte des vestes aux épaules construites et du violet franc. Ses coupes suivent le corps au lieu de le cacher.",
+   "forWhom": "Si on t'a toujours conseillé le noir pour paraître plus mince, Panda est pour toi.",
+   "released": true,
+   "modelPath": "models/panda.glb",
+   "coverPath": "models/covers/panda.webp"
+  },
+  {
+   "slug": "diaak",
+   "name": "Diaak",
+   "meaning": "« Grand », par la taille et par l'esprit",
+   "story": "On lui a reproché sa taille toute sa vie. Il marche la tête haute, et son nom veut dire grandeur.",
+   "wears": "Ses pièces sont coupées pour les grands corps, avec des longueurs qui tombent juste.",
+   "forWhom": "Si tu es grand et que les vêtements ne sont jamais à ta taille, Diaak est pour toi.",
+   "released": true,
+   "modelPath": "models/diaak.glb",
+   "coverPath": "models/covers/diaak.webp"
+  },
+  {
+   "slug": "yaranka",
+   "name": "Yaranka",
+   "meaning": "Sans frontière",
+   "story": "Tenku a voulu lui imposer une ligne entre homme et femme. Cette ligne n'a jamais existé : il y avait juste quelqu'un qui avait peur qu'on la franchisse.",
+   "wears": "Les pièces Yaranka, en fleuri et en denim, se portent sur tous les corps, sans version pour lui ou pour elle.",
+   "forWhom": "Si tu prends ce qui te plaît au rayon homme comme au rayon femme, Yaranka est pour toi.",
+   "released": true,
+   "modelPath": "models/yaranka.glb",
+   "coverPath": "models/covers/yaranka.webp"
+  },
+  {
+   "slug": "racine",
+   "name": "Racine",
+   "meaning": "La vie urbaine",
+   "story": "On lui avait interdit la rue, il y est chez lui. Il n'y est jamais seul : la rue, ce sont les autres.",
+   "wears": "Ses pièces se transforment : manches détachables, zips aux genoux, pantalons modulables. Les couleurs restent sobres, du gris au camel.",
+   "forWhom": "Si tes journées se passent dehors et que ta tenue doit changer avec elles, Racine est pour toi.",
+   "released": true,
+   "modelPath": "models/racine.glb",
+   "coverPath": "models/covers/racine.webp"
+  },
+  {
+   "slug": "mossane",
+   "name": "Mossane",
+   "meaning": "Celle qui sort du lot",
+   "story": "Elle a grandi entre plusieurs mondes et a lu des livres que personne d'autre ne peut lire : avec Fod, elle est la seule à connaître l'Ohaso. Elle comprend les gens, mais elle s'y prend parfois mal pour les aider. Ce qu'elle sait l'isole.",
+   "wears": "Elle mélange plusieurs cultures dans une même tenue, avec des matières riches.",
+   "forWhom": "Si tu as grandi entre plusieurs cultures et que tu vis dans les livres, Mossane est pour toi.",
+   "released": true,
+   "modelPath": "models/mossane.glb",
+   "coverPath": "models/covers/mossane.webp"
+  },
+  {
+   "slug": "fod",
+   "name": "Fod",
+   "meaning": "« Calme », en sérère. Le sage",
+   "story": "Il sait qui il est depuis le début. Il comprend l'Ohaso et ne dit rien, il observe. Personne ne sait depuis quand il est là.",
+   "wears": "Il porte le grand boubou blanc et des pièces tirées du costume africain, coupées pour aujourd'hui.",
+   "forWhom": "Si tu aimes la tenue traditionnelle et que tu la portes au quotidien, Fod est pour toi.",
+   "released": true,
+   "modelPath": "models/fod.glb",
+   "coverPath": "models/covers/fod.webp"
+  },
+  {
+   "slug": "sukox",
+   "name": "Sukoh",
+   "meaning": "« Se cacher », en sérère",
+   "story": "Il ne cherche pas à être vu. Tenku ne le supporte pas et veut le pousser à devenir quelqu'un d'autre. Arrive en saison 1, avec le chapitre Sukoh fi Mbararr.",
+   "wears": "Coupes simples, tons calmes, et un détail si précis qu'on finit par le remarquer.",
+   "forWhom": "Si tu n'aimes pas qu'on te regarde mais que tu tiens à chaque finition, Sukoh est pour toi.",
+   "released": false,
+   "modelPath": "models/sukoh.glb",
+   "coverPath": "models/covers/sukoh.webp"
+  },
+  {
+   "slug": "mbararr",
+   "name": "Mbararr",
+   "meaning": "« Armure », en sérère",
+   "story": "Elle sait ce qu'elle veut. Le monde voit son voile comme une absence, alors que c'est elle qui décide de ce qu'elle montre. Arrive en saison 1, avec le chapitre Sukoh fi Mbararr.",
+   "wears": "Elle porte des pièces couvrantes et structurées, pensées pour aller avec le voile.",
+   "forWhom": "Si tu portes le voile ou que tu aimes les tenues couvrantes, Mbararr est pour toi.",
+   "released": false,
+   "modelPath": null,
+   "coverPath": null
+  },
+  {
+   "slug": "ndanane",
+   "name": "Ndanane",
+   "meaning": "La présence par la carrure",
+   "story": "Pas encore sorti.",
+   "wears": null,
+   "forWhom": null,
+   "released": false,
+   "modelPath": null,
+   "coverPath": null
+  },
+  {
+   "slug": "fogamm",
+   "name": "Fogamm",
+   "meaning": "« J'en fais partie », en sérère",
+   "story": "Pas encore sorti.",
+   "wears": null,
+   "forWhom": null,
+   "released": false,
+   "modelPath": null,
+   "coverPath": null
+  }
+ ],
+ "chapters": [
+  {
+   "id": "tambali",
+   "slug": "tambali",
+   "position": 1,
+   "name": "Tambali",
+   "meaning": "Le commencement, en wolof",
+   "story": "Tout commence dans un labyrinthe dont les murs sont faits de regards et de règles. Les archétypes ne se connaissent pas encore, couverts d'un tissu qui porte toutes les couleurs de la maison à la fois. Tenue après tenue, le tissu se retire et chacun trouve sa couleur. Seul Fod sait déjà qui il est."
+  },
+  {
+   "id": "passage",
+   "slug": "passage",
+   "position": 2,
+   "name": "Miik fi djaalan",
+   "meaning": "Silencieuse et souriante, en sérère",
+   "story": "Après le labyrinthe, un espace ouvert, tout en vert pâle : la couleur de la safe zone. Miik y montre plusieurs facettes sans en jouer aucune. Djaalan arrive en kimono orange et ne sourit pas pour la photo."
+  },
+  {
+   "id": "exposition",
+   "slug": "exposition",
+   "position": 3,
+   "name": "Ohaso a roka",
+   "meaning": "Ohaso est entré, en sérère",
+   "story": "L'écriture entre en ville, sur le terrain même de Tenku. Une main tend une bague dorée où FANG s'écrit pour la première fois en Ohaso. C'est celle de Gé Am, qui trouve enfin sa couleur, l'orange. Sur le pantalon blanc de Jant, deux symboles Ohaso : la foi et l'espoir."
+  },
+  {
+   "id": "feu",
+   "slug": "feu",
+   "position": 4,
+   "name": "Panda fi yaranka",
+   "meaning": "Panda et Yaranka",
+   "story": "Deux nouveaux arrivent ensemble. Panda en violet, les épaules construites, et Yaranka en fleuri et denim, une matière que des corps différents portent sans version pour lui ou pour elle. Les poses se lâchent, Gé Am rit au milieu du groupe, et la safe zone ressemble pour la première fois à une fête."
+  },
+  {
+   "id": "ge-am",
+   "slug": "ge-am",
+   "position": 5,
+   "name": "Gé Am",
+   "meaning": "Voyez-moi, en sérère",
+   "story": "Un seul archétype, porté par des hommes et des femmes de tous les gabarits, parce que Gé Am, c'est tous ceux qu'on a moqués. Il revient sur les aires de jeux de l'enfance, là où les moqueries ont commencé, et cette fois il y joue. Violet, broderies Ohaso sur la poitrine, cauris au cou."
+  },
+  {
+   "id": "racine",
+   "slug": "racine",
+   "position": 6,
+   "name": "Racine a wata",
+   "meaning": "Racine est sorti·e",
+   "story": "On lui avait interdit la rue. Racine y est chez lui, assis devant la boutique du quartier, entouré des autres. Des pièces modulables faites pour bouger, et l'Ohaso écrit en grand dans le dos, pour que toute la rue le lise."
+  },
+  {
+   "id": "mbougir",
+   "slug": "mbougir",
+   "position": 7,
+   "name": "Mbougirr",
+   "meaning": "Amour, en sérère",
+   "story": "Pour la première fois, ils sont tous à la même table, en velours, brocart et satin. Mossane arrive et lit en silence l'Ohaso brodé au col du boubou de Fod. Tenku reste dehors : il sait enfermer une personne à la fois, jamais un « nous »."
+  }
+ ],
+ "products": [
+  {
+   "legacyKey": "tambali/jant/produit-09",
+   "slug": "tambali-jant-produit-09",
+   "chapterId": "tambali",
+   "archetypeSlug": "jant",
+   "name": "Jant 1",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/jant/produit-09.webp",
+    "collection/s01/tambali/personnages/jant/detail-09-01.webp",
+    "collection/s01/tambali/personnages/jant/look-09-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/jant/produit-02",
+   "slug": "tambali-jant-produit-02",
+   "chapterId": "tambali",
+   "archetypeSlug": "jant",
+   "name": "Jant 2",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/jant/produit-02.webp",
+    "collection/s01/tambali/personnages/jant/look-02-01.webp",
+    "collection/s01/tambali/personnages/jant/detail-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 35000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/fod/produit-01",
+   "slug": "tambali-fod-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "fod",
+   "name": "Fod 1",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/fod/produit-01.webp",
+    "collection/s01/tambali/personnages/fod/look-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/fod/produit-02",
+   "slug": "tambali-fod-produit-02",
+   "chapterId": "tambali",
+   "archetypeSlug": "fod",
+   "name": "Fod 2",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/fod/produit-02.webp",
+    "collection/s01/tambali/personnages/fod/look-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 41000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/mossane/produit-01",
+   "slug": "tambali-mossane-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "mossane",
+   "name": "Mossane 1",
+   "description": "Elle a grandi entre plusieurs mondes. Et elle voit des choses que les autres ne voient pas encore.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/mossane/produit-01.webp",
+    "collection/s01/tambali/personnages/mossane/look-01-01.webp",
+    "collection/s01/tambali/personnages/mossane/detail-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/gue-am/produit-01",
+   "slug": "tambali-gue-am-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 1",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/gue-am/produit-01.webp",
+    "collection/s01/tambali/personnages/gue-am/look-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/gue-am/produit-02",
+   "slug": "tambali-gue-am-produit-02",
+   "chapterId": "tambali",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 2",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/gue-am/produit-02.webp",
+    "collection/s01/tambali/personnages/gue-am/look-02-01.webp",
+    "collection/s01/tambali/personnages/gue-am/detail-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/gue-am/produit-03",
+   "slug": "tambali-gue-am-produit-03",
+   "chapterId": "tambali",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 3",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/gue-am/produit-03.webp",
+    "collection/s01/tambali/personnages/gue-am/look-03-01.webp",
+    "collection/s01/tambali/personnages/gue-am/detail-03-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/diaak/produit-01",
+   "slug": "tambali-diaak-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "diaak",
+   "name": "Diaak 1",
+   "description": "Le corps qu'on t'a reproché porte un nom. Ce nom veut dire grandeur.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/diaak/produit-01.webp",
+    "collection/s01/tambali/personnages/diaak/look-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 39000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/diaak/produit-02",
+   "slug": "tambali-diaak-produit-02",
+   "chapterId": "tambali",
+   "archetypeSlug": "diaak",
+   "name": "Diaak 2",
+   "description": "Le corps qu'on t'a reproché porte un nom. Ce nom veut dire grandeur.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/diaak/produit-02.webp",
+    "collection/s01/tambali/personnages/diaak/look-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/racine/produit-01",
+   "slug": "tambali-racine-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "racine",
+   "name": "Racine 1",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/racine/produit-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/racine/produit-02",
+   "slug": "tambali-racine-produit-02",
+   "chapterId": "tambali",
+   "archetypeSlug": "racine",
+   "name": "Racine 2",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/racine/produit-02.webp",
+    "collection/s01/tambali/personnages/racine/look-02-01.webp",
+    "collection/s01/tambali/personnages/racine/detail-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "tambali/sukox/produit-01",
+   "slug": "tambali-sukox-produit-01",
+   "chapterId": "tambali",
+   "archetypeSlug": "sukox",
+   "name": "Sukoh 1",
+   "description": "Le détail si précis qu'il brille malgré lui.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/tambali/personnages/sukox/produit-01.webp",
+    "collection/s01/tambali/personnages/sukox/look-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 40000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/miik/produit-01",
+   "slug": "passage-miik-produit-01",
+   "chapterId": "passage",
+   "archetypeSlug": "miik",
+   "name": "Miik 1",
+   "description": "Elle cherche le confort avant le regard. Atypique dans le détail, jamais pour toi.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/miik/produit-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/miik/produit-02",
+   "slug": "passage-miik-produit-02",
+   "chapterId": "passage",
+   "archetypeSlug": "miik",
+   "name": "Miik 2",
+   "description": "Elle cherche le confort avant le regard. Atypique dans le détail, jamais pour toi.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/miik/produit-02.webp",
+    "collection/s01/passage/personnages/miik/look-02-01.webp",
+    "collection/s01/passage/personnages/miik/detail-02-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 33000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/miik/produit-03",
+   "slug": "passage-miik-produit-03",
+   "chapterId": "passage",
+   "archetypeSlug": "miik",
+   "name": "Miik 3",
+   "description": "Elle cherche le confort avant le regard. Atypique dans le détail, jamais pour toi.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/miik/produit-03.webp",
+    "collection/s01/passage/personnages/miik/look-03-01.webp",
+    "collection/s01/passage/personnages/miik/detail-03-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 32000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/miik/produit-04",
+   "slug": "passage-miik-produit-04",
+   "chapterId": "passage",
+   "archetypeSlug": "miik",
+   "name": "Miik 4",
+   "description": "Elle cherche le confort avant le regard. Atypique dans le détail, jamais pour toi.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/miik/produit-04.webp",
+    "collection/s01/passage/personnages/miik/look-04-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 35000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/gue-am/produit-04",
+   "slug": "passage-gue-am-produit-04",
+   "chapterId": "passage",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 4",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/gue-am/produit-04.webp",
+    "collection/s01/passage/personnages/gue-am/look-04-01.webp",
+    "collection/s01/passage/personnages/gue-am/detail-04-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/gue-am/produit-05",
+   "slug": "passage-gue-am-produit-05",
+   "chapterId": "passage",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 4",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/gue-am/produit-05.webp",
+    "collection/s01/passage/personnages/gue-am/look-05-01.webp",
+    "collection/s01/passage/personnages/gue-am/detail-05-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 48000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/gue-am/produit-06",
+   "slug": "passage-gue-am-produit-06",
+   "chapterId": "passage",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 5",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/gue-am/produit-06.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 60000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/gue-am/produit-07",
+   "slug": "passage-gue-am-produit-07",
+   "chapterId": "passage",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 6",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/gue-am/produit-07.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 25000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/jant/produit-03",
+   "slug": "passage-jant-produit-03",
+   "chapterId": "passage",
+   "archetypeSlug": "jant",
+   "name": "Jant 3",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/jant/produit-03.webp",
+    "collection/s01/passage/personnages/jant/look-03-01.webp",
+    "collection/s01/passage/personnages/jant/detail-03-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 65000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/jant/produit-04",
+   "slug": "passage-jant-produit-04",
+   "chapterId": "passage",
+   "archetypeSlug": "jant",
+   "name": "Jant 4",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/jant/produit-04.webp",
+    "collection/s01/passage/personnages/jant/look-04-01.webp",
+    "collection/s01/passage/personnages/jant/detail-04-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 50000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/djalann/produit-01",
+   "slug": "passage-djalann-produit-01",
+   "chapterId": "passage",
+   "archetypeSlug": "djalann",
+   "name": "Djaalan 1",
+   "description": "Sa joie n'est pas une naïveté : c'est sa manière d'entrer dans la pièce avant qu'on l'y invite.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/djalann/produit-01.webp",
+    "collection/s01/passage/personnages/djalann/look-01-01.webp",
+    "collection/s01/passage/personnages/djalann/detail-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 47000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/racine/produit-03",
+   "slug": "passage-racine-produit-03",
+   "chapterId": "passage",
+   "archetypeSlug": "racine",
+   "name": "Racine 3",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/racine/produit-03.webp",
+    "collection/s01/passage/personnages/racine/look-03-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "passage/fod/produit-02",
+   "slug": "passage-fod-produit-02",
+   "chapterId": "passage",
+   "archetypeSlug": "fod",
+   "name": "Fod 2",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/passage/personnages/fod/produit-02.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/jant/produit-05",
+   "slug": "exposition-jant-produit-05",
+   "chapterId": "exposition",
+   "archetypeSlug": "jant",
+   "name": "Jant 5 (tshirts)",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/jant/produit-05.webp",
+    "collection/s01/exposition/personnages/jant/look-05-01.webp",
+    "collection/s01/exposition/personnages/jant/detail-05-01.webp",
+    "collection/s01/exposition/personnages/jant/produit-06.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 15000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/jant/produit-07",
+   "slug": "exposition-jant-produit-07",
+   "chapterId": "exposition",
+   "archetypeSlug": "jant",
+   "name": "Jant 6",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/jant/produit-07.webp",
+    "collection/s01/exposition/personnages/jant/look-07-01.webp",
+    "collection/s01/exposition/personnages/jant/detail-07-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/jant/produit-08",
+   "slug": "exposition-jant-produit-08",
+   "chapterId": "exposition",
+   "archetypeSlug": "jant",
+   "name": "Jant 7 (édition spéciale pièce de collection)",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/jant/produit-08.webp",
+    "collection/s01/exposition/personnages/jant/look-08-01.webp",
+    "collection/s01/exposition/personnages/jant/detail-08-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 75000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/gue-am/produit-08",
+   "slug": "exposition-gue-am-produit-08",
+   "chapterId": "exposition",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 8 (pants)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/gue-am/produit-08.webp",
+    "collection/s01/exposition/personnages/gue-am/produit-09.webp",
+    "collection/s01/exposition/personnages/gue-am/produit-10.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 25000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/gue-am/produit-11",
+   "slug": "exposition-gue-am-produit-11",
+   "chapterId": "exposition",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 9",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/gue-am/produit-11.webp",
+    "collection/s01/exposition/personnages/gue-am/look-11-01.webp",
+    "collection/s01/exposition/personnages/gue-am/detail-11-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 60000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "exposition/gue-am/produit-12",
+   "slug": "exposition-gue-am-produit-12",
+   "chapterId": "exposition",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 10 (édition spéciale pièce de collection)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/exposition/personnages/gue-am/produit-12.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 50000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/yaranka/produit-01",
+   "slug": "feu-yaranka-produit-01",
+   "chapterId": "feu",
+   "archetypeSlug": "yaranka",
+   "name": "Yaranka 1",
+   "description": "Aucun code. Aucune frontière. Il n'y avait jamais eu de ligne, juste quelqu'un qui avait eu peur que tu la franchisses.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/yaranka/produit-01.webp",
+    "collection/s01/feu/personnages/yaranka/look-01-01.webp",
+    "collection/s01/feu/personnages/yaranka/detail-01-01.webp",
+    "collection/s01/feu/personnages/yaranka/look-01-02.webp",
+    "collection/s01/feu/personnages/yaranka/detail-01-02.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/yaranka/produit-02",
+   "slug": "feu-yaranka-produit-02",
+   "chapterId": "feu",
+   "archetypeSlug": "yaranka",
+   "name": "Yaranka 2",
+   "description": "Aucun code. Aucune frontière. Il n'y avait jamais eu de ligne, juste quelqu'un qui avait eu peur que tu la franchisses.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/yaranka/produit-02.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/jant/produit-08",
+   "slug": "feu-jant-produit-08",
+   "chapterId": "feu",
+   "archetypeSlug": "jant",
+   "name": "Jant 8",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/jant/produit-08.webp",
+    "collection/s01/feu/personnages/jant/look-08-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/jant/produit-09",
+   "slug": "feu-jant-produit-09",
+   "chapterId": "feu",
+   "archetypeSlug": "jant",
+   "name": "Jant 9",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/jant/produit-09.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/jant/produit-10",
+   "slug": "feu-jant-produit-10",
+   "chapterId": "feu",
+   "archetypeSlug": "jant",
+   "name": "Jant 10",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/jant/produit-10.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "feu/panda/produit-11",
+   "slug": "feu-panda-produit-11",
+   "chapterId": "feu",
+   "archetypeSlug": "panda",
+   "name": "Gé Am 11",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/feu/personnages/panda/produit-11.webp",
+    "collection/s01/feu/personnages/panda/look-11-01.webp",
+    "collection/s01/feu/personnages/panda/detail-11-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 45000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/panda/produit-01",
+   "slug": "ge-am-panda-produit-01",
+   "chapterId": "ge-am",
+   "archetypeSlug": "panda",
+   "name": "Panda 1",
+   "description": "Il a traversé les moqueries et en est sorti plus libre que ceux qui l'ont moqué.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/panda/produit-01.webp",
+    "collection/s01/ge-am/personnages/panda/look-01-01.webp",
+    "collection/s01/ge-am/personnages/panda/detail-01-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 60000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-12",
+   "slug": "ge-am-gue-am-produit-12",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 12 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-12.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 70000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-13",
+   "slug": "ge-am-gue-am-produit-13",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 13 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-13.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 60000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-14",
+   "slug": "ge-am-gue-am-produit-14",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 14 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-14.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 70000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-15",
+   "slug": "ge-am-gue-am-produit-15",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 15 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-15.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 50000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-16",
+   "slug": "ge-am-gue-am-produit-16",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 16 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-16.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 75000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-17",
+   "slug": "ge-am-gue-am-produit-17",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 17 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-17.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 110000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-18",
+   "slug": "ge-am-gue-am-produit-18",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 18 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-18.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 65000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "ge-am/gue-am/produit-19",
+   "slug": "ge-am-gue-am-produit-19",
+   "chapterId": "ge-am",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 19 (chapitre éponyme)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/ge-am/personnages/gue-am/produit-19.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 75000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "racine/racine/produit-04",
+   "slug": "racine-racine-produit-04",
+   "chapterId": "racine",
+   "archetypeSlug": "racine",
+   "name": "Racine 4 (chapitre éponyme)",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/racine/personnages/racine/produit-04.webp",
+    "collection/s01/racine/personnages/racine/look-04-01.webp",
+    "collection/s01/racine/personnages/racine/detail-04-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "racine/racine/produit-05",
+   "slug": "racine-racine-produit-05",
+   "chapterId": "racine",
+   "archetypeSlug": "racine",
+   "name": "Racine 5 (chapitre éponyme)",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/racine/personnages/racine/produit-05.webp",
+    "collection/s01/racine/personnages/racine/look-05-01.webp",
+    "collection/s01/racine/personnages/racine/detail-05-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "racine/racine/produit-06",
+   "slug": "racine-racine-produit-06",
+   "chapterId": "racine",
+   "archetypeSlug": "racine",
+   "name": "Racine 6 (chapitre éponyme)",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/racine/personnages/racine/produit-06.webp",
+    "collection/s01/racine/personnages/racine/look-06-01.webp",
+    "collection/s01/racine/personnages/racine/detail-06-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "racine/racine/produit-07",
+   "slug": "racine-racine-produit-07",
+   "chapterId": "racine",
+   "archetypeSlug": "racine",
+   "name": "Racine 7 (chapitre éponyme)",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/racine/personnages/racine/produit-07.webp",
+    "collection/s01/racine/personnages/racine/look-07-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "racine/racine/produit-08",
+   "slug": "racine-racine-produit-08",
+   "chapterId": "racine",
+   "archetypeSlug": "racine",
+   "name": "Racine 8 (chapitre éponyme)",
+   "description": "La rue était là depuis toujours. C'est toi qui n'avais pas encore décidé d'y être.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/racine/personnages/racine/produit-08.webp",
+    "collection/s01/racine/personnages/racine/look-01.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 55000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/djalann/produit-02",
+   "slug": "mbougir-djalann-produit-02",
+   "chapterId": "mbougir",
+   "archetypeSlug": "djalann",
+   "name": "Djaalan 2",
+   "description": "Sa joie n'est pas une naïveté : c'est sa manière d'entrer dans la pièce avant qu'on l'y invite.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/djalann/look-01.webp",
+    "collection/s01/mbougir/cast/djalane/img-02.webp",
+    "collection/s01/mbougir/cast/djalane/img-08.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 85000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/fod/produit-03",
+   "slug": "mbougir-fod-produit-03",
+   "chapterId": "mbougir",
+   "archetypeSlug": "fod",
+   "name": "Fod 3",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/fod/produit-03.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 100000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/fod/produit-04",
+   "slug": "mbougir-fod-produit-04",
+   "chapterId": "mbougir",
+   "archetypeSlug": "fod",
+   "name": "Fod 4",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/fod/produit-04.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 60000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/fod/produit-05",
+   "slug": "mbougir-fod-produit-05",
+   "chapterId": "mbougir",
+   "archetypeSlug": "fod",
+   "name": "Fod 5",
+   "description": "Le sable ne résiste pas au vent. Il se laisse traverser. Et il est encore là quand le vent est parti.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/fod/produit-05.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 70000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/gue-am/produit-20",
+   "slug": "mbougir-gue-am-produit-20",
+   "chapterId": "mbougir",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 20",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/gue-am/produit-20.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 95000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/gue-am/produit-21",
+   "slug": "mbougir-gue-am-produit-21",
+   "chapterId": "mbougir",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 21",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/gue-am/produit-21.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 90000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/gue-am/produit-22",
+   "slug": "mbougir-gue-am-produit-22",
+   "chapterId": "mbougir",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 22 (pièce unique)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/gue-am/produit-22.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 160000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/gue-am/produit-23",
+   "slug": "mbougir-gue-am-produit-23",
+   "chapterId": "mbougir",
+   "archetypeSlug": "gue-am",
+   "name": "Gé Am 23 (pièce unique)",
+   "description": "Il a grandi avec les épaules rentrées. Aujourd'hui, chaque couleur qu'il porte est une réponse.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/gue-am/produit-23.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 130000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/jant/produit-11",
+   "slug": "mbougir-jant-produit-11",
+   "chapterId": "mbougir",
+   "archetypeSlug": "jant",
+   "name": "Jant 11",
+   "description": "Il n'essaie pas d'être le centre. Mais la lumière tombe toujours sur lui en premier.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/jant/produit-11.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 70000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/mossane/produit-02",
+   "slug": "mbougir-mossane-produit-02",
+   "chapterId": "mbougir",
+   "archetypeSlug": "mossane",
+   "name": "Mossane 2",
+   "description": "Elle a grandi entre plusieurs mondes. Et elle voit des choses que les autres ne voient pas encore.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/mossane/produit-02.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 70000,
+     "isDefault": true
+    }
+   ]
+  },
+  {
+   "legacyKey": "mbougir/mossane/produit-03",
+   "slug": "mbougir-mossane-produit-03",
+   "chapterId": "mbougir",
+   "archetypeSlug": "mossane",
+   "name": "Mossane 3",
+   "description": "Elle a grandi entre plusieurs mondes. Et elle voit des choses que les autres ne voient pas encore.",
+   "material": "Tissus locaux, confection à Dakar",
+   "images": [
+    "collection/s01/mbougir/personnages/mossane/produit-03.webp"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "label": "Pièce",
+     "priceXof": 50000,
+     "isDefault": true
+    }
+   ]
+  }
+ ]
+}

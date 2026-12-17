@@ -1,0 +1,82 @@
+import "server-only";
+import snapshot from "@/data/catalogue.json";
+import { createClient } from "@supabase/supabase-js";
+
+export type Variant = { label: string; priceXof: number; isDefault: boolean };
+export type Product = {
+  legacyKey: string;
+  slug: string;
+  chapterId: string;
+  archetypeSlug: string | null;
+  name: string;
+  description: string | null;
+  material: string | null;
+  images: string[];
+  sizes: string[];
+  variants: Variant[];
+};
+export type Chapter = { id: string; slug: string; position: number; name: string; meaning: string | null; story?: string | null };
+export type Archetype = {
+  slug: string;
+  name: string;
+  meaning: string | null;
+  story: string | null;
+  wears: string | null;
+  forWhom: string | null;
+  released: boolean;
+  modelPath: string | null;
+  coverPath: string | null;
+};
+type Catalogue = { chapters: Chapter[]; archetypes: Archetype[]; products: Product[] };
+
+/**
+ * Le catalogue vient de Supabase quand le projet est branché,
+ * sinon de l'export local de l'ancien site (src/data/catalogue.json).
+ */
+async function load(): Promise<Catalogue> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return snapshot as Catalogue;
+
+  const db = createClient(url, key, { auth: { persistSession: false } });
+  const [ch, ar, pr] = await Promise.all([
+    db.from("chapters").select("id,slug,position,name,meaning,story").order("position"),
+    db.from("archetypes").select("slug,name,meaning,story,wears,for_whom,released,model_path,cover_path"),
+    db
+      .from("products")
+      .select("legacy_key,slug,chapter_id,archetype_slug,name,description,material,images,sizes,variants(label,price_xof,is_default,position)")
+      .eq("published", true),
+  ]);
+  if (ch.error || ar.error || pr.error) throw new Error("Catalogue indisponible");
+  return {
+    chapters: ch.data,
+    archetypes: ar.data.map((a) => ({
+      slug: a.slug, name: a.name, meaning: a.meaning, story: a.story, wears: a.wears,
+      forWhom: a.for_whom, released: a.released, modelPath: a.model_path, coverPath: a.cover_path,
+    })),
+    products: pr.data.map((p) => ({
+      legacyKey: p.legacy_key, slug: p.slug, chapterId: p.chapter_id, archetypeSlug: p.archetype_slug,
+      name: p.name, description: p.description, material: p.material, images: p.images, sizes: p.sizes,
+      variants: [...(p.variants ?? [])]
+        .sort((a, b) => a.position - b.position)
+        .map((v) => ({ label: v.label, priceXof: v.price_xof, isDefault: v.is_default })),
+    })),
+  };
+}
+
+export async function getCatalogue() {
+  const c = await load();
+  const archetypeBySlug = new Map(c.archetypes.map((a) => [a.slug, a]));
+  return { ...c, archetypeBySlug };
+}
+
+export function defaultVariant(p: Product): Variant {
+  return p.variants.find((v) => v.isDefault) ?? p.variants[0];
+}
+
+export function formatXof(n: number): string {
+  return `${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, " ")} FCFA`;
+}
+
+/** Ordre des archétypes dans le parcours */
+export const ARCHETYPE_ORDER = ["gue-am", "jant", "miik", "djalann", "panda", "diaak", "yaranka", "racine", "mossane", "fod", "sukox"];

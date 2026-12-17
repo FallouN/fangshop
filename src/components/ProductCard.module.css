@@ -1,0 +1,10 @@
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--nuit-2); transition: border-color 0.25s ease; }
+.card:hover { border-color: rgba(147, 197, 206, 0.35); }
+.media { position: relative; aspect-ratio: 3 / 4; background: var(--encre); overflow: hidden; }
+.media img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.card:hover .media img { transform: scale(1.03); }
+.body { padding: 0.9rem 1rem 1.1rem; }
+.meta { margin: 0 0 0.3rem; color: var(--ciel); font-size: 0.72rem; letter-spacing: 0.04em; }
+.name { margin: 0 0 0.35rem; font-family: var(--font-titre); font-size: 1rem; line-height: 1.25; }
+.name a { text-decoration: none; }
+.price { margin: 0; color: var(--muted); font-size: 0.88rem; }

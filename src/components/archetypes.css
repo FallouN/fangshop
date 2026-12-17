@@ -1,0 +1,439 @@
+/* Page archétypes : un archétype à la fois, beaucoup d'air */
+
+.arch {
+  --arch-ink: #1e1917;
+  --arch-cream: var(--creme);
+  --arch-muted: rgba(240, 232, 211, 0.62);
+  --arch-line: rgba(240, 232, 211, 0.12);
+  --arch-ciel: var(--ciel);
+  --arch-terra: var(--terracotta);
+  --arch-pad: clamp(1.25rem, 6vw, 6rem);
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 5rem) var(--arch-pad) clamp(3rem, 8vh, 6rem);
+  color: var(--arch-cream);
+}
+
+.arch__head {
+  max-width: 34rem;
+  margin-bottom: clamp(2rem, 6vh, 4.5rem);
+}
+
+.arch__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.arch__intro {
+  margin: 0;
+  color: var(--arch-muted);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.arch__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: center;
+}
+
+/* Scène */
+.arch__stage {
+  position: relative;
+  height: clamp(520px, 72vh, 780px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.arch__halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(92%, 560px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(147, 197, 206, 0.16) 0%, rgba(147, 197, 206, 0.05) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.arch__ground {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2rem;
+  width: min(58%, 340px);
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, transparent 70%);
+  border-bottom: 1px solid rgba(153, 93, 82, 0.55);
+  pointer-events: none;
+}
+
+.arch__model.archetype-model {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(100% - 3.5rem);
+  margin-bottom: 3.5rem;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.arch__model.archetype-model:active {
+  cursor: grabbing;
+}
+
+.arch__model .archetype-model__cover {
+  height: 100%;
+  width: auto;
+}
+
+.arch__nav {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 232, 211, 0.28);
+  background: transparent;
+  color: var(--arch-cream);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.arch__nav svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch__nav:hover {
+  border-color: var(--arch-ciel);
+  background: rgba(147, 197, 206, 0.08);
+}
+
+.arch__nav:focus-visible,
+.arch__index-item:focus-visible {
+  outline: 2px solid var(--arch-ciel);
+  outline-offset: 3px;
+}
+
+.arch__nav--prev {
+  left: calc(50% - 10.5rem);
+}
+
+.arch__nav--next {
+  right: calc(50% - 10.5rem);
+}
+
+.arch__hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 48px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  color: var(--arch-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Fiche */
+.arch__sheet {
+  max-width: 30rem;
+  animation: arch-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes arch-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.arch__meaning {
+  margin: 0 0 0.75rem;
+  color: var(--arch-ciel);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.arch__name {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--arch-cream);
+}
+
+.arch__story {
+  margin: 0 0 2.25rem;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.75;
+  color: rgba(240, 232, 211, 0.86);
+  text-align: left;
+  hyphens: manual;
+}
+
+.arch__facts {
+  margin: 0 0 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.arch__fact {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--arch-line);
+}
+
+.arch__fact dt {
+  margin-bottom: 0.5rem;
+  color: var(--arch-ciel);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.arch__fact dd {
+  margin: 0;
+  color: var(--arch-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.arch__cta {
+  display: inline-flex;
+}
+
+.arch__soon {
+  margin: 0;
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--arch-line);
+  border-radius: 999px;
+  color: var(--arch-muted);
+  font-size: 0.85rem;
+}
+
+/* Liste des archétypes */
+.arch__index {
+  margin-top: clamp(3rem, 9vh, 6rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--arch-line);
+}
+
+.arch__index-track {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.arch__index-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--arch-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0.55;
+  position: relative;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.arch__index-item img {
+  height: 72px;
+  width: auto;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.arch__index-item span {
+  white-space: nowrap;
+}
+
+.arch__index-item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--arch-terra);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.arch__index-item:hover {
+  opacity: 0.9;
+}
+
+.arch__index-item.is-active {
+  opacity: 1;
+  color: var(--arch-cream);
+}
+
+.arch__index-item.is-active::after {
+  width: 24px;
+}
+
+/* Tablette */
+@media (max-width: 1100px) {
+  .arch__main {
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .arch__index-track {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .arch__index-track::-webkit-scrollbar {
+    display: none;
+  }
+  .arch__index-item {
+    flex: 0 0 auto;
+    width: 84px;
+    scroll-snap-align: center;
+  }
+}
+
+/* Téléphone */
+@media (max-width: 860px) {
+  .arch {
+    padding-top: 2rem;
+  }
+  .arch__head {
+    margin-bottom: 1.5rem;
+  }
+  .arch__main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .arch__stage {
+    height: clamp(400px, 60vh, 560px);
+  }
+  .arch__model.archetype-model {
+    height: calc(100% - 1rem);
+    margin-bottom: 1rem;
+  }
+  .arch__ground {
+    bottom: 0.4rem;
+  }
+  .arch__hint {
+    display: none;
+  }
+  .arch__nav {
+    bottom: 45%;
+    width: 44px;
+    height: 44px;
+    background: rgba(30, 25, 23, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .arch__nav--prev {
+    left: 0;
+  }
+  .arch__nav--next {
+    right: 0;
+  }
+  .arch__sheet {
+    max-width: none;
+  }
+  .arch__name {
+    margin-bottom: 1.25rem;
+  }
+  .arch__index {
+    margin-top: 3rem;
+    margin-left: calc(var(--arch-pad) * -1);
+    margin-right: calc(var(--arch-pad) * -1);
+    padding-left: var(--arch-pad);
+  }
+  .arch__index-item img {
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch__sheet {
+    animation: none;
+  }
+  .arch__index-item,
+  .arch__index-item::after {
+    transition: none;
+  }
+}
+
+/* Ordinateur : tout l'archétype tient dans le premier écran */
+@media (min-width: 861px) {
+  .arch {
+    padding-top: clamp(1.5rem, 4vh, 2.5rem);
+  }
+  .arch__head {
+    max-width: none;
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-bottom: clamp(1rem, 3vh, 2rem);
+  }
+  .arch__title {
+    margin: 0;
+    white-space: nowrap;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+  }
+  .arch__intro {
+    max-width: 32rem;
+    font-size: 0.92rem;
+  }
+  .arch__stage {
+    height: clamp(460px, calc(100vh - 17rem), 760px);
+  }
+  .arch__main {
+    align-items: center;
+  }
+  .arch__name {
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    margin-bottom: 1.25rem;
+  }
+  .arch__story {
+    margin-bottom: 1.75rem;
+  }
+  .arch__facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    margin-bottom: 2rem;
+  }
+}

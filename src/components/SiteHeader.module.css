@@ -1,0 +1,25 @@
+.header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  height: var(--header-h); padding: 0 var(--pad);
+  background: rgba(30, 25, 23, 0.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-titre); letter-spacing: 0.3em; font-size: 0.95rem; }
+.nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
+.nav a { text-decoration: none; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid transparent; transition: color 0.2s ease; }
+.nav a:hover { color: var(--creme); }
+.nav a.active { color: var(--creme); border-bottom-color: var(--ciel); }
+.seal {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(147, 197, 206, 0.55); color: var(--ciel); text-decoration: none; font-size: 1.05rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.seal:hover { background: var(--ciel); color: var(--encre); }
+@media (max-width: 720px) {
+  .header { flex-wrap: wrap; height: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; row-gap: 0.4rem; }
+  .nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+  .nav a { font-size: 0.66rem; letter-spacing: 0.06em; white-space: nowrap; }
+  .logo span { font-size: 0.85rem; }
+}
