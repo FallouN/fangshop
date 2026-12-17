@@ -5,6 +5,7 @@
  */
 import "dotenv/config";
 import express from "express";
+import { buildPriceIndex, priceCartLines } from "./lib/pricing.mjs";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
@@ -1023,8 +1024,8 @@ app.post("/api/store/promo/validate", storeLimiter, (req, res) => {
 app.post("/api/store/orders", storeLimiter, (req, res) => {
   const {
     customer,
-    lines,
-    subtotalXof,
+    lines: clientLines,
+    subtotalXof: clientSubtotal,
     discountXof,
     totalXof,
     promoCode,
@@ -1035,11 +1036,19 @@ app.post("/api/store/orders", storeLimiter, (req, res) => {
   if (!customer?.name || !customer?.email || !customer?.phone) {
     return res.status(400).json({ error: "Coordonnées client incomplètes." });
   }
-  if (!Array.isArray(lines) || lines.length === 0) {
-    return res.status(400).json({ error: "Panier vide." });
-  }
-  if (typeof subtotalXof !== "number" || typeof totalXof !== "number") {
+  if (typeof totalXof !== "number") {
     return res.status(400).json({ error: "Montants invalides." });
+  }
+  /* Les prix viennent du catalogue, jamais du navigateur */
+  const priced = priceCartLines(
+    clientLines,
+    buildPriceIndex(readJson(CATALOG_FILE, { chapters: [] }), readJson(PRODUCTS_OVERRIDES_FILE, {})),
+  );
+  if (priced.error) return res.status(400).json({ error: priced.error });
+  const lines = priced.lines;
+  const subtotalXof = priced.subtotalXof;
+  if (typeof clientSubtotal === "number" && clientSubtotal !== subtotalXof) {
+    return res.status(409).json({ error: "Les prix ont changé. Recharge la page pour voir le panier à jour." });
   }
 
   const settings = getSettings();
@@ -1160,17 +1169,26 @@ function buildPendingPayload(body, customerAuth) {
   if (!customer?.name || !customer?.email || !customer?.phone) {
     return { error: "Coordonnées client incomplètes.", status: 400 };
   }
-  if (!Array.isArray(lines) || lines.length === 0) {
-    return { error: "Panier vide.", status: 400 };
-  }
-  if (typeof subtotalXof !== "number" || typeof totalXof !== "number") {
+  if (typeof totalXof !== "number") {
     return { error: "Montants invalides.", status: 400 };
+  }
+
+  /* Les prix viennent du catalogue, jamais du navigateur */
+  const priced = priceCartLines(
+    lines,
+    buildPriceIndex(readJson(CATALOG_FILE, { chapters: [] }), readJson(PRODUCTS_OVERRIDES_FILE, {})),
+  );
+  if (priced.error) return { error: priced.error, status: 400 };
+  const serverLines = priced.lines;
+  const serverSubtotal = priced.subtotalXof;
+  if (typeof subtotalXof === "number" && subtotalXof !== serverSubtotal) {
+    return { error: "Les prix ont changé. Recharge la page pour voir le panier à jour.", status: 409 };
   }
 
   const settings = getSettings();
   let promoDiscount = 0;
   if (promoCode) {
-    const check = validatePromo(promoCode, subtotalXof);
+    const check = validatePromo(promoCode, serverSubtotal);
     if (!check.valid) return { error: check.error, status: 400 };
     if (check.discountXof !== (discountXof ?? 0)) {
       return { error: "Montant remise incohérent.", status: 400 };
@@ -1182,17 +1200,17 @@ function buildPendingPayload(body, customerAuth) {
     zoneId: shippingZoneId,
     country: customer.country,
     city: customer.city,
-    subtotalXof,
+    subtotalXof: serverSubtotal,
   });
   const shippingXof = shippingQuote.shippingXof;
 
   let taxXof = 0;
   if (settings.tax.enabled && !settings.tax.included) {
-    const base = Math.max(0, subtotalXof - promoDiscount) + shippingXof;
+    const base = Math.max(0, serverSubtotal - promoDiscount) + shippingXof;
     taxXof = Math.round(base * (Number(settings.tax.rate) / 100));
   }
 
-  const expectedTotal = Math.max(0, subtotalXof - promoDiscount) + shippingXof + taxXof;
+  const expectedTotal = Math.max(0, serverSubtotal - promoDiscount) + shippingXof + taxXof;
   if (Math.abs(expectedTotal - totalXof) > 1) {
     return {
       error: `Total incohérent. Attendu ${expectedTotal}, reçu ${totalXof}.`,
@@ -1211,8 +1229,8 @@ function buildPendingPayload(body, customerAuth) {
     pendingPayload: {
       customerId: customerAuth?.customer?.id ?? null,
       customer,
-      lines,
-      subtotalXof,
+      lines: serverLines,
+      subtotalXof: serverSubtotal,
       discountXof: promoDiscount,
       promoCode: promoCode ?? null,
       shippingXof,
@@ -1222,7 +1240,7 @@ function buildPendingPayload(body, customerAuth) {
       taxRate: settings.tax.enabled ? settings.tax.rate : 0,
       taxIncluded: settings.tax.included,
       paymentMethod: chosenPayment,
-      totalXof,
+      totalXof: expectedTotal,
       notes: notes ?? "",
     },
   };

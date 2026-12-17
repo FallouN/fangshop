@@ -4,7 +4,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { http, adminLogin, adminFetch } from "../helpers/http.mjs";
-import { buildOrderPayload } from "../helpers/fixtures.mjs";
+import { buildOrderPayload, sampleLine } from "../helpers/fixtures.mjs";
 
 describe("Sécurité — headers de production", () => {
   it("Helmet pose des en-têtes de sécurité standards", async () => {
@@ -140,5 +140,37 @@ describe("Sécurité — limites de payload", () => {
     });
     // Express renvoie 413 ou bien le serveur ferme la connexion (catch)
     assert.ok(res.status >= 400 || res.body === null);
+  });
+});
+
+describe("Sécurité — prix falsifiés par le navigateur", () => {
+  it("POST /api/store/orders refuse un prix modifié", async () => {
+    const payload = await buildOrderPayload({ lines: [sampleLine({ priceXof: 1 })] });
+    const res = await http("/api/store/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    assert.equal(res.status, 409);
+  });
+
+  it("POST /api/store/checkout/start refuse un prix modifié", async () => {
+    const payload = await buildOrderPayload({ lines: [sampleLine({ priceXof: 1 })] });
+    const res = await http("/api/store/checkout/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    assert.equal(res.status, 409);
+  });
+
+  it("refuse une pièce qui n'existe pas", async () => {
+    const payload = await buildOrderPayload({ lines: [sampleLine({ productKey: "faux/x/y" })] });
+    const res = await http("/api/store/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    assert.equal(res.status, 400);
   });
 });

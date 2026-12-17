@@ -35,7 +35,7 @@ describe("CMS module", () => {
       for (const f of sec.fields) {
         assert.ok(f.id, `field sans id dans ${sec.id}`);
         assert.ok(
-          ["text", "textarea", "richtext", "list", "image", "url"].includes(f.type),
+          ["text", "textarea", "richtext", "list", "image", "url", "video"].includes(f.type),
           `field type invalide ${f.type}`
         );
       }
