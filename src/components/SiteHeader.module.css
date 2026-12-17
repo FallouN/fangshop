@@ -20,6 +20,13 @@
 @media (max-width: 720px) {
   .header { flex-wrap: wrap; height: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; row-gap: 0.4rem; }
   .nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
-  .nav a { font-size: 0.66rem; letter-spacing: 0.06em; white-space: nowrap; }
+  .nav { gap: 0.5rem; }
+  .nav a { font-size: 0.72rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap; }
   .logo span { font-size: 0.85rem; }
 }
+
+.tools { display: flex; align-items: center; gap: 0.6rem; }
+.cart { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--creme); }
+.cart:hover { border-color: rgba(240, 232, 211, 0.35); }
+.cart svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--terracotta); color: var(--creme); font-size: 0.7rem; display: grid; place-items: center; }

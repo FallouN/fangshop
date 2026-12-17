@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { HeaderNav } from "./HeaderNav";
+import { CartButton } from "./CartButton";
 import styles from "./SiteHeader.module.css";
 
 /** Menu : quatre entrées au plus, le sceau de l'Ohaso ouvre FANG Univers */
@@ -12,9 +13,12 @@ export function SiteHeader() {
         <span>FANG</span>
       </Link>
       <HeaderNav />
+      <div className={styles.tools}>
+      <CartButton />
       <a href="https://fangunivers.com" className={styles.seal} aria-label="FANG Univers" title="FANG Univers">
         <span className="ohaso" aria-hidden="true">fang</span>
       </a>
+      </div>
     </header>
   );
 }

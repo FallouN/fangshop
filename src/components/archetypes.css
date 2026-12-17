@@ -437,3 +437,5 @@
     margin-bottom: 2rem;
   }
 }
+
+.arch__ohaso { font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: var(--ciel); margin-bottom: 1rem; }

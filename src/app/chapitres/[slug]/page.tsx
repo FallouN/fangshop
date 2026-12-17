@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCatalogue } from "@/lib/catalogue";
 import { ProductCard } from "@/components/ProductCard";
+import { OhasoTrace } from "@/components/OhasoTrace";
 import styles from "./chapitre.module.css";
 
 type Params = Promise<{ slug: string }>;
@@ -30,6 +31,7 @@ export default async function ChapitrePage({ params }: { params: Params }) {
     <div className={styles.page}>
       <header className={styles.head}>
         <p className={styles.index}>Chapitre {c.position}, saison 0</p>
+        <OhasoTrace text={c.name} className={styles.ohaso} />
         <h1 className={styles.title}>{c.name}</h1>
         {c.meaning ? <p className={styles.meaning}>{c.meaning}</p> : null}
         {c.story ? <p className={styles.story}>{c.story}</p> : null}

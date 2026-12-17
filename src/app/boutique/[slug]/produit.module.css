@@ -17,3 +17,5 @@
   .gallery { grid-auto-flow: column; grid-auto-columns: 85%; overflow-x: auto; scroll-snap-type: x mandatory; }
   .shot { scroll-snap-align: start; }
 }
+.wa { color: var(--muted); font-size: 0.85rem; }
+.wa:hover { color: var(--creme); }

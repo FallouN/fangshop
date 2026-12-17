@@ -16,6 +16,16 @@ export function SiteFooter() {
           <Link href="/boutique/catalogue">Toutes les pièces</Link>
           <Link href="/archetypes">Les archétypes</Link>
         </nav>
+        <nav aria-label="Aide">
+          <p className={styles.label}>Aide</p>
+          <Link href="/pages/guide-tailles">Guide des tailles</Link>
+          <Link href="/pages/faq">Questions fréquentes</Link>
+          <Link href="/pages/retours">Retours et échanges</Link>
+          <Link href="/pages/cgv">Conditions de vente</Link>
+          <Link href="/pages/confidentialite">Confidentialité</Link>
+          <Link href="/mentions-legales">Mentions légales</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
         <nav aria-label="FANG Univers">
           <p className={styles.label}>FANG Univers</p>
           <a href="https://fangunivers.com">FANG Univers</a>

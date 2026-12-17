@@ -1,11 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getCatalogue, defaultVariant, formatXof } from "@/lib/catalogue";
+import { AddToCart } from "@/components/AddToCart";
 import styles from "./produit.module.css";
 
 type Params = Promise<{ slug: string }>;
+
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const { products } = await getCatalogue();
@@ -20,13 +23,21 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: p.name, description: p.description ?? `${p.name}, pièce FANG faite à la main à Dakar.`, openGraph: { images: [`/${p.images[0]}`] } };
 }
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "221781879738";
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "221773063356";
 
 export default async function ProduitPage({ params }: { params: Params }) {
   const { slug } = await params;
   const { products, chapters, archetypeBySlug } = await getCatalogue();
   const p = products.find((x) => x.slug === slug);
-  if (!p) notFound();
+  if (!p) {
+    /* ancien lien du type chapitre-archetype : première pièce correspondante */
+    const legacy = products.find((x) => {
+      const c = chapters.find((ch) => ch.id === x.chapterId);
+      return c && `${c.slug}-${x.archetypeSlug}` === slug;
+    });
+    if (legacy) permanentRedirect(`/boutique/${legacy.slug}`);
+    notFound();
+  }
   const a = p.archetypeSlug ? archetypeBySlug.get(p.archetypeSlug) : undefined;
   const ch = chapters.find((c) => c.id === p.chapterId);
   const v = defaultVariant(p);
@@ -58,14 +69,8 @@ export default async function ProduitPage({ params }: { params: Params }) {
           {ch ? <Link href={`/chapitres/${ch.slug}`}>chapitre {ch.name}</Link> : null}
         </p>
         <h1 className={styles.name}>{p.name}</h1>
-        <p className={styles.price}>{formatXof(v.priceXof)}</p>
-        {p.variants.length > 1 ? (
-          <ul className={styles.variants}>
-            {p.variants.map((x) => <li key={x.label}>{x.label}, {formatXof(x.priceXof)}</li>)}
-          </ul>
-        ) : null}
-        <p className={styles.sizes}>Tailles : {p.sizes.join(", ")}</p>
-        <a className="btn btn--plein" href={`https://wa.me/${WHATSAPP}?text=${message}`}>Commander sur WhatsApp</a>
+        <AddToCart slug={p.slug} name={p.name} image={p.images[0]} sizes={p.sizes} variants={p.variants} />
+        <a className={styles.wa} href={`https://wa.me/${WHATSAPP}?text=${message}`}>Une question sur cette pièce ? Écris nous sur WhatsApp</a>
         {a?.story ? <p className={styles.story}>{a.story}</p> : null}
         {p.material ? <p className={styles.material}>{p.material}</p> : null}
       </aside>

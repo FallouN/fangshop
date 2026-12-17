@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CartProvider } from "@/components/CartProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,10 +18,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr">
       <body>
-        <a href="#contenu" className="visually-hidden">Aller au contenu</a>
-        <SiteHeader />
-        <main id="contenu">{children}</main>
-        <SiteFooter />
+        <CartProvider>
+          <a href="#contenu" className="visually-hidden">Aller au contenu</a>
+          <SiteHeader />
+          <main id="contenu">{children}</main>
+          <SiteFooter />
+        </CartProvider>
       </body>
     </html>
   );

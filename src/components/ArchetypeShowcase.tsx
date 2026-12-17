@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { OhasoSvg, type OhasoEntry } from "./OhasoSvg";
 
 /* three.js ne se charge que sur cette page, après l'affichage */
 const ArchetypeModel = dynamic(() => import("./ArchetypeModel").then((m) => m.ArchetypeModel), { ssr: false });
@@ -18,6 +19,7 @@ export type RosterEntry = {
   modelPath: string;
   coverPath: string;
   pieces: number;
+  ohaso: OhasoEntry | null;
 };
 
 export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
@@ -82,6 +84,7 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
         </div>
 
         <article className="arch__sheet" key={active.slug} aria-live="polite">
+          {active.ohaso ? <OhasoSvg entry={active.ohaso} className="arch__ohaso" /> : null}
           {active.meaning ? <p className="arch__meaning">{active.meaning}</p> : null}
           <h2 className="arch__name">{active.name}</h2>
           {active.story ? <p className="arch__story">{active.story}</p> : null}
