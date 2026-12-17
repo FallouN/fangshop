@@ -154,7 +154,7 @@ export function CollectionChapterCard({
 
           {!isEmpty ? (
             <Link
-              to={`/boutique?chapitre=${chapter.id}`}
+              to={`/boutique/catalogue?chapitre=${chapter.id}`}
               className="chapter-showcase__cta chapter-showcase__cta--solid"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

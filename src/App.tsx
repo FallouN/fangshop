@@ -5,7 +5,6 @@ import { ScenePhaseProvider } from "@/context/ScenePhaseProvider";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { MusicToggle } from "@/components/ui/MusicToggle";
-import { ThreeDToggle } from "@/components/ui/ThreeDToggle";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { CartToast } from "@/components/ui/CartToast";
 import { HomePage } from "@/pages/HomePage";
@@ -25,6 +24,7 @@ import { ContactPage } from "@/pages/ContactPage";
 import { CmsProvider } from "@/context/CmsContext";
 import { FooterSection } from "@/sections/FooterSection";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { ShopChaptersPage } from "@/pages/ShopChaptersPage";
 
 const ShopPage = lazy(() =>
   import("@/pages/ShopPage").then((m) => ({ default: m.ShopPage }))
@@ -70,7 +70,6 @@ function MainSite() {
               <GrainOverlay />
               <SiteHeader />
               <MusicToggle />
-              <ThreeDToggle />
               <CartDrawer />
               <CartToast />
               <Routes>
@@ -82,8 +81,9 @@ function MainSite() {
                     </ScenePhaseProvider>
                   }
                 />
+                <Route path="/boutique" element={<ShopChaptersPage />} />
                 <Route
-                  path="/boutique"
+                  path="/boutique/catalogue"
                   element={
                     <Suspense fallback={<RouteFallback />}>
                       <ShopPage />

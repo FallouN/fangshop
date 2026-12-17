@@ -1,28 +1,3 @@
-export const creator = {
-  name: "Fallou Ngom",
-  role: "Fondateur et directeur artistique",
-  city: "Dakar, Sénégal",
-  paragraphs: [
-    "Fallou Ngom a grandi en se sentant « décalé » par les codes de la mode. Plutôt que de s'y conformer, il a créé l'espace qui lui manquait, où le vêtement sert à se libérer plutôt qu'à rentrer dans un moule.",
-  ],
-  inspirations: [
-    "Folklore sérère",
-    "Contes des veillées",
-    "Parole des griots",
-    "Mangas et jeux vidéo",
-  ],
-  stances: [
-    {
-      title: "Notre terrain",
-      body: "L'émancipation par le vêtement. Une écriture propre. La confiance en soi comme un droit.",
-    },
-    {
-      title: "Nos partis pris",
-      body: "Loin du luxe froid, du folklore « afro » et du streetwear générique.",
-    },
-  ],
-} as const;
-
 export type RecognitionIcon = "laurel" | "mannequin" | "scissors";
 
 export type RecognitionImageFit = "cover" | "contain";

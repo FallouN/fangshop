@@ -1,18 +1,13 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getChapterBySlug } from "@/content/chapters";
 import { resolveChapterNarrative } from "@/content/chapterNarrative";
 import { formatPriceXof, getProductsForChapter } from "@/content/shop";
 import { copy } from "@/content/copy";
-import { useWebGLSupport } from "@/hooks/useWebGLSupport";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { usePersonnageAmbient } from "@/personnage/usePersonnageAmbient";
-import type { PersonnageSceneRef } from "@/r3f/personnage/Personnage3DContext";
 import type { ChapterNarrativeArtifact } from "@/content/chapters";
-import { use3DOptIn } from "@/hooks/use3DOptIn";
 
-const PersonnageImmersiveCanvas = lazy(() => import("@/r3f/personnage/PersonnageImmersiveCanvas"));
 
 const SCENE_COUNT = 7;
 
@@ -46,14 +41,14 @@ function ChapterMark({ n }: { n: string }) {
   );
 }
 
+/** Panneau en cours (0 à 6) et progression dans ce panneau (0 à 1) */
+type PersonnageSceneRef = { index: number; local: number };
+
 export function PersonnagePage() {
   const { slug } = useParams<{ slug: string }>();
   const chapter = slug ? getChapterBySlug(slug) : undefined;
   const chapterProducts = chapter ? getProductsForChapter(chapter.id) : [];
   const product = chapterProducts[0];
-  const webgl = useWebGLSupport();
-  const { enabled: threeD } = use3DOptIn();
-  const reduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const scroll01 = useRef(0);
   const sceneRef = useRef<PersonnageSceneRef>({ index: 0, local: 0 });
@@ -107,17 +102,9 @@ export function PersonnagePage() {
 
   return (
     <div ref={rootRef} id="contenu-principal" className="personnage-doc" style={cssVars} aria-label={`Documentaire, ${chapter.name}`}>
-      {webgl && threeD ? (
-        <div className="personnage-doc__atmos" aria-hidden="true">
-          <Suspense fallback={null}>
-            <PersonnageImmersiveCanvas chapter={chapter} scroll01={scroll01} scene={sceneRef} reduced={reduced} />
-          </Suspense>
-        </div>
-      ) : (
-        <div className="personnage-doc__atmos personnage-doc__atmos--photo" aria-hidden="true">
-          <img src={heroImage} alt="" />
-        </div>
-      )}
+      <div className="personnage-doc__atmos personnage-doc__atmos--photo" aria-hidden="true">
+        <img src={heroImage} alt="" />
+      </div>
 
       <div className="personnage-doc__veil" aria-hidden="true" />
       <div className="personnage-doc__grain" aria-hidden="true" />
@@ -173,7 +160,7 @@ export function PersonnagePage() {
                       {copy.collectionSeeChapter}, {copy.collectionPersonnagesLabel.toLowerCase()}
                     </Link>
                     <Link
-                      to={`/boutique?personnage=${chapter.id}`}
+                      to={`/boutique/catalogue?personnage=${chapter.id}`}
                       className="cta cta--ghost personnage-doc__hero-cta personnage-doc__hero-cta--secondary"
                     >
                       {copy.personnageShopBrowseCharacter}
@@ -307,7 +294,7 @@ export function PersonnagePage() {
                   </Link>
                 ) : null}
                 <nav className="personnage-doc__nav" aria-label="Liens">
-                  <Link to={product ? `/boutique?personnage=${chapter.id}` : "/boutique"}>Boutique</Link>
+                  <Link to={product ? `/boutique/catalogue?personnage=${chapter.id}` : "/boutique"}>Boutique</Link>
                   <a href="https://www.instagram.com/fanglamarque/" target="_blank" rel="noreferrer">
                     Instagram
                   </a>

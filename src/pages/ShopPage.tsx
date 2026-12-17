@@ -120,12 +120,12 @@ export function ShopPage() {
       <Seo
         title={`Boutique, ${settings.brand.name}`}
         description="Toutes les pièces de la Saison 0, Nell Fang. Production artisanale à Dakar."
-        url={`${siteUrl}/boutique`}
+        url={`${siteUrl}/boutique/catalogue`}
       />
 
       <header className="shop-catalog-header">
-        <Link to="/collection" className="shop-catalog-header__back">
-          Les chapitres
+        <Link to="/boutique" className="shop-catalog-header__back">
+          La boutique par chapitres
         </Link>
         <div className="shop-catalog-header__row">
           <h1 className="shop-catalog-header__title">Boutique</h1>

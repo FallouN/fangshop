@@ -124,7 +124,7 @@ export function ArchetypeShowcase() {
           {active.chapterSlug ? (
             <Link
               className="cta cta--solid arch__cta"
-              to={`/boutique?archetype=${active.characterSlug}`}
+              to={`/boutique/catalogue?archetype=${active.characterSlug}`}
             >
               <span>Voir toutes ses pièces</span>
             </Link>

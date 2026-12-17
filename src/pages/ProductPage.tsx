@@ -296,7 +296,7 @@ function ProductPageView({ product, slug }: { product: ShopProduct; slug?: strin
               {copy.checkoutDirect}
             </button>
             <Link
-              to={chapter ? `/boutique?chapitre=${chapter.id}` : "/boutique"}
+              to={chapter ? `/boutique/catalogue?chapitre=${chapter.id}` : "/boutique"}
               className="product-page__continue-link"
             >
               {chapter ? copy.productPageContinueCharacterBoutique : copy.productPageContinueShopping}

@@ -14,7 +14,7 @@ export function CollectionHero() {
           steps={[
             { label: "Accueil", to: "/" },
             { label: "Collection", current: true },
-            { label: "Commander", to: "/boutique" },
+            { label: "Commander", to: "/boutique/catalogue" },
           ]}
         />
 

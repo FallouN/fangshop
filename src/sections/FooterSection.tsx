@@ -63,7 +63,7 @@ export function FooterSection() {
 
         <nav className="footer__block" aria-label="Boutique">
           <p className="footer__label">Boutique</p>
-          <Link to="/boutique">Toutes les pièces</Link>
+          <Link to="/boutique/catalogue">Toutes les pièces</Link>
           <a href="/#pieces-phares">Pièces phares</a>
           <Link to="/archetype">Archétypes</Link>
           <Link to="/collection">Les dix chapitres</Link>

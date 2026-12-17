@@ -1,44 +1,32 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState, useCallback } from "react";
+import { useLayoutEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Loader } from "@/components/ui/Loader";
 import { HeroSection } from "@/sections/HeroSection";
-import { StorySection } from "@/sections/StorySection";
 import { ChaptersSection } from "@/sections/ChaptersSection";
-import { CreatorSection } from "@/sections/CreatorSection";
 import { RecognitionSection } from "@/sections/RecognitionSection";
 import { ManifestSection } from "@/sections/ManifestSection";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
-import { homeMarqueeMeanings, homeMarqueeNames } from "@/content/characterProfiles";
+import { homeMarqueeNames } from "@/content/characterProfiles";
 import { useScenePhase } from "@/context/useScenePhase";
 import { useLenisGsap } from "@/hooks/useLenisGsap";
 import { useSectionSceneBindings } from "@/hooks/useSectionSceneBindings";
-import { useWebGLSupport } from "@/hooks/useWebGLSupport";
-import { use3DOptIn } from "@/hooks/use3DOptIn";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Seo } from "@/components/Seo";
 import { useSiteSettings } from "@/context/siteSettingsContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CanvasRoot = lazy(async () => {
-  const m = await import("@/r3f/CanvasRoot");
-  return { default: m.CanvasRoot };
-});
 
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const storyRef = useRef<HTMLElement>(null);
   const chaptersRef = useRef<HTMLElement>(null);
-  const creatorRef = useRef<HTMLElement>(null);
   const manifestRef = useRef<HTMLElement>(null);
 
   const [loaded, setLoaded] = useState(false);
   const onLoaderDone = useCallback(() => setLoaded(true), []);
 
-  const webgl = useWebGLSupport();
-  const { enabled: threeD } = use3DOptIn();
   const reduced = useReducedMotion();
   const { setPhase, phase } = useScenePhase();
 
@@ -46,9 +34,7 @@ export function HomePage() {
   useSectionSceneBindings(
     [
       { ref: heroRef, phase: "hero" },
-      { ref: storyRef, phase: "story" },
       { ref: chaptersRef, phase: "chapters" },
-      { ref: creatorRef, phase: "creator" },
       { ref: manifestRef, phase: "manifest" },
     ],
     setPhase
@@ -87,31 +73,6 @@ export function HomePage() {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 901px)", () => {
-        const creatorEl = creatorRef.current;
-        if (creatorEl) {
-          gsap.from(creatorEl.querySelectorAll(".creator__paragraphs > p, .creator-stance"), {
-            opacity: 0,
-            y: 30,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: creatorEl,
-              start: "top 70%",
-              toggleActions: "play none none reverse",
-            },
-          });
-          gsap.from(".creator__portrait-frame", {
-            opacity: 0,
-            scale: 0.9,
-            ease: "power3.out",
-            duration: 1.2,
-            scrollTrigger: {
-              trigger: creatorEl,
-              start: "top 75%",
-            },
-          });
-        }
-
         const manifestEl = manifestRef.current;
         if (manifestEl) {
           gsap.from(
@@ -204,19 +165,12 @@ export function HomePage() {
           className={`canvas-layer${phase === "hero" ? " canvas-layer--hero-video" : ""}`}
           aria-hidden="true"
         >
-          {webgl && threeD && loaded ? (
-            <Suspense fallback={null}>
-              <CanvasRoot />
-            </Suspense>
-          ) : null}
+
         </div>
         <main id="contenu-principal" className="content-root">
           <HeroSection ref={heroRef} showVideoFallback />
           <MarqueeStrip items={homeMarqueeNames} gloss />
-          <StorySection ref={storyRef} />
-          <MarqueeStrip items={homeMarqueeMeanings} className="marquee-strip--inverse" />
           <ChaptersSection ref={chaptersRef} />
-          <CreatorSection ref={creatorRef} />
           <RecognitionSection />
           <ManifestSection ref={manifestRef} />
         </main>

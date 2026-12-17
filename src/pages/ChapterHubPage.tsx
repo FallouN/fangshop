@@ -47,7 +47,7 @@ export function ChapterHubPage() {
         steps={[
           { label: "Collection", to: "/collection" },
           { label: `Ch. ${chapter.index} · ${chapter.name}`, current: true },
-          { label: "Commander", to: `/boutique?chapitre=${chapter.id}` },
+          { label: "Commander", to: `/boutique/catalogue?chapitre=${chapter.id}` },
         ]}
       />
 
@@ -63,7 +63,7 @@ export function ChapterHubPage() {
             <blockquote className="collection-chapter-hub__quote">&laquo;&nbsp;{chapter.quote}&nbsp;&raquo;</blockquote>
           ) : null}
           {chapterProducts.length > 0 ? (
-            <Link to={`/boutique?chapitre=${chapter.id}`} className="cta cta--solid">
+            <Link to={`/boutique/catalogue?chapitre=${chapter.id}`} className="cta cta--solid">
               {copy.chapterShopCta} →
             </Link>
           ) : null}
