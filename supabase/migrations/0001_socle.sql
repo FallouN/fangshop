@@ -230,11 +230,11 @@ create policy "archetypes modifiables" on public.archetypes for all using (publi
 create policy "equipe visible par l'equipe" on public.staff for select using (public.has_role('{admin,cm,compta}'));
 create policy "equipe geree par l'admin" on public.staff for all using (public.has_role('{admin}')) with check (public.has_role('{admin}'));
 
--- Clients : chacun voit son profil, l'admin voit tout, la CM sans les mesures
+-- Clients : chacun voit son profil ; l'admin et la CM voient les profils et les mesures
 create policy "mon profil" on public.customers for select using (user_id = auth.uid() or public.has_role('{admin,cm}'));
 create policy "mon profil modifiable" on public.customers for update using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "mes mesures" on public.measurements for select using (
-  exists (select 1 from public.customers c where c.id = customer_id and c.user_id = auth.uid()) or public.has_role('{admin}')
+  exists (select 1 from public.customers c where c.id = customer_id and c.user_id = auth.uid()) or public.has_role('{admin,cm}')
 );
 create policy "ajouter mes mesures" on public.measurements for insert with check (
   exists (select 1 from public.customers c where c.id = customer_id and c.user_id = auth.uid())
