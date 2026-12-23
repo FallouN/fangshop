@@ -13,7 +13,7 @@ type Faite = Devis & { number: string; whatsappUrl: string };
 type Moi = { nom: string; telephone: string | null; points: number };
 const VIDE = { nom: "", telephone: "", ville: "", adresse: "", note: "" };
 
-const pourServeur = (lines: Ligne[]) => lines.map(({ slug, variant, size, qty, surMesure, prenom }) => ({ slug, variant, size, qty, surMesure, prenom }));
+const pourServeur = (lines: Ligne[]) => lines.map(({ slug, variant, size, qty, surMesure, prenom, tissu }) => ({ slug, variant, size, qty, surMesure, prenom, tissu: tissu?.id }));
 async function envoyer<T>(url: string, corps: unknown): Promise<{ data?: T; erreur?: string }> {
   try {
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
@@ -24,7 +24,9 @@ async function envoyer<T>(url: string, corps: unknown): Promise<{ data?: T; erre
   }
 }
 
-export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne: string; whatsapp: string }) {
+type Mots = { vide: string; phraseVide: string; moyens: string; fait: string };
+
+export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; consigne: string; whatsapp: string; mots: Mots }) {
   const { lines, setQty, remove, clear, ready } = useCart();
   const [client, setClient] = useState(VIDE);
   const [zone, setZone] = useState("");
@@ -91,7 +93,7 @@ export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne:
     return (
       <div className="page page--texte">
         <h1 className="titre">Commande {faite.number}</h1>
-        <p className="chapeau">Elle est enregistrée. Envoie la à l&apos;atelier sur WhatsApp : on te confirme {faite.livraisonXof === null ? "le prix de la livraison et " : ""}le délai, puis tu paies.</p>
+        <p className="chapeau">{mots.fait}{faite.livraisonXof === null ? " Le prix de la livraison te sera donné avant de payer." : ""}</p>
         <p className={styles.montant}>{prix(faite.totalXof)}{faite.livraisonXof === null ? <span>sans la livraison</span> : null}</p>
         {consigne ? <p className="message">{consigne}</p> : null}
         <div className="rangee"><a href={faite.whatsappUrl} className="bouton">Envoyer sur WhatsApp</a></div>
@@ -103,8 +105,8 @@ export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne:
   if (!lines.length) {
     return (
       <div className="page page--texte">
-        <h1 className="titre">Ton panier est vide</h1>
-        <p className="chapeau">Pousse la porte d&apos;un chapitre, ou commence par l&apos;archétype qui te ressemble.</p>
+        <h1 className="titre">{mots.vide}</h1>
+        <p className="chapeau">{mots.phraseVide}</p>
         <div className="rangee"><Link href="/boutique" className="bouton">Voir les chapitres</Link><Link href="/trouve-ton-archetype" className="bouton bouton--sombre">Trouver mon archétype</Link></div>
       </div>
     );
@@ -122,13 +124,13 @@ export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne:
         <ul className={styles.lignes}>
           {lines.map((l) => {
             const k = cleLigne(l);
-            const d = devis?.lines.find((x) => x.slug === l.slug && x.variant === l.variant && x.size === l.size && (x.prenom ?? undefined) === l.prenom);
+            const d = devis?.lines.find((x) => x.slug === l.slug && x.variant === l.variant && x.size === l.size && (x.prenom ?? undefined) === l.prenom && (x.tissu_id ?? undefined) === l.tissu?.id);
             return (
               <li key={k}>
                 <Link href={`/boutique/${l.slug}`} className={styles.photo} tabIndex={-1} aria-hidden="true"><Image src={photo(l.image)} alt="" fill sizes="128px" /></Link>
                 <div>
                   <Link href={`/boutique/${l.slug}`} className={styles.nom}>{l.name}</Link>
-                  <p>{[l.variant !== "Pièce" ? l.variant : null, l.surMesure ? "À tes mesures" : `Taille ${l.size}`].filter(Boolean).join(", ")}</p>
+                  <p>{[l.variant !== "Pièce" ? l.variant : null, l.surMesure ? "À tes mesures" : `Taille ${l.size}`, l.tissu ? `en ${l.tissu.nom}` : null].filter(Boolean).join(", ")}</p>
                   {l.prenom ? <p>Prénom en Ohaso : {l.prenom}</p> : null}
                   <div className={styles.qte}>
                     <button type="button" onClick={() => setQty(k, l.qty - 1)} disabled={l.qty <= 1} aria-label={`Une de moins, ${l.name}`}>-</button>
@@ -187,7 +189,7 @@ export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne:
           <label className="case"><input type="checkbox" checked={conditions} onChange={(e) => setConditions(e.target.checked)} /><span>J&apos;accepte les <a href="/pages/cgv" target="_blank" rel="noopener">conditions de vente</a></span></label>
           {erreur ? <p className="message message--erreur" role="alert">{erreur}</p> : null}
           <button type="submit" className="bouton bouton--large" disabled={envoi || Boolean(probleme && !devis)}>{envoi ? "Un instant" : "Commander sur WhatsApp"}</button>
-          <p className={styles.petit}>Wave, Orange Money, virement, ou espèces à Dakar. Une question ? <a href={`https://wa.me/${whatsapp}`}>Écris à l&apos;atelier</a>.</p>
+          <p className={styles.petit}>{mots.moyens} Une question ? <a href={`https://wa.me/${whatsapp}`}>Écris à l&apos;atelier</a>.</p>
         </form>
       </div>
     </div>

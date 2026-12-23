@@ -11,7 +11,7 @@ export function politique(supabase: string, nonce: string | null, dev = false): 
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabase}`.trim(),
     "font-src 'self'",
-    "media-src 'self'",
+    `media-src 'self' blob: ${supabase}`.trim(),
     `connect-src 'self' blob: ${supabase}${dev ? " ws:" : ""}`.trim(),
     "worker-src 'self' blob:",
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-src 'none'", "frame-ancestors 'none'",

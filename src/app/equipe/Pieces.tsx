@@ -5,6 +5,8 @@ import { nomPiece, photo, prix } from "@/lib/format";
 import { useAtelier, useHaut } from "./atelier";
 import { Album } from "./Album";
 import { usePhotos } from "./Photos";
+import { enMetres, metres } from "./Tissus";
+import { Versions } from "./Versions";
 import { enSlug, entier, type PieceA } from "./types";
 import styles from "./equipe.module.css";
 
@@ -69,6 +71,7 @@ function Nouvelle({ ouvrir }: { ouvrir: (id: string) => void }) {
   );
 }
 
+const ZONES = [["poitrine", "Poitrine"], ["taille", "Taille"], ["hanches", "Hanches"], ["longueur", "Longueur"]] as const;
 type LigneV = { id: string; label: string; prix: string; stock: Record<string, string> };
 
 function Editeur({ p, fermer }: { p: PieceA; fermer: () => void }) {
@@ -111,6 +114,8 @@ function Editeur({ p, fermer }: { p: PieceA; fermer: () => void }) {
       </div>
       <Album titre="Photos" aide="La première est celle qu'on voit dans la boutique." dossier={`pieces/${p.slug}`} valeur={p.images} onChange={(l, m) => photos.piece(p, l, m)} vide={!p.published} />
 
+      <Album titre="Pièce seule, détourée" aide="En PNG sans fond. Dans la boutique, elle est posée sur son nom écrit en Ohaso, et la photo portée vient au toucher. Vide, la carte garde la photo portée." dossier={`pieces/${p.slug}`} max={1} valeur={p.decoupe ? [p.decoupe] : []} onChange={(l, m) => void enregistrer((db) => db.from("boutique_products").update({ decoupe: l[0] ?? null }).eq("id", p.id), m)} />
+
       <form className={styles.editeur} onSubmit={sauver}>
         <label className="champ"><span>Nom. Entre parenthèses, une précision comme (pièce unique)</span><input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={100} /></label>
         <div className={styles.deux}>
@@ -146,6 +151,65 @@ function Editeur({ p, fermer }: { p: PieceA; fermer: () => void }) {
             : <button type="button" className="bouton bouton--sombre" onClick={() => setSur(true)}>Supprimer</button>) : null}
         </div>
       </form>
+      <MesuresPiece p={p} />
+      <TissusPiece p={p} />
+      <Versions objet="products" cle={p.id} resume={(v) => [v.name, v.description].filter(Boolean).join(". ")} apres={fermer} />
     </>
+  );
+}
+
+/** Les vraies mesures de la pièce. Avec elles, le site dit la bonne taille et où la pièce sera ample. */
+function MesuresPiece({ p }: { p: PieceA }) {
+  const { enregistrer } = useAtelier();
+  const [m, setM] = useState<Record<string, Record<string, string>>>(() => Object.fromEntries(p.sizes.map((t) => [t, Object.fromEntries(ZONES.map(([z]) => [z, enMetres(p.mesures[t]?.[z] ?? null)]))])));
+  const faux = Object.values(m).some((x) => Object.values(x).some((v) => v.trim() && metres(v) === null));
+  const propre = () => Object.fromEntries(Object.entries(m).map(([t, x]) => [t, Object.fromEntries(Object.entries(x).filter(([, v]) => v.trim()).map(([z, v]) => [z, metres(v)]))]).filter(([, x]) => Object.keys(x).length));
+  if (!p.sizes.length) return null;
+  return (
+    <form className={styles.editeur} onSubmit={(e) => { e.preventDefault(); void enregistrer((db) => db.from("boutique_products").update({ mesures: propre() }).eq("id", p.id), "Mesures enregistrées."); }}>
+      <h2>Mesures de la pièce</h2>
+      <p className={styles.dit}>En centimètres, le tour complet : pose la pièce à plat, mesure d&apos;un bord à l&apos;autre et double. Vide, le site se sert du guide des tailles.</p>
+      {p.sizes.map((t) => (
+        <div key={t} className={styles.version}><b>{t}</b>
+          {ZONES.map(([z, l]) => <label key={z} className="champ" data-stock=""><span>{l}</span><input inputMode="decimal" maxLength={5} value={m[t]?.[z] ?? ""} onChange={(e) => setM({ ...m, [t]: { ...m[t], [z]: e.target.value } })} aria-label={`${l} en ${t}`} /></label>)}
+        </div>
+      ))}
+      <button type="submit" className="bouton bouton--sombre" disabled={faux}>Enregistrer les mesures</button>
+    </form>
+  );
+}
+
+type LigneT = { photos: boolean; metres: Record<string, string>; apercu: string | null };
+/** Les tissus que le client peut choisir pour ce modèle, et ce que chaque taille consomme. */
+function TissusPiece({ p }: { p: PieceA }) {
+  const { a, enregistrer, dire } = useAtelier();
+  const [l, setL] = useState<Record<string, LigneT>>(() => Object.fromEntries(p.tissus.map((x) => [x.fabric_id, { photos: x.is_shoot_fabric, apercu: x.preview_path, metres: Object.fromEntries(Object.entries(x.meters_per_size).map(([t, n]) => [t, enMetres(n)])) }])));
+  if (!a.tissus.length) return <section><h2>Tissus au choix</h2><p className={styles.dit}>Ajoute d&apos;abord tes tissus dans l&apos;onglet Tissus.</p></section>;
+  const maj = (id: string, x: Partial<LigneT>) => setL({ ...l, [id]: { ...l[id], ...x } });
+  async function sauver(e: React.FormEvent) {
+    e.preventDefault();
+    if (Object.values(l).some((x) => Object.values(x.metres).some((v) => v.trim() && metres(v) === null))) { dire("Les mètres s'écrivent comme 2,5."); return; }
+    const enleves = p.tissus.filter((x) => !l[x.fabric_id]).map((x) => x.fabric_id);
+    await enregistrer(async (db) => [
+      ...(enleves.length ? [await db.from("boutique_product_fabrics").delete().eq("product_id", p.id).in("fabric_id", enleves)] : []),
+      ...(Object.keys(l).length ? [await db.from("boutique_product_fabrics").upsert(Object.entries(l).map(([id, x]) => ({ product_id: p.id, fabric_id: id, is_shoot_fabric: x.photos, preview_path: x.apercu, meters_per_size: Object.fromEntries(Object.entries(x.metres).filter(([, v]) => v.trim()).map(([t, v]) => [t, metres(v)])) })))] : []),
+    ], "Tissus enregistrés.");
+  }
+  return (
+    <form className={styles.editeur} onSubmit={sauver}>
+      <h2>Tissus au choix</h2>
+      <p className={styles.dit}>Sans tissu coché, le client ne choisit rien. Le stock compte les pièces déjà cousues dans le tissu des photos. Un autre tissu se coupe à la commande.</p>
+      {a.tissus.map((t) => (
+        <div key={t.id} className={styles.question}>
+          <label className="case"><input type="checkbox" checked={Boolean(l[t.id])} onChange={(e) => { if (e.target.checked) setL({ ...l, [t.id]: { photos: !Object.keys(l).length, metres: {}, apercu: null } }); else { const x = { ...l }; delete x[t.id]; setL(x); } }} /><span><b>{t.name}</b>{t.available ? "" : ", indisponible"}</span></label>
+          {l[t.id] ? <>
+            <label className="case"><input type="checkbox" checked={l[t.id].photos} onChange={(e) => maj(t.id, { photos: e.target.checked })} /><span>C&apos;est le tissu des photos</span></label>
+            <div className={styles.version}>{p.sizes.map((s) => <label key={s} className="champ" data-stock=""><span>{s}, m</span><input inputMode="decimal" maxLength={5} value={l[t.id].metres[s] ?? ""} onChange={(e) => maj(t.id, { metres: { ...l[t.id].metres, [s]: e.target.value } })} aria-label={`Mètres de ${t.name} en ${s}`} /></label>)}</div>
+            {l[t.id].photos ? null : <Album titre="Aperçu dans ce tissu, si tu en as un" dossier={`pieces/${p.slug}`} max={1} valeur={l[t.id].apercu ? [l[t.id].apercu!] : []} onChange={(x) => maj(t.id, { apercu: x[0] ?? null })} />}
+          </> : null}
+        </div>
+      ))}
+      <button type="submit" className="bouton bouton--sombre">Enregistrer les tissus</button>
+    </form>
   );
 }

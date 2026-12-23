@@ -8,6 +8,7 @@ const ligne = z.object({
   qty: z.number().int().min(1).max(20),
   surMesure: z.boolean().optional(),
   prenom: z.string().trim().max(20).optional(),
+  tissu: z.string().uuid().optional(),
 });
 export const devisSchema = z.object({
   lines: z.array(ligne).min(1, "Ton panier est vide.").max(30, "Le panier contient trop de lignes."),
@@ -29,7 +30,7 @@ export const commandeSchema = devisSchema.extend({
 });
 
 export type LigneDevis = {
-  slug: string; name: string; image: string | null; variant: string; size: string; surMesure: boolean; prenom: string | null;
+  slug: string; name: string; image: string | null; variant: string; size: string; surMesure: boolean; prenom: string | null; tissu: string | null; tissu_id: string | null;
   qty: number; enStock: boolean; unitPriceXof: number; lineTotalXof: number;
 };
 export type Devis = {

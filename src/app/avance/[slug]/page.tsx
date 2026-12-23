@@ -10,11 +10,11 @@ export const metadata: Metadata = { title: "En avance", robots: { index: false }
 /** Une pièce d'un chapitre pas encore ouvert : la base ne la donne qu'à un compte qui a l'accès en avance. */
 export default async function PieceEnAvance({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { products, whatsapp, reglages } = await getCatalogue();
+  const { products, whatsapp, reglages, t } = await getCatalogue();
   if (products.some((p) => p.slug === slug)) redirect(`/boutique/${slug}`);
   const { data } = await (await supabaseServeur()).rpc("boutique_catalogue");
   const c = data as Catalogue | null;
   const piece = c?.products.find((p) => p.slug === slug && p.images.length && p.variants.length);
   if (!c || !piece) notFound();
-  return <FichePiece piece={piece} archetype={c.archetypes.find((a) => a.slug === piece.archetypeSlug)} chapitre={c.chapters.find((x) => x.id === piece.chapterId)} voisines={[]} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} />;
+  return <FichePiece piece={piece} archetype={c.archetypes.find((a) => a.slug === piece.archetypeSlug)} chapitre={c.chapters.find((x) => x.id === piece.chapterId)} voisines={[]} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} mots={{ commande: t("piece.commande"), mesure: t("piece.mesure"), tissu: t("piece.tissu") }} />;
 }

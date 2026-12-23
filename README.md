@@ -15,7 +15,8 @@ Sans base, le site affiche la copie du catalogue livrée dans `src/data/catalogu
 - `src/app` : les pages. `src/app/equipe` : l'espace équipe. `src/app/api` : les envois (devis, commande, mise à jour du site).
 - `src/components` : ce qui sert à plusieurs pages. `Portes` et `Passage` sont les portes des chapitres, `Ohaso` écrit un mot en Ohaso.
 - `src/styles/theme.css` : couleurs, polices, espacements. Rien en dur ailleurs, sauf la couleur de chaque chapitre qui vient de la base.
-- `src/content` : textes légaux et questionnaire. Les autres textes se changent dans l'espace équipe.
+- `src/content` : les textes et le questionnaire tels qu'ils sont livrés. L'équipe les change sans toucher au code : ce qu'elle écrit va dans `boutique_contenu` et passe devant (`src/lib/contenu.ts` vérifie chaque valeur).
+- Menu, couleurs, vidéo et musique suivent la même règle : l'original est dans `LIVRE`, la version de l'équipe dans la base.
 - `supabase/migrations` : la base, dans l'ordre. `supabase/seed.sql` : le catalogue de départ.
 
 ## La base
@@ -28,11 +29,12 @@ Projet Supabase Ohaso, partagé avec FANG Univers pour n'avoir qu'un compte. Tou
 - Chaque modification de l'équipe laisse une ligne dans `boutique_audit_log`.
 - Aucune clé secrète n'est utilisée, ni dans le code, ni sur Vercel.
 
-`0005_photos_et_chapitres.sql` ne contient que des données : à appliquer après la mise en ligne des photos qu'il cite.
+- Chaque texte, page, pièce, chapitre et archétype garde ses 30 dernières versions (`boutique_versions`).
+- Une migration s'applique avant la mise en ligne du code qui s'en sert.
 
 ## Photos
 
-Les photos de départ sont dans `public/photos`, tirées des originaux. Celles changées par l'équipe vont dans l'espace `boutique` de Supabase, allégées par le navigateur avant l'envoi.
+Les photos de départ sont dans `public/photos`, tirées des originaux. Celles changées par l'équipe vont dans l'espace `boutique` de Supabase, allégées par le navigateur avant l'envoi. Vidéos, sons et modèles 3D vont dans `boutique-medias`.
 Modèles 3D : `public/models`, un par archétype, environ 1,5 Mo.
 
 ## Vérifier

@@ -6,7 +6,10 @@ import { useAtelier } from "./atelier";
 import { jour, telechargerCsv, wa, type ClientA } from "./types";
 import styles from "./equipe.module.css";
 
-const GROUPES: [string, string, string][] = [["", "Tous", ""], ["fidele", "Fidèles", "trois achats ou plus"], ["regulier", "Réguliers", "deux achats"], ["nouveau", "Nouveaux", "un achat"], ["endormi", "Endormis", "rien depuis six mois"], ["curieux", "Curieux", "un compte, pas d'achat"]];
+const GROUPES: [string, string, string][] = [["", "Tous", ""], ["fidele", "Fidèles", "trois achats ou plus"], ["regulier", "Réguliers", "deux achats"], ["nouveau", "Nouveaux", "un achat"], ["endormi", "Endormis", "rien depuis six mois"], ["curieux", "Curieux", "un compte, pas d'achat"], ["diaspora", "Diaspora", "un numéro hors du Sénégal"]];
+/** Un numéro écrit avec un indicatif, et ce n'est pas le 221. */
+const horsSenegal = (tel: string | null) => { const n = (tel ?? "").replace(/[^\d+]/g, "").replace(/^00/, "+"); return n.startsWith("+") && !n.startsWith("+221"); };
+const dansGroupe = (c: ClientA, g: string) => !g || (g === "diaspora" ? horsSenegal(c.telephone) : c.groupe === g);
 
 export function Clients() {
   const { db, a, role, dire, enregistrer } = useAtelier();
@@ -25,14 +28,14 @@ export function Clients() {
 
   const liste = useMemo(() => {
     const m = q.trim().toLowerCase();
-    return (tous ?? []).filter((c) => (!groupe || c.groupe === groupe) && (!accord || c.messages) && (!m || [c.nom, c.telephone, c.email].some((x) => x?.toLowerCase().includes(m))));
+    return (tous ?? []).filter((c) => dansGroupe(c, groupe) && (!accord || c.messages) && (!m || [c.nom, c.telephone, c.email].some((x) => x?.toLowerCase().includes(m))));
   }, [tous, q, groupe, accord]);
   const nomArch = (s: string | null) => a.archetypes.find((x) => x.slug === s)?.name ?? "";
 
   return (
     <>
       <h1>Clients</h1>
-      <nav className={styles.choix} aria-label="Groupe">{GROUPES.map(([id, l, d]) => <button key={id} type="button" aria-pressed={groupe === id} title={d} onClick={() => setGroupe(id)}>{l}, {(tous ?? []).filter((c) => !id || c.groupe === id).length}</button>)}</nav>
+      <nav className={styles.choix} aria-label="Groupe">{GROUPES.map(([id, l, d]) => <button key={id} type="button" aria-pressed={groupe === id} title={d} onClick={() => setGroupe(id)}>{l}, {(tous ?? []).filter((c) => dansGroupe(c, id)).length}</button>)}</nav>
       <div className={styles.enligne}>
         <label className="champ"><span>Nom, téléphone ou mail</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv("clients-fang", [["Nom", "Téléphone", "Mail", "Archétype", "Groupe", "Commandes", "Total FCFA", "Dernière commande", "Points", "Accepte les messages", "Tailles"], ...liste.map((c) => [c.nom, c.telephone, c.email, nomArch(c.archetype), c.groupe, c.commandes, c.total, c.derniere ? jour(c.derniere) : "", c.points, c.messages ? "oui" : "non", c.tailles])])}>Exporter pour Excel</button>

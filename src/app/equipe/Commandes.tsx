@@ -64,7 +64,7 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
       <p><b>{c.shipping_address?.nom ?? c.client}</b>, {[c.shipping_address?.adresse, c.shipping_address?.ville].filter(Boolean).join(", ")}</p>
       <ul className={styles.lignes}>
         {c.lignes.map((l, i) => (
-          <li key={i}>{l.image ? <Image src={photo(l.image)} alt="" width={56} height={84} sizes="56px" /> : <i />}<div><b>{l.qty > 1 ? `${l.qty} x ` : ""}{l.titre}</b><p>{l.surMesure ? "À ses mesures" : `Taille ${l.taille}`}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</p></div><span>{prix(l.prix * l.qty)}</span></li>
+          <li key={i}>{l.image ? <Image src={photo(l.image)} alt="" width={56} height={84} sizes="56px" /> : <i />}<div><b>{l.qty > 1 ? `${l.qty} x ` : ""}{l.titre}</b><p>{l.surMesure ? "À ses mesures" : `Taille ${l.taille}`}{l.tissu ? `, en ${l.tissu}` : ""}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</p></div><span>{prix(l.prix * l.qty)}</span></li>
         ))}
       </ul>
       {c.mesures ? <p className={styles.dit}>Mesures : {Object.entries(c.mesures).map(([k, x]) => `${k} ${x}`).join(", ")}</p> : c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Mesures à demander au client.</p> : null}

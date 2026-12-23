@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 type Reseau = { saveData?: boolean; effectiveType?: string };
 
 /** Vidéo d'accueil : version légère sur téléphone, image fixe si l'appareil économise les données ou réduit les animations. */
-export function Film({ className }: { className: string }) {
+export function Film({ className, large, leger, affiche }: { className: string; large: string; leger: string; affiche: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string>();
 
   useEffect(() => {
     const r = (navigator as Navigator & { connection?: Reseau }).connection;
     if (r?.saveData || /2g/.test(r?.effectiveType ?? "") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setSrc(window.innerWidth < 760 ? "/video/fang-hero-720.mp4" : "/video/fang-hero.mp4");
-  }, []);
+    setSrc(window.innerWidth < 760 ? leger : large);
+  }, [large, leger]);
 
   // La vidéo s'arrête quand elle n'est plus à l'écran : rien ne tourne pour rien.
   useEffect(() => {
@@ -24,5 +24,5 @@ export function Film({ className }: { className: string }) {
     return () => io.disconnect();
   }, [src]);
 
-  return <video ref={ref} className={className} src={src} poster="/video/fang-hero-poster.webp" muted playsInline loop preload="metadata" aria-hidden="true" tabIndex={-1} />;
+  return <video ref={ref} className={className} src={src} poster={affiche} muted playsInline loop preload="metadata" aria-hidden="true" tabIndex={-1} />;
 }

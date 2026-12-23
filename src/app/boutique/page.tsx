@@ -13,7 +13,7 @@ export default async function Boutique() {
   const visibles = chapters.filter((c) => c.cover || c.coverPortrait);
   const invite = Object.fromEntries(visibles.map((c) => {
     const n = products.filter((p) => p.chapterId === c.id).length;
-    return [c.id, !estOuvert(c) ? "Bientôt" : n > 1 ? `Entrer, ${n} pièces` : "Entrer"];
+    return [c.id, !estOuvert(c) ? (c.precommande && n ? "Précommander" : "Bientôt") : n > 1 ? `Entrer, ${n} pièces` : "Entrer"];
   }));
   return (
     <>

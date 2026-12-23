@@ -1,29 +1,33 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { INFO_PAGES, getInfoPage } from "@/content/pages";
+import { getCatalogue } from "@/lib/catalogue";
 import { REPERES } from "@/lib/tailles";
+import { Corps } from "@/components/Corps";
 import styles from "./info.module.css";
 
 type Params = Promise<{ slug: string }>;
+const lire = async (params: Params) => {
+  const { slug } = await params;
+  return (await getCatalogue()).pages.find((p) => p.slug === slug && p.genre === "page");
+};
 
-export function generateStaticParams() {
-  return INFO_PAGES.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getCatalogue()).pages.filter((p) => p.genre === "page").map((p) => ({ slug: p.slug }));
 }
-
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const p = getInfoPage((await params).slug);
-  return p ? { title: p.title, description: p.intro } : {};
+  const p = await lire(params);
+  return p ? { title: p.titre, description: p.intro || undefined } : {};
 }
 
 const de = ([a, b]: [number, number]) => `${a} à ${b}`;
 
 export default async function PageInfo({ params }: { params: Params }) {
-  const p = getInfoPage((await params).slug);
+  const p = await lire(params);
   if (!p) notFound();
   return (
     <article className={styles.page}>
-      <h1 className="titre">{p.title}</h1>
-      <p className="chapeau">{p.intro}</p>
+      <h1 className="titre">{p.titre}</h1>
+      {p.intro ? <p className="chapeau">{p.intro}</p> : null}
       {p.slug === "guide-tailles" ? (
         <table>
           <caption className="cache">Mesures du corps en centimètres pour chaque taille</caption>
@@ -31,10 +35,7 @@ export default async function PageInfo({ params }: { params: Params }) {
           <tbody>{REPERES.map((r) => <tr key={r.nom}><th scope="row">{r.nom}</th><td>{de(r.poitrine)}</td><td>{de(r.taille)}</td><td>{de(r.hanches)}</td></tr>)}</tbody>
         </table>
       ) : null}
-      {p.body.split("\n\n").map((bloc) => {
-        const [titre, ...lignes] = bloc.split("\n");
-        return <section key={titre}><h2>{titre.replace(/^## /, "")}</h2>{lignes.map((l) => <p key={l}>{l}</p>)}</section>;
-      })}
+      <Corps texte={p.corps} />
     </article>
   );
 }

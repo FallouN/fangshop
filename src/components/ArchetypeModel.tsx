@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -37,8 +37,15 @@ function Model({ url, onReady }: { url: string; onReady: () => void }) {
   );
 }
 
+/** Si un modèle ne se charge pas, l'image en pied reste, et la page aussi. */
+class Repli extends Component<{ children: React.ReactNode }, { rate: boolean }> {
+  state = { rate: false };
+  static getDerivedStateFromError() { return { rate: true }; }
+  render() { return this.state.rate ? null : this.props.children; }
+}
+
 type Props = {
-  modelPath: string;
+  modelPath: string | null;
   coverPath: string;
   name: string;
 };
@@ -51,7 +58,7 @@ export function ArchetypeModel({ modelPath, coverPath, name }: Props) {
   const webgl = useWebGLSupport();
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
-  const url = photo(modelPath);
+  const url = modelPath ? photo(modelPath) : null;
 
   useEffect(() => setReady(false), [url]);
   const markReady = useMemo(() => () => setReady(true), []);
@@ -66,8 +73,8 @@ export function ArchetypeModel({ modelPath, coverPath, name }: Props) {
         decoding="async"
         draggable={false}
       />
-      {webgl ? (
-        <Canvas
+      {webgl && url ? (
+        <Repli key={url}><Canvas
           className={styles.toile}
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 2.2], fov: 30, near: 0.01, far: 50 }}
@@ -95,7 +102,7 @@ export function ArchetypeModel({ modelPath, coverPath, name }: Props) {
             autoRotateSpeed={1.2}
             makeDefault
           />
-        </Canvas>
+        </Canvas></Repli>
       ) : null}
     </div>
   );

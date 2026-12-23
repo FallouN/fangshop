@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default async function QuizPage() {
-  const { archetypes, products } = await getCatalogue();
+  const { archetypes, products, questionnaire } = await getCatalogue();
   const liste: QuizArchetype[] = archetypesSortis(archetypes).map((a) => ({
     slug: a.slug, name: a.name, meaning: a.meaning, story: a.story, coverPath: a.coverPath,
     pieces: products.filter((p) => p.archetypeSlug === a.slug).length,
   }));
-  return <Quiz archetypes={liste} />;
+  return <Quiz archetypes={liste} questionnaire={questionnaire} />;
 }

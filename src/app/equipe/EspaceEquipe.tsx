@@ -11,6 +11,12 @@ import { Pieces } from "./Pieces";
 import { Chapitres } from "./Chapitres";
 import { Archetypes } from "./Archetypes";
 import { Vendre } from "./Vendre";
+import { Calendrier } from "./Calendrier";
+import { Tissus } from "./Tissus";
+import { Textes } from "./Textes";
+import { Pages } from "./Pages";
+import { QuestionnaireEquipe } from "./QuestionnaireEquipe";
+import { Apparence } from "./Apparence";
 import { Clients } from "./Clients";
 import { Compta } from "./Compta";
 import { Reglages } from "./Reglages";
@@ -19,18 +25,26 @@ import { ROLES, type Role } from "./types";
 import styles from "./equipe.module.css";
 
 type Etat = { connecte: boolean; role: Role | null; nom: string; aal: string; facteur: string | null };
-const ONGLETS: { id: string; label: string; roles: Role[]; Vue: () => React.ReactNode }[] = [
-  { id: "accueil", label: "Aujourd'hui", roles: ["admin", "cm", "compta"], Vue: Aujourdhui },
-  { id: "commandes", label: "Commandes", roles: ["admin", "cm", "compta"], Vue: Commandes },
-  { id: "photos", label: "Photos", roles: ["admin", "cm"], Vue: Photos },
-  { id: "pieces", label: "Pièces et stock", roles: ["admin", "cm"], Vue: Pieces },
-  { id: "chapitres", label: "Chapitres", roles: ["admin", "cm"], Vue: Chapitres },
-  { id: "archetypes", label: "Archétypes", roles: ["admin", "cm"], Vue: Archetypes },
-  { id: "vendre", label: "Vendre", roles: ["admin", "cm"], Vue: Vendre },
-  { id: "clients", label: "Clients", roles: ["admin", "cm"], Vue: Clients },
+type Onglet = { id: string; label: string; roles: Role[]; Vue: () => React.ReactNode };
+const TOUS: Role[] = ["admin", "cm", "compta"], VENTE: Role[] = ["admin", "cm"], ADMIN: Role[] = ["admin"];
+const ONGLETS: Onglet[] = [
+  { id: "accueil", label: "Aujourd'hui", roles: TOUS, Vue: Aujourdhui },
+  { id: "commandes", label: "Commandes", roles: TOUS, Vue: Commandes },
+  { id: "clients", label: "Clients", roles: VENTE, Vue: Clients },
+  { id: "vendre", label: "Vendre", roles: VENTE, Vue: Vendre },
+  { id: "calendrier", label: "Calendrier", roles: VENTE, Vue: Calendrier },
+  { id: "photos", label: "Photos", roles: VENTE, Vue: Photos },
+  { id: "pieces", label: "Pièces et stock", roles: VENTE, Vue: Pieces },
+  { id: "tissus", label: "Tissus", roles: VENTE, Vue: Tissus },
+  { id: "chapitres", label: "Chapitres", roles: VENTE, Vue: Chapitres },
+  { id: "archetypes", label: "Archétypes", roles: VENTE, Vue: Archetypes },
+  { id: "pages", label: "Pages et journal", roles: VENTE, Vue: Pages },
+  { id: "textes", label: "Textes", roles: ADMIN, Vue: Textes },
+  { id: "questionnaire", label: "Questionnaire", roles: ADMIN, Vue: QuestionnaireEquipe },
+  { id: "apparence", label: "Apparence", roles: ADMIN, Vue: Apparence },
   { id: "compta", label: "Compta", roles: ["admin", "compta"], Vue: Compta },
-  { id: "reglages", label: "Réglages", roles: ["admin"], Vue: Reglages },
-  { id: "equipe", label: "Équipe", roles: ["admin"], Vue: Equipe },
+  { id: "reglages", label: "Réglages", roles: ADMIN, Vue: Reglages },
+  { id: "equipe", label: "Équipe", roles: ADMIN, Vue: Equipe },
 ];
 
 export function EspaceEquipe() {

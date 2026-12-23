@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { prix } from "@/lib/format";
 import { useAtelier } from "./atelier";
+import { Rapport } from "./Rapport";
 import { useVentes } from "./useVentes";
 import { entier, jour, MOYENS, telechargerCsv } from "./types";
 import styles from "./equipe.module.css";
@@ -15,6 +16,7 @@ export function Compta() {
   const v = useVentes();
   const ceMois = new Date().toISOString().slice(0, 7);
   const [m, setM] = useState(ceMois);
+  const [rapport, setRapport] = useState(false);
   const [f, setF] = useState({ jour: new Date().toISOString().slice(0, 10), categorie: "tissus", label: "", montant: "" });
 
   const tous = useMemo(() => (v?.commandes ?? []).flatMap((c) => c.paiements.map((p) => ({ ...p, c }))).sort((x, y) => y.date.localeCompare(x.date)), [v]);
@@ -27,6 +29,7 @@ export function Compta() {
   const frais = somme(paiements.map((p) => p.frais));
   const sorti = somme(depenses.map((d) => d.amount_xof));
 
+  if (rapport && v && m) return <Rapport mois={m} nom={nomMois(m)} v={v} fermer={() => setRapport(false)} />;
   return (
     <>
       <h1>Compta</h1>
@@ -34,6 +37,7 @@ export function Compta() {
         <label className="champ"><span>Mois</span><select value={m} onChange={(e) => setM(e.target.value)}>{liste.map((x) => <option key={x} value={x}>{nomMois(x)}</option>)}<option value="">Depuis le début</option></select></label>
         <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv(`ventes-fang-${m || "tout"}`, [["Date", "Commande", "Client", "Pièces", "Moyen", "Référence", "Reçu", "Frais", "Livraison", "Réduction", "Total commande", "Statut"], ...paiements.map((p) => [jour(p.date), p.c.number, p.c.client, p.c.lignes.map((l) => `${l.qty} ${l.titre}`).join(", "), MOYENS[p.moyen], p.ref, p.montant, p.frais, p.c.shipping_xof, p.c.discount_xof, p.c.total_xof, p.c.status])])}>Ventes pour Excel</button>
         <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv(`depenses-fang-${m || "tout"}`, [["Date", "Catégorie", "Détail", "Montant"], ...depenses.map((d) => [jour(d.spent_on), d.category, d.label, d.amount_xof])])}>Dépenses pour Excel</button>
+        {m ? <button type="button" className="bouton" onClick={() => setRapport(true)}>Rapport du mois</button> : null}
       </div>
       <div className={styles.chiffres}>
         <p><span>Reçu</span><b>{prix(recu)}</b></p><p><span>Frais Wave, Orange Money, carte</span><b>{prix(frais)}</b></p><p><span>Dépenses</span><b>{prix(sorti)}</b></p><p><span>Ce qui reste</span><b>{prix(recu - frais - sorti)}</b></p>

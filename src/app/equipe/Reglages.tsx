@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { lireContenu } from "@/lib/contenu";
+import { messageErreur } from "@/lib/erreurs";
 import { useAtelier } from "./atelier";
 import { entier } from "./types";
 import styles from "./equipe.module.css";
@@ -28,9 +30,27 @@ export function Reglages() {
         </fieldset>
         <button type="submit" className="bouton" disabled={!reglagesChanges.length || reglagesChanges.some((x) => entier(r[x.cle]) === null)}>Enregistrer les réglages</button>
       </form>
+      <Sauvegarde />
       <Menage />
     </>
   );
+}
+
+/** Une copie complète de la boutique, à garder sur un disque ou dans Drive. */
+function Sauvegarde() {
+  const { db, dire } = useAtelier();
+  const [envoi, setEnvoi] = useState(false);
+  async function garder() {
+    setEnvoi(true);
+    const { data, error } = await db.rpc("boutique_sauvegarde");
+    setEnvoi(false);
+    if (error) { dire(messageErreur(error)); return; }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+    Object.assign(document.createElement("a"), { href: url, download: `fang-sauvegarde-${new Date().toISOString().slice(0, 10)}.json` }).click();
+    URL.revokeObjectURL(url);
+    dire("Sauvegarde téléchargée. Elle contient les données des clients : range la dans un endroit privé.", true);
+  }
+  return <section><h2>Sauvegarde</h2><p className={styles.dit}>Pièces, commandes, clients, textes et comptes, dans un seul fichier. Fais le une fois par semaine. Les photos n&apos;y sont pas.</p><button type="button" className="bouton bouton--sombre" disabled={envoi} onClick={() => void garder()}>{envoi ? "Un instant" : "Télécharger la sauvegarde"}</button></section>;
 }
 
 /** Les photos remplacées restent en réserve (pour pouvoir annuler). Ici on les efface pour de bon, si on veut. */
@@ -47,7 +67,7 @@ function Menage() {
       }
     };
     await visiter("");
-    const utiles = [...a.pieces.flatMap((p) => p.images), ...a.chapitres.flatMap((c) => [c.cover, c.cover_portrait, ...c.gallery]), ...a.archetypes.map((x) => x.cover_path)].filter((x): x is string => Boolean(x));
+    const utiles = [...a.pieces.flatMap((p) => [...p.images, p.decoupe, ...p.tissus.map((t) => t.preview_path)]), ...a.tissus.map((t) => t.photo_path), ...a.pages.map((p) => p.image), lireContenu(a.contenu).medias.affiche, lireContenu(a.contenu).medias.atelier, ...a.chapitres.flatMap((c) => [c.cover, c.cover_portrait, ...c.gallery]), ...a.archetypes.map((x) => x.cover_path)].filter((x): x is string => Boolean(x));
     setSeules(trouvees.filter((c) => !utiles.some((u) => u.endsWith(`/boutique/${c}`))));
   }
   return (

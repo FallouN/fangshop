@@ -1,0 +1,15 @@
+.jauge { margin-top: 2rem; max-width: 46rem; }
+.jauge b { font-family: var(--font-titre); font-size: 1.8rem; }
+.jauge > div { height: 1.6rem; margin-top: 0.7rem; background: var(--ombre); overflow: hidden; }
+.jauge span { display: block; height: 100%; background: var(--ciel); transform-origin: left; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem; margin-top: 2.4rem; }
+.cartes section { padding: 1.6rem; background: var(--terracotta); color: #fff8e8; }
+.cartes section:nth-child(2) { background: var(--ciel); color: var(--nuit); }
+.cartes section:nth-child(3) { background: var(--creme); color: var(--nuit); }
+.cartes h2 { font-size: 1.5rem; }
+.cartes ul { display: grid; gap: 0.6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.mur { margin-top: 3.5rem; }
+.mur p { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; margin-top: 1.4rem; }
+.mur span { display: grid; gap: 0.2rem; }
+.mur i { font-size: 1.7rem; font-style: normal; line-height: 1; }
+.mur small { font-size: 0.95rem; color: var(--sable); text-transform: capitalize; }

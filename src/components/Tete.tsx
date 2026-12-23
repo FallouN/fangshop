@@ -2,12 +2,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { LienMenu } from "@/lib/liens";
 import { useCart } from "./CartProvider";
 import { Logo } from "./Logo";
 import styles from "./Tete.module.css";
 
 /** Quatre entrées au plus. Le sceau de l'Ohaso, à part, ouvre FANG Univers. */
-export function Tete({ chapitre }: { chapitre: { slug: string } | null }) {
+export function Tete({ entrees }: { entrees: LienMenu[] }) {
   const chemin = usePathname();
   const { count, ready } = useCart();
   const [ouvert, setOuvert] = useState(false);
@@ -21,15 +22,9 @@ export function Tete({ chapitre }: { chapitre: { slug: string } | null }) {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", fermer); };
   }, [ouvert]);
 
-  const entrees = [
-    { href: "/boutique", label: "Boutique" },
-    { href: "/archetypes", label: "Archétypes" },
-    ...(chapitre ? [{ href: `/chapitres/${chapitre.slug}`, label: "Chapitre en cours" }] : []),
-    { href: "/compte", label: "Compte" },
-  ];
   const actif = (href: string) => chemin === href || (chemin.startsWith(`${href}/`) && !entrees.some((x) => x.href !== href && x.href.length > href.length && chemin.startsWith(x.href)));
   const liens = entrees.map((e) => (
-    <Link key={e.href} href={e.href} aria-current={actif(e.href) ? "page" : undefined}>{e.label}</Link>
+    e.href.startsWith("/") ? <Link key={e.href} href={e.href} aria-current={actif(e.href) ? "page" : undefined}>{e.label}</Link> : <a key={e.href} href={e.href}>{e.label}</a>
   ));
 
   return (

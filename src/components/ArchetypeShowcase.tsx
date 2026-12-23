@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { photo } from "@/lib/format";
 import { Ohaso } from "./Ohaso";
 import styles from "./ArchetypeShowcase.module.css";
@@ -18,17 +17,13 @@ export type RosterEntry = {
   story: string | null;
   wears: string | null;
   forWhom: string | null;
-  modelPath: string;
+  modelPath: string | null;
   coverPath: string;
   pieces: number;
 };
 
-export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const start = Math.max(0, roster.findIndex((r) => r.slug === params.get("perso")));
-  const [index, setIndex] = useState(start);
+export function ArchetypeShowcase({ roster, bientot, depart }: { roster: RosterEntry[]; bientot: string; depart?: string }) {
+  const [index, setIndex] = useState(() => Math.max(0, roster.findIndex((r) => r.slug === depart)));
   const listRef = useRef<HTMLElement>(null);
   const active = roster[index];
 
@@ -36,9 +31,11 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
     (next: number) => {
       const i = (next + roster.length) % roster.length;
       setIndex(i);
-      router.replace(`${pathname}?perso=${roster[i].slug}`, { scroll: false });
+      // Chaque archétype a son adresse, sans recharger la page
+      window.history.replaceState(null, "", `/archetypes/${roster[i].slug}`);
+      document.title = `${roster[i].name}, archétype, FANG`;
     },
-    [roster, router, pathname],
+    [roster],
   );
 
   useEffect(() => {
@@ -68,7 +65,7 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
       <h1 id="archetypes" className="cache">Les archétypes</h1>
       <div className={styles.scene}>
         <ArchetypeModel key={active.slug} modelPath={active.modelPath} coverPath={active.coverPath} name={active.name} />
-        <p className={styles.aide}>Fais tourner {active.name}</p>
+        {active.modelPath ? <p className={styles.aide}>Fais tourner {active.name}</p> : null}
       </div>
 
       <article className={styles.fiche} key={active.slug} aria-live="polite">
@@ -81,7 +78,7 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
         <div className="rangee">
           {active.pieces > 0 ? (
             <Link className="bouton bouton--nuit" href={`/boutique/catalogue?archetype=${active.slug}`}>{active.pieces > 1 ? `Voir ses ${active.pieces} pièces` : "Voir sa pièce"}</Link>
-          ) : <p className={styles.bientot}>Ses pièces arrivent en saison 1.</p>}
+          ) : <p className={styles.bientot}>{bientot}</p>}
           <a className="bouton bouton--creme" href="https://fangunivers.com">Son histoire dans FANG Univers</a>
         </div>
         <div className={styles.fleches}>

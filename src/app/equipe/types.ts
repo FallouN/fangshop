@@ -1,18 +1,24 @@
+import type { MesuresPiece } from "@/lib/types";
+
 export type Role = "admin" | "cm" | "compta";
 export type StockTaille = { size: string; qty: number; alert_below: number };
 export type VarianteA = { id: string; product_id: string; label: string; price_xof: number; is_default: boolean; position: number; stock: StockTaille[] };
 export type PieceA = {
   id: string; slug: string; chapter_id: string | null; archetype_slug: string | null; name: string; description: string | null; material: string | null;
   images: string[]; sizes: string[]; published: boolean; made_to_order: boolean; sur_mesure: boolean; prenom_ohaso: boolean; position: number;
+  mesures: Record<string, MesuresPiece>; decoupe: string | null; tissus: { fabric_id: string; meters_per_size: Record<string, number>; is_shoot_fabric: boolean; preview_path: string | null }[];
   variantes: VarianteA[]; envies: number; vendue: boolean;
 };
 export type ChapitreA = {
   id: string; slug: string; position: number; name: string; meaning: string | null; story: string | null; accroche: string | null; couleur: string;
-  cover: string | null; cover_portrait: string | null; gallery: string[]; opens_at: string | null; visible: boolean; is_current: boolean;
+  cover: string | null; cover_portrait: string | null; gallery: string[]; opens_at: string | null; visible: boolean; is_current: boolean; precommande: boolean;
 };
 export type ArchetypeA = {
-  slug: string; name: string; meaning: string | null; story: string | null; wears: string | null; for_whom: string | null; released: boolean; model_path: string | null; cover_path: string | null;
+  slug: string; name: string; meaning: string | null; story: string | null; wears: string | null; for_whom: string | null; released: boolean; model_path: string | null; cover_path: string | null; position: number;
 };
+export type TissuA = { id: string; name: string; material: string | null; photo_path: string | null; meters_in_stock: number | null; available: boolean };
+export type PageA = { slug: string; genre: "page" | "journal"; titre: string; intro: string; corps: string; image: string | null; visible: boolean; publie_le: string; maj_le: string };
+export type PublicationA = { id: string; nom: string; quand: string; reseau: "instagram" | "tiktok" | "whatsapp" | "facebook" | "linkedin" | "autre"; texte: string; lien: string | null; fait: boolean };
 export type ZoneA = { id: string; nom: string; prix_xof: number | null; delai: string | null; position: number; actif: boolean };
 export type PromoA = { code: string; type: "pourcent" | "montant"; valeur: number; minimum_xof: number; debut: string; fin: string | null; max_usages: number | null; usages: number; actif: boolean };
 export type LienA = { code: string; nom: string; destination: string; clics: number; commandes: number; ventes: number; created_at: string };
@@ -20,6 +26,7 @@ export type CarteA = { id: string; numero: string; montant_xof: number; prenom: 
 export type EnvieA = { id: string; piece: string; taille: string; telephone: string; date: string };
 export type Atelier = {
   chapitres: ChapitreA[]; archetypes: ArchetypeA[]; pieces: PieceA[]; zones: ZoneA[]; promos: PromoA[]; liens: LienA[]; cartes: CarteA[]; envies: EnvieA[];
+  tissus: TissuA[]; pages: PageA[]; publications: PublicationA[]; contenu: Record<string, unknown>;
   textes: { cle: string; valeur: string; libelle: string; groupe: string }[];
   reglages: { cle: string; valeur: number; libelle: string }[];
   equipe: { user_id: string; role: Role; display_name: string }[];
@@ -31,7 +38,7 @@ export type CommandeA = {
   id: string; number: string; status: string; subtotal_xof: number; discount_xof: number; shipping_xof: number; total_xof: number; promo_code: string | null; shipping_zone: string | null;
   shipping_address: { nom?: string; telephone?: string; ville?: string; adresse?: string } | null; payment_method: string | null; notes: string | null; source: string | null; created_at: string;
   client: string | null; telephone: string | null; mesures: Record<string, number> | null; paiements: Paiement[];
-  lignes: { titre: string; taille: string; qty: number; prix: number; surMesure: boolean; prenom: string | null; image: string | null }[];
+  lignes: { titre: string; taille: string; qty: number; prix: number; surMesure: boolean; prenom: string | null; tissu: string | null; image: string | null }[];
 };
 export type Depense = { id: string; spent_on: string; category: string; label: string; amount_xof: number };
 export type Ventes = { commandes: CommandeA[]; depenses: Depense[] };

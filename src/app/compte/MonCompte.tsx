@@ -190,6 +190,7 @@ function Cartes({ c, faire }: { c: Compte; faire: Faire }) {
   const db = supabaseNavigateur();
   const [montant, setMontant] = useState("5000");
   const [prenom, setPrenom] = useState(c.nom.split(" ")[0]);
+  const [mur, setMur] = useState(false);
   return (
     <section>
       <h2>Ma carte FANG</h2>
@@ -197,10 +198,12 @@ function Cartes({ c, faire }: { c: Compte; faire: Faire }) {
         <div key={k.numero} className={styles.carte}><p className="ohaso" aria-hidden="true">{enOhaso(k.prenom)}</p><p><b>{k.prenom}</b><span>{prix(k.montant)}, {k.statut === "active" ? k.numero : k.statut === "annulee" ? "annulée" : "en attente de paiement"}</span></p></div>
       ))}
       {c.reglages.cartes_ouvertes === 1 ? (
-        <form onSubmit={(e) => { e.preventDefault(); void faire(() => db.rpc("boutique_demander_carte", { p_montant: Number(montant), p_prenom: prenom }), "Ta carte est demandée. L'atelier t'écrit pour le paiement."); }}>
+        <form onSubmit={(e) => { e.preventDefault(); void faire(() => db.rpc("boutique_demander_carte", { p_montant: Number(montant), p_prenom: prenom, p_mur: mur }), "Ta carte est demandée. L'atelier t'écrit pour le paiement."); }}>
           <label className="champ"><span>Prénom sur la carte</span><input value={prenom} onChange={(e) => setPrenom(e.target.value)} maxLength={20} /></label>
           <label className="champ"><span>Montant, de 2 000 à 100 000 FCFA</span><input inputMode="numeric" value={montant} onChange={(e) => setMontant(e.target.value.replace(/\D/g, ""))} maxLength={6} /></label>
+          <label className="case"><input type="checkbox" checked={mur} onChange={(e) => setMur(e.target.checked)} /><span>Écrire ce prénom sur le mur des soutiens, visible par tous</span></label>
           <button type="submit" className="bouton">Demander ma carte</button>
+          <p><Link href="/soutien">Ce que donne chaque carte</Link></p>
         </form>
       ) : null}
     </section>

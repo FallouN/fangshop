@@ -1,5 +1,5 @@
 /**
- * Questionnaire « Trouve ton archétype ».
+ * Questionnaire « Trouve ton archétype », tel qu'il est livré. L'équipe peut le changer dans l'onglet Questionnaire.
  * Phrases tirées du lookbook saison 0 (« Pour qui » et « Ce qu'il porte »), mises à la première personne.
  * Seuls les archétypes sortis en collection y figurent.
  */
@@ -47,10 +47,10 @@ export const QUESTIONS: Question[] = [
 export const JUGEMENTS = ["trop gros", "trop grand", "trop voyant", "pas du bon genre", "pas assez riche"];
 
 /** Phrases du premier écran comptent double ; égalité : l'ordre des choix de la première question */
-export function scoreAnswers(answers: Record<string, string[]>): string | null {
+export function scoreAnswers(questions: Question[], answers: Record<string, string[]>): string | null {
   const score = new Map<string, number>();
   const order: string[] = [];
-  QUESTIONS.forEach((q, qi) => {
+  questions.forEach((q, qi) => {
     for (const slug of answers[q.id] ?? []) {
       score.set(slug, (score.get(slug) ?? 0) + (qi === 0 ? 2 : 1));
       if (!order.includes(slug)) order.push(slug);

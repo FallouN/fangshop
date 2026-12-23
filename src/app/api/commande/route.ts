@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const { whatsapp } = await getCatalogue();
   const message = [
     `Bonjour FANG, voici ma commande ${d.number} :`,
-    ...d.lines.map((l) => `${l.qty} x ${l.name}${l.variant !== "Pièce" ? `, ${l.variant}` : ""}, ${l.surMesure ? "à mes mesures" : `taille ${l.size}`}${l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""} : ${prix(l.lineTotalXof)}`),
+    ...d.lines.map((l) => `${l.qty} x ${l.name}${l.variant !== "Pièce" ? `, ${l.variant}` : ""}, ${l.surMesure ? "à mes mesures" : `taille ${l.size}`}${l.tissu ? `, en ${l.tissu}` : ""}${l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""} : ${prix(l.lineTotalXof)}`),
     d.codeXof ? `Code ${d.code} : moins ${prix(d.codeXof)}` : "",
     d.pointsXof ? `Mes points : moins ${prix(d.pointsXof)}` : "",
     `${d.zoneNom} : ${d.livraisonXof === null ? "prix à confirmer" : d.livraisonXof === 0 ? "gratuit" : prix(d.livraisonXof)}`,

@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 export type Ligne = {
   slug: string; name: string; image: string; variant: string; size: string; qty: number;
-  surMesure?: boolean; prenom?: string;
+  surMesure?: boolean; prenom?: string; tissu?: { id: string; nom: string };
   /** Affiché en attendant le calcul de la base, qui fait seule foi */
   priceXof: number;
 };
@@ -13,7 +13,7 @@ type Panier = {
 };
 
 const CLE = "fang.panier.v2";
-export const cleLigne = (l: Pick<Ligne, "slug" | "variant" | "size" | "surMesure" | "prenom">) => [l.slug, l.variant, l.surMesure ? "mesure" : l.size, l.prenom ?? ""].join("|");
+export const cleLigne = (l: Pick<Ligne, "slug" | "variant" | "size" | "surMesure" | "prenom" | "tissu">) => [l.slug, l.variant, l.surMesure ? "mesure" : l.size, l.prenom ?? "", l.tissu?.id ?? ""].join("|");
 const Ctx = createContext<Panier | null>(null);
 
 function lire(): Ligne[] {

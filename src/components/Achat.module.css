@@ -10,6 +10,12 @@
 .choix input:focus-visible + span { outline: 3px solid var(--braise); outline-offset: 2px; }
 .choix [data-epuise] span { text-decoration: line-through; text-decoration-thickness: 2px; }
 @media (hover: hover) { .choix label:hover input:not(:checked) + span { background: var(--creme); color: var(--nuit); } }
+.tissus span { grid-auto-flow: row; gap: 0.35rem; min-width: 5.6rem; padding: 0.5rem; text-align: center; line-height: 1.2; }
+.tissus img { width: 4.6rem; height: 4.6rem; object-fit: cover; }
+.tissus small { font-weight: 400; font-size: 0.88rem; }
+.tissus [data-epuise] { opacity: 0.55; }
+.apercu { flex-basis: 100%; display: flex; gap: 0.9rem; align-items: end; color: var(--sable); }
+.apercu img { width: 7rem; height: 10.5rem; }
 .conseil button { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .mesures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .mesures p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--sable); }

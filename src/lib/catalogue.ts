@@ -2,7 +2,10 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import copie from "@/data/catalogue.json";
+import { lireContenu, lireTexte } from "./contenu";
+import { enOhaso } from "./ohaso";
 import type { Archetype, Catalogue, Piece } from "./types";
+export { archetypesSortis } from "./ordre";
 
 /**
  * Le catalogue vient de la base en un seul appel. Si elle ne répond pas, on affiche la dernière copie livrée avec le site
@@ -21,21 +24,19 @@ async function charger(): Promise<Catalogue> {
 }
 
 export const ETIQUETTE = "catalogue";
-const charge = unstable_cache(charger, ["catalogue-v2"], { revalidate: 60, tags: [ETIQUETTE] });
+const charge = unstable_cache(charger, ["catalogue-v3"], { revalidate: 60, tags: [ETIQUETTE] });
 
 export async function getCatalogue() {
   const c = await charge();
+  const nomDe = new Map([...c.archetypes.map((a) => [a.slug, a.name] as const), ...c.chapters.map((x) => [`c:${x.id}`, x.name] as const)]);
+  const products = c.products.filter((p) => p.images.length > 0 && p.variants.length > 0)
+    .map((p) => (p.decoupe ? { ...p, fond: enOhaso([nomDe.get(p.archetypeSlug ?? ""), nomDe.get(`c:${p.chapterId}`)].filter(Boolean).join(" ")) } : p));
   return {
     ...c,
-    products: c.products.filter((p) => p.images.length > 0 && p.variants.length > 0),
+    ...lireContenu(c.contenu),
+    products,
+    t: (cle: string) => lireTexte(c.contenu, cle),
     archetypeDe: (p: Piece): Archetype | undefined => c.archetypes.find((a) => a.slug === p.archetypeSlug),
     whatsapp: (c.textes.whatsapp ?? "").replace(/\D/g, "") || "221773063356",
   };
-}
-
-/** Ordre des archétypes dans le parcours ; un nouvel archétype se place à la suite. */
-const ORDRE = ["gue-am", "jant", "miik", "djalann", "panda", "diaak", "yaranka", "racine", "mossane", "fod", "sukox"];
-export function archetypesSortis(liste: Archetype[]): Archetype[] {
-  const rang = (a: Archetype) => (ORDRE.includes(a.slug) ? ORDRE.indexOf(a.slug) : ORDRE.length);
-  return liste.filter((a) => a.released).sort((a, b) => rang(a) - rang(b));
 }

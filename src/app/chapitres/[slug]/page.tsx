@@ -50,7 +50,7 @@ export default async function PageChapitre({ params }: { params: Params }) {
         {c.accroche ? <p className={styles.accroche}>{c.accroche}</p> : null}
       </header>
 
-      {ouvert ? null : <Bientot date={c.opensAt!} chapitre={c.id} />}
+      {ouvert ? null : c.precommande && pieces.length ? <p className={styles.vide}>Précommande ouverte. Les pièces partent après le {new Date(c.opensAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Dakar" })}.</p> : <Bientot date={c.opensAt!} chapitre={c.id} />}
       {premieres.length ? (
         <div className={styles.grille}>
           {premieres.map((p, k) => <PieceCarte key={p.slug} piece={p} sousTitre={archetypeDe(p)?.name} priorite={k < 2} />)}

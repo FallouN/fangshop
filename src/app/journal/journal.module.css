@@ -1,0 +1,8 @@
+.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.4rem 1.2rem; margin: 2.6rem 0 0; padding: 0; list-style: none; }
+.liste a { display: grid; gap: 0.6rem; text-decoration: none; }
+.liste strong { font-family: var(--font-titre); font-size: 1.5rem; line-height: 1.1; }
+.liste a > span:last-child:not(.photo) { color: var(--sable); }
+.photo, .une { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ombre); }
+.photo img, .une img { object-fit: cover; }
+.une { margin-top: 2rem; aspect-ratio: 3 / 2; }
+@media (hover: hover) { .liste a:hover strong { text-decoration: underline; text-underline-offset: 0.15em; } }

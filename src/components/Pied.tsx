@@ -1,39 +1,21 @@
 import Link from "next/link";
+import type { LienMenu } from "@/lib/liens";
 import { Logo } from "./Logo";
 import styles from "./Pied.module.css";
 
-export function Pied({ whatsapp }: { whatsapp: string }) {
+const Lien = ({ href, label }: LienMenu) => (href.startsWith("/") ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>);
+
+export function Pied({ groupes, phrase, legales }: { groupes: { titre: string; liens: LienMenu[] }[]; phrase: string; legales: LienMenu[] }) {
   return (
     <footer className={styles.pied}>
       <div className={styles.marque}>
         <Logo />
-        <p>Maison de luxe créatif, à Dakar.</p>
+        <p>{phrase}</p>
       </div>
-      <nav aria-label="Acheter">
-        <Link href="/boutique">Les chapitres</Link>
-        <Link href="/boutique/catalogue">Toutes les pièces</Link>
-        <Link href="/archetypes">Les archétypes</Link>
-        <Link href="/trouve-ton-archetype">Trouver mon archétype</Link>
-        <Link href="/jeu">Le jeu</Link>
-        <Link href="/compte">Mon compte</Link>
-      </nav>
-      <nav aria-label="Aide">
-        <Link href="/pages/guide-tailles">Guide des tailles</Link>
-        <Link href="/pages/faq">Questions fréquentes</Link>
-        <Link href="/pages/retours">Retours et échanges</Link>
-        <a href={`https://wa.me/${whatsapp}`}>Écrire à l&apos;atelier</a>
-        <a href="https://www.instagram.com/fanglamarque/">Instagram</a>
-      </nav>
-      <nav aria-label="L'univers">
-        <a href="https://fangunivers.com">FANG Univers</a>
-        <a href="https://ohaso.fangunivers.com">Apprendre l&apos;Ohaso</a>
-        <a href="https://fangunivers.com">Am Hoti</a>
-      </nav>
+      {groupes.map((g) => <nav key={g.titre} aria-label={g.titre}>{g.liens.map((l) => <Lien key={l.label + l.href} {...l} />)}</nav>)}
       <p className={styles.bas}>
         <span>FANG, {new Date().getFullYear()}</span>
-        <Link href="/pages/cgv">Conditions de vente</Link>
-        <Link href="/pages/confidentialite">Confidentialité</Link>
-        <Link href="/mentions-legales">Mentions légales</Link>
+        {legales.map((l) => <Lien key={l.href} {...l} />)}
         <span>Site réalisé par FangTech</span>
       </p>
     </footer>

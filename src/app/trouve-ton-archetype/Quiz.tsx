@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { QUESTIONS, JUGEMENTS, scoreAnswers } from "@/content/questionnaire";
+import { scoreAnswers } from "@/content/questionnaire";
+import type { Questionnaire } from "@/lib/contenu";
 import Image from "next/image";
 import { Ohaso } from "@/components/Ohaso";
 import { photo } from "@/lib/format";
@@ -18,11 +19,11 @@ export type QuizArchetype = {
 
 type Phase = "questions" | "case" | "resultat";
 
-export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
+export function Quiz({ archetypes, questionnaire }: { archetypes: QuizArchetype[]; questionnaire: Questionnaire }) {
   const released = useMemo(() => new Set(archetypes.map((a) => a.slug)), [archetypes]);
   const questions = useMemo(
-    () => QUESTIONS.map((q) => ({ ...q, choices: q.choices.filter((c) => released.has(c.slug)) })),
-    [released],
+    () => questionnaire.questions.map((q) => ({ ...q, choices: q.choices.filter((c) => released.has(c.slug)) })),
+    [released, questionnaire],
   );
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
@@ -46,7 +47,7 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
       setStep(step + 1);
       return;
     }
-    const slug = scoreAnswers(answers);
+    const slug = scoreAnswers(questions, answers);
     setResult(archetypes.find((a) => a.slug === slug) ?? null);
     setPhase("case");
   }
@@ -71,7 +72,7 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
 
   async function share() {
     if (!result) return;
-    const url = `${window.location.origin}/archetypes?perso=${result.slug}`;
+    const url = `${window.location.origin}/archetypes/${result.slug}`;
     const text = `Mon archétype FANG, c'est ${result.name}. Et toi ?`;
     try {
       if (navigator.share) await navigator.share({ title: "FANG", text, url });
@@ -88,7 +89,7 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
           <span className={styles.wallL} />
           <span className={styles.wallR} />
           <ul className={styles.judge}>
-            {JUGEMENTS.map((j, i) => <li key={j} style={{ animationDelay: `${0.25 + i * 0.18}s` }}>{j}</li>)}
+            {questionnaire.jugements.map((j, i) => <li key={j} style={{ animationDelay: `${0.25 + i * 0.18}s` }}>{j}</li>)}
           </ul>
         </div>
         <p className="cache">Ton archétype arrive.</p>

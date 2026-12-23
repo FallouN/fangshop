@@ -30,7 +30,7 @@ export function Facture({ c, fermer }: { c: CommandeA; fermer: () => void }) {
         </div>
         <table>
           <thead><tr><th scope="col">Pièce</th><th scope="col">Taille</th><th scope="col">Quantité</th><th scope="col">Prix</th><th scope="col">Total</th></tr></thead>
-          <tbody>{c.lignes.map((l, i) => <tr key={i}><td>{l.titre}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</td><td>{l.surMesure ? "Sur mesure" : l.taille}</td><td>{l.qty}</td><td>{prix(l.prix)}</td><td>{prix(l.prix * l.qty)}</td></tr>)}</tbody>
+          <tbody>{c.lignes.map((l, i) => <tr key={i}><td>{l.titre}{l.tissu ? `, en ${l.tissu}` : ""}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</td><td>{l.surMesure ? "Sur mesure" : l.taille}</td><td>{l.qty}</td><td>{prix(l.prix)}</td><td>{prix(l.prix * l.qty)}</td></tr>)}</tbody>
           <tfoot>
             {c.discount_xof ? <tr><th colSpan={4} scope="row">Réduction</th><td>moins {prix(c.discount_xof)}</td></tr> : null}
             {zone ? <tr><th colSpan={4} scope="row">{zone.nom}</th><td>{prix(c.shipping_xof)}</td></tr> : null}

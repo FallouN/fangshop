@@ -4,6 +4,7 @@ import { encreSur } from "@/lib/format";
 import { Ohaso } from "@/components/Ohaso";
 import { useAtelier, useHaut } from "./atelier";
 import { AlbumsChapitre } from "./Photos";
+import { Versions } from "./Versions";
 import { enSlug, jour, type ChapitreA } from "./types";
 import styles from "./equipe.module.css";
 
@@ -41,11 +42,13 @@ export function Chapitres() {
 function Editeur({ c, fermer }: { c: ChapitreA; fermer: () => void }) {
   useHaut();
   const { a, enregistrer } = useAtelier();
-  const [f, setF] = useState({ name: c.name, meaning: c.meaning ?? "", accroche: c.accroche ?? "", story: c.story ?? "", couleur: c.couleur, position: String(c.position), opens: pourChamp(c.opens_at) });
+  const [f, setF] = useState({ name: c.name, meaning: c.meaning ?? "", accroche: c.accroche ?? "", story: c.story ?? "", couleur: c.couleur, position: String(c.position), opens: pourChamp(c.opens_at), precommande: c.precommande });
+  const [sur, setSur] = useState(false);
+  const pieces = a.pieces.filter((p) => p.chapter_id === c.id).length;
   const encre = encreSur(f.couleur);
   const sauver = (e: React.FormEvent) => {
     e.preventDefault();
-    void enregistrer((db) => db.from("boutique_chapters").update({ name: f.name.trim(), meaning: f.meaning.trim() || null, accroche: f.accroche.trim() || null, story: f.story.trim() || null, couleur: f.couleur, position: Number(f.position) || c.position, opens_at: f.opens ? `${f.opens}:00Z` : null }).eq("id", c.id), "Chapitre enregistré.");
+    void enregistrer((db) => db.from("boutique_chapters").update({ name: f.name.trim(), meaning: f.meaning.trim() || null, accroche: f.accroche.trim() || null, story: f.story.trim() || null, couleur: f.couleur, position: Number(f.position) || c.position, opens_at: f.opens ? `${f.opens}:00Z` : null, precommande: Boolean(f.opens) && f.precommande }).eq("id", c.id), "Chapitre enregistré.");
   };
   return (
     <>
@@ -70,9 +73,17 @@ function Editeur({ c, fermer }: { c: ChapitreA; fermer: () => void }) {
           <label className="champ"><span>Ouverture, heure de Dakar (vide : ouvert)</span><input type="datetime-local" value={f.opens} onChange={(e) => setF({ ...f, opens: e.target.value })} /></label>
         </div>
         <p className={styles.dit}>Avec une date, la porte affiche un compte à rebours et les pièces restent cachées, même pour un curieux qui fouille le site. Les clients qui ont {a.reglages.find((r) => r.cle === "seuil_drops")?.valeur} points entrent {a.reglages.find((r) => r.cle === "avance_drops_heures")?.valeur} heures avant.</p>
+        {f.opens ? <label className="case"><input type="checkbox" checked={f.precommande} onChange={(e) => setF({ ...f, precommande: e.target.checked })} /><span>Précommande : montrer et vendre les pièces tout de suite, elles partent après l&apos;ouverture</span></label> : null}
         <div className={styles.apercu} style={{ background: f.couleur, color: encre }}><Ohaso mot={f.name} /><b>{f.name}</b><p>{f.meaning}</p><p>{f.accroche}</p></div>
-        <button type="submit" className="bouton">Enregistrer</button>
+        <div className={styles.enligne}>
+          <button type="submit" className="bouton">Enregistrer</button>
+          {pieces || c.is_current ? null : sur
+            ? <button type="button" className={`bouton ${styles.danger}`} onClick={() => void enregistrer((db) => db.from("boutique_chapters").delete().eq("id", c.id), "Chapitre supprimé.").then((ok) => ok && fermer())}>Oui, supprimer pour toujours</button>
+            : <button type="button" className="bouton bouton--sombre" onClick={() => setSur(true)}>Supprimer</button>}
+        </div>
+        {pieces ? <p className={styles.dit}>Un chapitre se supprime quand il est vide. Celui ci a {pieces} pièce{pieces > 1 ? "s" : ""}.</p> : null}
       </form>
+      <Versions objet="chapters" cle={c.id} resume={(v) => [v.name, v.accroche, v.story].filter(Boolean).join(". ")} apres={fermer} />
     </>
   );
 }

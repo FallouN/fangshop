@@ -7,7 +7,7 @@ import styles from "./equipe.module.css";
 
 type Ligne = { nom: string; qte: number };
 type Tableau = {
-  jour: number; semaine: number; mois: number; panierMoyen: number; enAttente: number; aPreparer: number; clients: number; depensesMois: number; fraisMois: number;
+  jour: number; semaine: number; mois: number; panierMoyen: number; enAttente: number; aPreparer: number; clients: number; depensesMois: number; fraisMois: number; pubMois: number; liensMois: number; cartes: number; cartesTotal: number;
   jours: { jour: string; total: number }[]; top: Ligne[]; archetypes: Ligne[]; tailles: Ligne[];
   stockBas: { nom: string; taille: string; reste: number }[]; envies: { nom: string; taille: string; qte: number }[]; seuilEnvies: number;
 };
@@ -36,6 +36,8 @@ export function Aujourdhui() {
         <p><span>Panier moyen</span><b>{prix(t.panierMoyen)}</b></p>
         {role !== "cm" ? <p><span>Reste ce mois, dépenses et frais retirés</span><b>{prix(t.mois - t.depensesMois - t.fraisMois)}</b></p> : null}
         <p><span>Clients</span><b>{t.clients}</b></p>
+        {t.pubMois || t.liensMois ? <p><span>Vendu par tes liens ce mois, pour {prix(t.pubMois)} de pub</span><b>{prix(t.liensMois)}</b></p> : null}
+        {t.cartes ? <p><span>{t.cartes} carte{t.cartes > 1 ? "s" : ""} FANG</span><b>{prix(t.cartesTotal)}</b></p> : null}
       </div>
       <h2>À faire</h2>
       {aFaire.length ? <ul className={styles.afaire}>{aFaire.map((x, i) => <li key={i}>{x}</li>)}</ul> : <p className={styles.dit}>Rien en attente.</p>}

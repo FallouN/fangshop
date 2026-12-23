@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function PagePiece({ params }: { params: Params }) {
   const { slug } = await params;
-  const { products, chapters, archetypeDe, whatsapp, reglages } = await getCatalogue();
+  const { products, chapters, archetypeDe, whatsapp, reglages, t } = await getCatalogue();
   const piece = products.find((x) => x.slug === slug);
   if (!piece) notFound();
   const v = variantePrincipale(piece);
@@ -37,7 +37,7 @@ export default async function PagePiece({ params }: { params: Params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, "\\u003c") }} />
-      <FichePiece piece={piece} archetype={archetypeDe(piece)} chapitre={chapters.find((c) => c.id === piece.chapterId)} voisines={proches} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} />
+      <FichePiece piece={piece} archetype={archetypeDe(piece)} chapitre={chapters.find((c) => c.id === piece.chapterId)} voisines={proches} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} mots={{ commande: t("piece.commande"), mesure: t("piece.mesure"), tissu: t("piece.tissu") }} />
     </>
   );
 }

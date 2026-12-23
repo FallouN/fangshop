@@ -2,7 +2,7 @@
 .scene { position: relative; height: calc(100svh - var(--tete) - 9.5rem); min-height: 30rem; margin: 1.2rem 0 0; }
 .aide { position: absolute; left: var(--pad); bottom: 0; font-weight: 600; }
 .fiche { align-self: center; padding: 2rem var(--pad) 1.5rem 1rem; }
-.fiche h2 { font-size: clamp(3rem, 7.4vw, 6.6rem); line-height: 0.95; }
+.fiche h2 { font-size: clamp(2.8rem, 5.8vw, 5.6rem); line-height: 0.95; }
 .ohaso { font-size: clamp(1.8rem, 3.6vw, 3.1rem); margin-bottom: 0.9rem; }
 .fiche p { max-width: 34rem; margin-top: 0.9rem; font-size: 1.1rem; }
 .fiche .sens { margin-top: 0.6rem; font-weight: 600; }

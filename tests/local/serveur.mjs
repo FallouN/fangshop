@@ -14,6 +14,7 @@ const session = (u, aal) => { const exp = Math.floor(Date.now() / 1000) + 3600; 
 const un = async (q, p) => (await pool.query(q, p)).rows[0];
 async function comme(jwt, f) { const c = await pool.connect(); try { await c.query("begin"); await c.query(`set local role ${jwt ? "authenticated" : "anon"}`); await c.query("select set_config('request.jwt.claims',$1,true)", [JSON.stringify(jwt ?? {})]); const r = await f(c); await c.query("commit"); return r; } catch (e) { await c.query("rollback"); throw e; } finally { c.release(); } }
 const id = (s) => { if (!/^[a-z_]+$/.test(s)) throw Object.assign(new Error("nom"), { code: "X" }); return `"${s}"`; };
+const jsons = new Map(); const enJson = async (t) => { if (!jsons.has(t)) jsons.set(t, new Set((await pool.query("select column_name c from information_schema.columns where table_schema='public' and table_name=$1 and data_type='jsonb'", [t])).rows.map((x) => x.c))); return jsons.get(t); };
 const filtres = (sp, vals) => { const w = []; for (const [k, v] of sp) { if (["select", "columns", "on_conflict", "order", "limit"].includes(k)) continue; const m = v.match(/^(eq|neq|in)\.(.*)$/s); if (!m) throw new Error("filtre " + k); if (m[1] === "in") { const l = m[2].slice(1, -1).split(",").map((x) => x.replace(/^"|"$/g, "")); vals.push(l); w.push(`${id(k)}::text = any($${vals.length})`); } else { vals.push(m[2]); w.push(`${id(k)}::text ${m[1] === "eq" ? "=" : "<>"} $${vals.length}`); } } return w.length ? ` where ${w.join(" and ")}` : ""; };
 http.createServer(async (q, r) => {
   const u = new URL(q.url, "http://x"); const cors = { "Access-Control-Allow-Origin": q.headers.origin ?? "*", "Access-Control-Allow-Headers": "*, authorization, apikey, content-type, x-client-info, x-upsert, cache-control, prefer, content-profile, accept-profile, x-supabase-api-version, x-retry-count", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,PUT,OPTIONS,HEAD" };
@@ -41,23 +42,23 @@ http.createServer(async (q, r) => {
     }
     if (P.startsWith("/rest/v1/rpc/")) { const n = P.slice(13); const b = J(); const k = Object.keys(b); const v = k.map((x) => (b[x] !== null && typeof b[x] === "object" ? JSON.stringify(b[x]) : b[x])); const d = await comme(jwt, async (c) => (await c.query(`select ${id(n)}(${k.map((x, i) => `${id(x)} => $${i + 1}`).join(",")}) x`, v)).rows[0].x); return rep(200, JSON.stringify(d === "" ? null : d)); }
     if (P.startsWith("/rest/v1/")) {
-      const t = `public.${id(P.slice(9))}`; const vals = [];
+      const t = `public.${id(P.slice(9))}`; const vals = []; const js = await enJson(P.slice(9)); const val = (k, v) => (js.has(k) && v !== null ? JSON.stringify(v) : v);
       await comme(jwt, async (c) => {
-        const poser = (o) => Object.keys(o).map((k) => { vals.push(o[k]); return `$${vals.length}`; });
-        if (q.method === "PATCH") { const o = J(); const s = Object.keys(o).map((k) => { vals.push(o[k]); return `${id(k)}=$${vals.length}`; }); await c.query(`update ${t} set ${s.join(",")}${filtres(u.searchParams, vals)}`, vals); }
+        const poser = (o) => Object.keys(o).map((k) => { vals.push(val(k, o[k])); return `$${vals.length}`; });
+        if (q.method === "PATCH") { const o = J(); const s = Object.keys(o).map((k) => { vals.push(val(k, o[k])); return `${id(k)}=$${vals.length}`; }); await c.query(`update ${t} set ${s.join(",")}${filtres(u.searchParams, vals)}`, vals); }
         else if (q.method === "DELETE") await c.query(`delete from ${t}${filtres(u.searchParams, vals)}`, vals);
         else if (q.method === "POST") { const l = [J()].flat(); const k = Object.keys(l[0]); const up = /merge-duplicates/.test(q.headers.prefer ?? ""); const pk = up ? (await pool.query("select a.attname n from pg_index i join pg_attribute a on a.attrelid=i.indrelid and a.attnum=any(i.indkey) where i.indrelid=$1::regclass and i.indisprimary", [t])).rows.map((x) => x.n) : []; await c.query(`insert into ${t}(${k.map(id)}) values ${l.map((o) => `(${poser(o)})`)}${up ? ` on conflict (${pk.map(id)}) do update set ${k.filter((x) => !pk.includes(x)).map((x) => `${id(x)}=excluded.${id(x)}`)}` : ""}`, vals); }
       });
       return rep(q.method === "POST" ? 201 : 204);
     }
-    if (P.startsWith("/storage/v1/object/public/boutique/") && q.method === "GET") { const f = path.join(FICHIERS, path.normalize("/" + P.slice(35))); if (!fs.existsSync(f)) return rep(404, {}); return rep(200, fs.readFileSync(f), { "Content-Type": "image/webp" }); }
-    if (P === "/storage/v1/object/list/boutique") { const pre = J().prefix; const d = path.join(FICHIERS, pre); const l = fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []; return rep(200, l.map((x) => ({ name: x.name, id: x.isDirectory() ? null : "x" }))); }
-    if (P === "/storage/v1/object/boutique" && q.method === "DELETE") { const l = J().prefixes; await comme(jwt, (c) => c.query("delete from storage.objects where bucket_id='boutique' and name=any($1)", [l])); l.forEach((x) => fs.rmSync(path.join(FICHIERS, x), { force: true })); return rep(200, []); }
-    if (P.startsWith("/storage/v1/object/boutique/") && q.method === "POST") {
-      const n = P.slice(28); await comme(jwt, (c) => c.query("insert into storage.objects(bucket_id,name) values('boutique',$1)", [n]));
+    if (P.startsWith("/storage/v1/object/public/") && q.method === "GET") { const f = path.join(FICHIERS, path.normalize("/" + P.slice(26))); if (!fs.existsSync(f)) return rep(404, {}); const types = { glb: "model/gltf-binary", mp4: "video/mp4", mp3: "audio/mpeg" }; return rep(200, fs.readFileSync(f), { "Content-Type": types[f.split(".").pop()] ?? "image/webp" }); }
+    if (P === "/storage/v1/object/list/boutique") { const pre = J().prefix; const d = path.join(FICHIERS, "boutique", pre); const l = fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []; return rep(200, l.map((x) => ({ name: x.name, id: x.isDirectory() ? null : "x" }))); }
+    if (P === "/storage/v1/object/boutique" && q.method === "DELETE") { const l = J().prefixes; await comme(jwt, (c) => c.query("delete from storage.objects where bucket_id='boutique' and name=any($1)", [l])); l.forEach((x) => fs.rmSync(path.join(FICHIERS, "boutique", x), { force: true })); return rep(200, []); }
+    if (/^\/storage\/v1\/object\/boutique(-medias)?\//.test(P) && q.method === "POST") {
+      const seau = P.split("/")[4]; const n = P.split("/").slice(5).join("/"); await comme(jwt, (c) => c.query("insert into storage.objects(bucket_id,name) values($1,$2)", [seau, n]));
       const type = q.headers["content-type"] ?? ""; let corps = brut;
-      if (type.startsWith("multipart")) { const lim = "--" + type.split("boundary=")[1]; const txt = brut.toString("latin1"); const part = txt.split(lim).find((x) => /content-type: image/i.test(x)); corps = Buffer.from(part.slice(part.indexOf("\r\n\r\n") + 4, -2), "latin1"); }
-      const f = path.join(FICHIERS, path.normalize("/" + n)); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, corps); return rep(200, { Key: "boutique/" + n, Id: "x" });
+      if (type.startsWith("multipart")) { const lim = "--" + type.split("boundary=")[1]; const txt = brut.toString("latin1"); const part = txt.split(lim).find((x) => /content-type: (image|video|audio|model)/i.test(x)); corps = Buffer.from(part.slice(part.indexOf("\r\n\r\n") + 4, -2), "latin1"); }
+      const f = path.join(FICHIERS, path.normalize(`/${seau}/${n}`)); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, corps); return rep(200, { Key: `${seau}/${n}`, Id: "x" });
     }
     rep(404, { message: "inconnu " + P });
   } catch (e) { rep(e.code === "42501" ? 403 : e.code === "23505" ? 409 : 400, { code: e.code, message: e.message, details: null, hint: null }); if (process.env.VERBEUX || !["P0001"].includes(e.code)) console.log(q.method, P, e.code, e.message); }

@@ -13,3 +13,9 @@
 .facture :is(th, td):nth-child(n + 3), .facture tfoot :is(th, td) { text-align: right; }
 .total :is(th, td) { font-family: var(--font-titre); font-size: 1.35rem; }
 @media print { .outils { display: none; } .facture { max-width: none; padding: 0; } }
+.blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 3rem; margin-top: 2.5rem; }
+.blocs section { align-content: start; break-inside: avoid; }
+.blocs h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.blocs dl { display: grid; gap: 0.35rem; margin: 0; }
+.blocs dl > div { display: flex; justify-content: space-between; gap: 1rem; }
+.blocs dd { margin: 0; font-weight: 600; white-space: nowrap; }

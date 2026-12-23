@@ -144,3 +144,23 @@ section > .copier { background: var(--ombre); }
   .journal li { grid-template-columns: 1fr; gap: 0; }
 }
 @media print { .barre, .avis { display: none; } .espace { display: block; } .vue { padding: 0; } }
+
+/* Textes, apparence, tissus, versions */
+.sous { display: flex; flex-wrap: wrap; align-items: start; gap: 0 1.4rem; }
+.sous > div:has(ul) { flex-basis: 100%; }
+.versions { display: grid; gap: 0.4rem; min-width: 0; }
+.question { display: grid; gap: 0.8rem; margin: 0; padding: 1.2rem; border: 0; background: var(--ombre); min-width: 0; }
+.question legend { float: left; padding: 0; font-family: var(--font-titre); font-size: 1.3rem; }
+.question :global(.champ) :is(input, select, textarea) { background-color: var(--nuit) !important; }
+.version > b { align-self: center; min-width: 2.4rem; }
+.media { display: inline-block; }
+.fiche video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--nuit); }
+.fiche h3 { margin: 0; }
+.fiche .liste li, .question .liste li { background: var(--nuit); }
+.liste audio { display: block; width: min(100%, 22rem); height: 2.4rem; margin-top: 0.4rem; }
+.liste em { display: block; margin-top: 0.4rem; font-style: normal; color: var(--sable); white-space: pre-line; }
+.large { flex: 1 1 100% !important; }
+.nouvelle :global(.champ) textarea { background-color: var(--nuit) !important; }
+.essai { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.4rem; padding: 1.2rem; }
+.essai p { display: grid; gap: 0.3rem; padding: 1rem; }
+.essai b { font-family: var(--font-titre); font-size: 1.3rem; }

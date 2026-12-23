@@ -20,4 +20,4 @@ export function encreSur(couleur: string): string {
 }
 
 /** Une photo vient du dossier du site ou de l'espace photos (adresse complète). */
-export const photo = (chemin: string) => (chemin.startsWith("https://") ? chemin : `/${chemin.replace(/^\/+/, "")}`);
+export const photo = (chemin: string) => (/^https?:\/\//.test(chemin) ? chemin : `/${chemin.replace(/^\/+/, "")}`);

@@ -29,7 +29,7 @@ function pixels(img: HTMLImageElement, w: number): Pixels {
   return { w, h, data: g.getImageData(0, 0, w, h).data };
 }
 
-export function Recherche({ pieces }: { pieces: Entree[] }) {
+export function Recherche({ pieces, note }: { pieces: Entree[]; note: string }) {
   const [mot, setMot] = useState("");
   const [trouve, setTrouve] = useState<Entree[] | null>(null);
   const [etat, setEtat] = useState<string | null>(null);
@@ -94,7 +94,7 @@ export function Recherche({ pieces }: { pieces: Entree[] }) {
           <input ref={fichier} type="file" accept="image/*" className="cache" disabled={avance !== null} onChange={(e) => { const f = e.target.files?.[0]; if (f) void parPhoto(f); }} />
         </label>
       </div>
-      <p className={styles.note}>Tu as vu une pièce sur Instagram ou dans un statut ? Donne la capture. L&apos;image reste sur ton téléphone.</p>
+      <p className={styles.note}>{note}</p>
       {etat ? <p className="message" role="status">{etat}</p> : null}
       {mot && !trouve && liste.length === 0 ? <p className="message" role="status">Rien pour « {mot} ». Essaie le nom d&apos;un archétype, comme Jant ou Racine.</p> : null}
       {resultats.length ? (

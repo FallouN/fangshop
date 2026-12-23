@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { archetypesSortis, getCatalogue } from "@/lib/catalogue";
-import { ArchetypeShowcase, type RosterEntry } from "@/components/ArchetypeShowcase";
+import { ArchetypeShowcase } from "@/components/ArchetypeShowcase";
+import { lireRoster } from "./roster";
 
 export const metadata: Metadata = {
   title: "Les archétypes",
@@ -9,17 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default async function ArchetypesPage() {
-  const { archetypes, products } = await getCatalogue();
-  const roster: RosterEntry[] = archetypesSortis(archetypes)
-    .filter((a) => a.modelPath && a.coverPath)
-    .map((a) => ({
-      slug: a.slug, name: a.name, meaning: a.meaning, story: a.story, wears: a.wears, forWhom: a.forWhom,
-      modelPath: a.modelPath as string, coverPath: a.coverPath as string,
-      pieces: products.filter((p) => p.archetypeSlug === a.slug).length,
-    }));
-  return (
-    <Suspense>
-      <ArchetypeShowcase roster={roster} />
-    </Suspense>
-  );
+  return <ArchetypeShowcase {...await lireRoster()} />;
 }

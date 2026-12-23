@@ -5,8 +5,8 @@ import { jour, ROLES, type Role } from "./types";
 import styles from "./equipe.module.css";
 
 const PEUT: Record<Role, string> = { admin: "Tout, y compris nommer l'équipe.", cm: "Photos, pièces, stock, chapitres, commandes, clients et mesures, codes promo.", compta: "Ventes, paiements, dépenses, factures et exports. Pas les mesures des clients." };
-const ACTIONS: Record<string, string> = { commande_statut: "a changé le statut de", paiement: "a encaissé", livraison: "a fixé la livraison de", inviter: "a invité", retirer: "a retiré l'accès de", invitation_acceptee: "a rejoint l'équipe,", points: "a corrigé des points", carte: "a changé une carte" };
-const TABLES: Record<string, string> = { products: "la pièce", chapters: "le chapitre", archetypes: "l'archétype", variants: "le prix de", stock: "le stock de", zones: "la livraison", promos: "le code", liens: "le lien", textes: "le texte", reglages: "le réglage", expenses: "la dépense", fabrics: "le tissu" };
+const ACTIONS: Record<string, string> = { commande_statut: "a changé le statut de", paiement: "a encaissé", livraison: "a fixé la livraison de", inviter: "a invité", retirer: "a retiré l'accès de", invitation_acceptee: "a rejoint l'équipe,", points: "a corrigé des points", carte: "a changé une carte", sauvegarde: "a téléchargé une sauvegarde de la" };
+const TABLES: Record<string, string> = { products: "la pièce", chapters: "le chapitre", archetypes: "l'archétype", variants: "le prix de", stock: "le stock de", zones: "la livraison", promos: "le code", liens: "le lien", textes: "le texte", reglages: "le réglage", expenses: "la dépense", fabrics: "le tissu", contenu: "le contenu", pages: "la page", publications: "la publication" };
 const VERBES: Record<string, string> = { insert: "a créé", update: "a modifié", delete: "a supprimé" };
 
 export function Equipe() {

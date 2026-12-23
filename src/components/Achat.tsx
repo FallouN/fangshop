@@ -1,20 +1,24 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { prix } from "@/lib/format";
+import { photo, prix } from "@/lib/format";
 import { conseiller, type Mesures } from "@/lib/tailles";
 import { messageErreur } from "@/lib/erreurs";
 import { base, lireConnecte } from "@/lib/supabase/leger";
-import type { Piece } from "@/lib/types";
+import type { EtatStock, Piece } from "@/lib/types";
 import { useCart } from "./CartProvider";
 import styles from "./Achat.module.css";
 
 const CLE = "fang.mesures";
 const CHAMPS = [["poitrine", "Poitrine"], ["taille", "Taille"], ["hanches", "Hanches"]] as const;
 
-export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acompte: number }) {
+export type MotsAchat = { commande: string; mesure: string; tissu: string };
+
+export function Achat({ piece, nom, acompte, mots, precommande }: { piece: Piece; nom: string; acompte: number; mots: MotsAchat; precommande: string | null }) {
   const { add } = useCart();
   const [variante, setVariante] = useState((piece.variants.find((v) => v.isDefault) ?? piece.variants[0]).label);
+  const [tissu, setTissu] = useState(() => piece.tissus.find((x) => x.tournage) ?? piece.tissus.find((x) => x.tailles.length));
   const [taille, setTaille] = useState<string | null>(null);
   const [prenom, setPrenom] = useState("");
   const [ajoute, setAjoute] = useState(false);
@@ -25,9 +29,16 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
 
   const v = piece.variants.find((x) => x.label === variante) ?? piece.variants[0];
   const surMesure = taille === "mesure";
-  const etat = (t: string) => (piece.madeToOrder ? undefined : v.stock[t]);
+  // Le stock compte les pièces déjà cousues, dans le tissu des photos. Un autre tissu se coupe à la commande, tant qu'il en reste.
+  const autreTissu = Boolean(tissu && !tissu.tournage);
+  const etat = (t: string): EtatStock | undefined => {
+    const cousue = autreTissu ? undefined : v.stock[t];
+    if (cousue === "stock" || cousue === "dernieres") return cousue;
+    if (tissu && !tissu.tailles.includes(t)) return "epuise";
+    return piece.madeToOrder ? undefined : cousue;
+  };
   const epuisee = Boolean(taille && !surMesure && etat(taille) === "epuise");
-  const conseil = useMemo(() => conseiller(mesures, piece.sizes), [mesures, piece.sizes]);
+  const conseil = useMemo(() => conseiller(mesures, piece.sizes, piece.mesures), [mesures, piece.sizes, piece.mesures]);
 
   // Les mesures viennent du compte, sinon de ce téléphone. Elles ne partent nulle part tant que la personne ne commande pas.
   useEffect(() => {
@@ -44,7 +55,7 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
   function ajouter() {
     if (!taille) { setAide("Choisis ta taille."); return; }
     if (prenom && !/^[a-zàâäéèêëïîôöùûüç' ]{2,20}$/i.test(prenom.trim())) { setAide("Le prénom s'écrit avec 2 à 20 lettres."); return; }
-    add({ slug: piece.slug, name: nom, image: piece.images[0], variant: v.label, size: surMesure ? "À tes mesures" : taille, surMesure, prenom: prenom.trim().toLowerCase() || undefined, qty: 1, priceXof: v.priceXof });
+    add({ slug: piece.slug, name: nom, image: (autreTissu && tissu?.apercu) || piece.images[0], variant: v.label, size: surMesure ? "À tes mesures" : taille, surMesure, prenom: prenom.trim().toLowerCase() || undefined, tissu: tissu ? { id: tissu.id, nom: tissu.nom } : undefined, qty: 1, priceXof: v.priceXof });
     setAide(null);
     setAjoute(true);
     glisser(bouton.current);
@@ -53,6 +64,7 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
   return (
     <div className={styles.achat}>
       <p className={styles.prix}>{prix(v.priceXof)}</p>
+      {precommande ? <p className="message">Précommande. Elle part après l&apos;ouverture du chapitre, {precommande}.</p> : null}
 
       {piece.variants.length > 1 ? (
         <fieldset className={styles.choix}>
@@ -60,6 +72,19 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
           {piece.variants.map((x) => (
             <label key={x.label} data-large=""><input type="radio" name="version" checked={variante === x.label} onChange={() => { setVariante(x.label); setAjoute(false); }} /><span>{x.label}, {prix(x.priceXof)}</span></label>
           ))}
+        </fieldset>
+      ) : null}
+
+      {piece.tissus.length ? (
+        <fieldset className={`${styles.choix} ${styles.tissus}`}>
+          <legend>Tissu</legend>
+          {piece.tissus.map((x) => (
+            <label key={x.id} data-epuise={(!x.tailles.length && !x.tournage) || undefined}>
+              <input type="radio" name="tissu" checked={tissu?.id === x.id} disabled={!x.tailles.length && !x.tournage} onChange={() => { setTissu(x); setAjoute(false); setAide(null); }} />
+              <span>{x.photo ? <Image src={photo(x.photo)} alt="" width={72} height={72} sizes="72px" /> : null}{x.nom}{x.tournage ? <small>Celui des photos</small> : x.matiere ? <small>{x.matiere}</small> : null}</span>
+            </label>
+          ))}
+          {autreTissu ? <div className={styles.apercu}>{tissu!.apercu ? <><Image src={photo(tissu!.apercu)} alt={`Aperçu en ${tissu!.nom}`} width={240} height={360} sizes="160px" /><p>Aperçu. {mots.tissu}</p></> : <p>{mots.tissu}</p>}</div> : null}
         </fieldset>
       ) : null}
 
@@ -71,7 +96,7 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
             <span>{t}{etat(t) === "epuise" ? <i className="cache"> épuisée</i> : null}</span>
           </label>
         ))}
-        {piece.surMesure ? (
+        {piece.surMesure && (!tissu || tissu.surMesure) ? (
           <label data-large=""><input type="radio" name="taille" checked={surMesure} onChange={() => { setTaille("mesure"); setAide(null); setAjoute(false); }} /><span>À mes mesures</span></label>
         ) : null}
       </fieldset>
@@ -102,10 +127,10 @@ export function Achat({ piece, nom, acompte }: { piece: Piece; nom: string; acom
 
       {taille && !epuisee ? (
         <p className={styles.delai}>
-          {surMesure ? `Coupée pour toi, entre deux et six semaines.${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} L'atelier te demande tes mesures si elles ne sont pas dans ton compte.`
+          {surMesure ? `${mots.mesure}${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} L'atelier te demande tes mesures si elles ne sont pas dans ton compte.`
             : etat(taille) === "stock" ? "Prête à partir."
             : etat(taille) === "dernieres" ? "Prête à partir, il en reste très peu."
-            : "Faite à la main après ta commande, entre deux et six semaines."}
+            : mots.commande}
         </p>
       ) : null}
       {aide ? <p className="message message--erreur" role="alert">{aide}</p> : null}

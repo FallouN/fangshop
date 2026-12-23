@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { encreSur, nomPiece, photo, prix } from "@/lib/format";
-import { variantePrincipale, type Archetype, type Chapitre, type Piece } from "@/lib/types";
-import { Achat } from "./Achat";
+import { estOuvert, variantePrincipale, type Archetype, type Chapitre, type Piece } from "@/lib/types";
+import { Achat, type MotsAchat } from "./Achat";
 import { Ohaso } from "./Ohaso";
+import { Partager } from "./Partager";
 import { PieceCarte } from "./PieceCarte";
 import styles from "./FichePiece.module.css";
 
-type Props = { piece: Piece; archetype?: Archetype; chapitre?: Chapitre; voisines: Piece[]; whatsapp: string; acompte: number };
+type Props = { piece: Piece; archetype?: Archetype; chapitre?: Chapitre; voisines: Piece[]; whatsapp: string; acompte: number; mots: MotsAchat };
 
-export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, acompte }: Props) {
+export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, acompte, mots }: Props) {
   const { nom, note } = nomPiece(piece.name);
   const question = encodeURIComponent(`Bonjour FANG, j'ai une question sur ${nom} (${prix(variantePrincipale(piece).priceXof)}).`);
+  const attente = chapitre && !estOuvert(chapitre) ? `le ${new Date(chapitre.opensAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Dakar" })}` : null;
   const couleur = chapitre?.couleur ?? "#93c5ce";
   return (
     <>
@@ -28,12 +30,13 @@ export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, aco
             {note ? <p>{note.charAt(0).toUpperCase() + note.slice(1)}</p> : null}
             {chapitre ? <p>Chapitre <Link href={`/chapitres/${chapitre.slug}`}>{chapitre.name}</Link></p> : null}
           </div>
-          <Achat piece={piece} nom={nom} acompte={acompte} />
+          <Achat piece={piece} nom={nom} acompte={acompte} mots={mots} precommande={attente} />
           <a className={styles.question} href={`https://wa.me/${whatsapp}?text=${question}`}>Poser une question sur WhatsApp</a>
+          <Partager nom={nom} className={styles.question} />
           <div className={styles.dit}>
             {piece.description ? <p>{piece.description}</p> : null}
             {piece.material ? <p>{piece.material}.</p> : null}
-            {archetype ? <p><Link href={`/archetypes?perso=${archetype.slug}`}>Rencontrer {archetype.name}</Link></p> : null}
+            {archetype ? <p><Link href={`/archetypes/${archetype.slug}`}>Rencontrer {archetype.name}</Link></p> : null}
           </div>
         </div>
       </div>
