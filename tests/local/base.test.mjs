@@ -105,6 +105,74 @@ test("photos : l'adresse du vrai stockage passe", async () => {
   assert.equal((await c.query("select boutique_photos_valables('{https://evzhtbwdkaunmvvqwtlg.supabase.co/storage/v1/object/public/boutique/pieces/x/ab-1.webp,photos/pieces/a.webp}') v")).rows[0].v, true);
   assert.equal((await c.query("select boutique_photos_valables('{https://evzhtbwdkaunmvvqwtlg.supabase.co/storage/v1/object/public/autre/x.webp}') v")).rows[0].v, false);
 });
+test("contenu : lisible par tous, modifiable par l'admin seul, et on revient en arrière", async () => {
+  assert.equal(await as(M, "aal2", "insert into boutique_contenu(cle,valeur) values ('t.accueil.titre','\"x\"')").then(String).then((x) => /row-level/.test(x)), true);
+  await as(A, "aal2", "insert into boutique_contenu(cle,valeur) values ('t.accueil.titre','\"Un\"')");
+  await as(A, "aal2", "update boutique_contenu set valeur='\"Deux\"' where cle='t.accueil.titre'");
+  assert.equal((await one(null, "", "select boutique_catalogue()")).contenu["t.accueil.titre"], "Deux");
+  const v = await one(A, "aal2", "select boutique_versions_de('contenu','t.accueil.titre')");
+  assert.equal(v[0].avant.valeur, "Un");
+  assert.match(String(await one(M, "aal2", "select boutique_remettre($1)", [v[0].id])), /ne peut pas/);
+  assert.match(String(await one(B, "aal2", "select boutique_versions_de('contenu','t.accueil.titre')")), /Réservé/);
+  assert.equal(await one(A, "aal2", "select boutique_remettre($1)", [v[0].id]), "");
+  assert.equal((await one(null, "", "select boutique_catalogue()")).contenu["t.accueil.titre"], "Un");
+  await as(A, "aal2", "delete from boutique_contenu");
+  const s = await one(A, "aal2", "select boutique_versions_de('contenu','t.accueil.titre')");
+  assert.equal(await one(A, "aal2", "select boutique_remettre($1)", [s[0].id]), "", "une ligne supprimée se remet aussi");
+});
+test("pages : brouillon caché, pages légales protégées, la CM écrit le journal", async () => {
+  const slugs = (await one(null, "", "select boutique_catalogue()")).pages.map((p) => p.slug);
+  assert.ok(slugs.includes("cgv") && !slugs.includes("cookies"));
+  assert.match(String(await as(A, "aal2", "update boutique_pages set visible=false where slug='cgv'")), /ERR/);
+  assert.deepEqual(await as(A, "aal2", "delete from boutique_pages where slug='faq' returning slug"), []);
+  assert.deepEqual(await as(M, "aal2", "update boutique_pages set titre='x y' where slug='faq' returning slug"), []);
+  assert.equal((await as(M, "aal2", "insert into boutique_pages(slug,genre,titre,visible) values ('atelier','journal','À l''atelier',true) returning slug")).length, 1);
+  assert.match(String(await as(M, "aal2", "insert into boutique_pages(slug,titre) values ('autre','Autre')")), /row-level/);
+});
+test("pièce et chapitre : la version d'avant revient, le prix et le slug ne bougent pas", async () => {
+  const id = await one(A, "aal2", "select id from boutique_products where slug='mbougir-fod-produit-04'");
+  await as(M, "aal2", "update boutique_products set name='Raté', images='{}' where id=$1", [id]);
+  const v = await one(M, "aal2", "select boutique_versions_de('products',$1)", [id]);
+  assert.equal(await one(M, "aal2", "select boutique_remettre($1)", [v[0].id]), "");
+  assert.equal((await as(A, "aal2", "select name, cardinality(images) n from boutique_products where id=$1", [id]))[0].n, 2);
+  assert.match(String(await as(A, "aal2", "delete from boutique_chapters where id='tambali'")), /foreign key/);
+});
+test("archétype : ajout par l'admin, modèle 3D vérifié", async () => {
+  assert.match(String(await as(M, "aal2", "insert into boutique_archetypes(slug,name) values ('x-y','X')")), /row-level/);
+  assert.equal((await as(A, "aal2", "insert into boutique_archetypes(slug,name) values ('diambam','Diambam') returning slug")).length, 1);
+  assert.match(String(await as(A, "aal2", "update boutique_archetypes set model_path='https://ailleurs.com/x.glb' where slug='diambam'")), /modele_valable/);
+  assert.equal((await as(A, "aal2", "delete from boutique_archetypes where slug='diambam' returning slug")).length, 1);
+});
+test("tissus : choix obligatoire, métrage compté, pris au paiement et rendu à l'annulation", async () => {
+  const S = "mbougir-jant-produit-11"; const p = await one(A, "aal2", "select id from boutique_products where slug=$1", [S]);
+  const f = {}; for (const [n, m] of [["Velours", null], ["Bogolan", 5], ["Wax", 1]]) f[n] = await one(A, "aal2", "insert into boutique_fabrics(name,meters_in_stock) values ($1,$2) returning id", [n, m]);
+  await as(A, "aal2", "insert into boutique_product_fabrics(product_id,fabric_id,is_shoot_fabric,meters_per_size) values ($1,$2,true,'{}'),($1,$3,false,'{\"M\":2,\"L\":2.5}'),($1,$4,false,'{\"M\":2,\"L\":2.5}')", [p, f.Velours, f.Bogolan, f.Wax]);
+  const D = (o) => one(null, "", "select boutique_devis($1::jsonb)", [L({ slug: S, ...o })]);
+  assert.match(await D({}), /Choisis un tissu/);
+  assert.match(await D({ tissu: f.Wax }), /plus assez de Wax/);
+  assert.match(await D({ tissu: f.Bogolan, qty: 3 }), /plus assez de Bogolan/);
+  assert.equal((await D({ tissu: f.Velours })).lines[0].tissu, "Velours");
+  const pub = (await one(null, "", "select boutique_catalogue()")).products.find((x) => x.slug === S).tissus;
+  assert.deepEqual(pub.map((x) => [x.nom, x.tailles.includes("M")]), [["Velours", true], ["Bogolan", true], ["Wax", false]]);
+  const n = (await one(null, "", CMD, [L({ slug: S, tissu: f.Bogolan, qty: 2 }), cl({ telephone: "77 999 99 99" }), 0, "retrait", null, null])).number;
+  const o = await one(A, "aal2", "select id from boutique_orders where number=$1", [n]); const m = () => one(A, "aal2", "select meters_in_stock::float from boutique_fabrics where id=$1", [f.Bogolan]);
+  await one(A, "aal2", "select boutique_commande_suivre($1,'payee')", [o]); assert.equal(await m(), 1);
+  await one(A, "aal2", "select boutique_commande_suivre($1,'annulee')", [o]); assert.equal(await m(), 5);
+  await as(A, "aal2", "delete from boutique_product_fabrics");
+});
+test("précommande : les pièces se vendent avant l'ouverture", async () => {
+  await as(A, "aal2", "update boutique_chapters set opens_at=now()+interval '9 days' where id='racine'");
+  assert.match(await one(null, "", "select boutique_devis($1::jsonb)", [L({ slug: "racine-racine-produit-04" })]), /plus en vente/);
+  await as(A, "aal2", "update boutique_chapters set precommande=true where id='racine'");
+  assert.ok((await one(null, "", "select boutique_devis($1::jsonb)", [L({ slug: "racine-racine-produit-04" })])).totalXof > 0);
+  await as(A, "aal2", "update boutique_chapters set precommande=false, opens_at=null where id='racine'");
+});
+test("soutien fermé par défaut, sauvegarde réservée à l'admin", async () => {
+  assert.equal((await one(null, "", "select boutique_catalogue()")).soutien, null);
+  assert.match(await one(M, "aal2", "select boutique_sauvegarde()"), /Réservé/);
+  const s = await one(A, "aal2", "select boutique_sauvegarde()");
+  assert.equal(s.boutique_products.length, 63); assert.equal(s.boutique_freins, undefined);
+});
 test("envies, liens, données, cartes, freins", async () => {
   assert.match(await one(null, "", "select boutique_je_la_veux('mbougir-gue-am-produit-23','L')"), /numéro/);
   assert.equal(await one(null, "", "select boutique_je_la_veux('mbougir-gue-am-produit-23','L','77 000 00 00')"), 1);
