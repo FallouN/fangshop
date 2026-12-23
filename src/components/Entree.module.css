@@ -1,0 +1,14 @@
+.entree { position: fixed; inset: 0; z-index: 90; overflow: hidden; perspective: 1500px; color: var(--creme); }
+.gauche, .droite { position: absolute; top: 0; bottom: 0; width: 50.1%; background: var(--nuit); transition: transform 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
+.gauche { left: 0; transform-origin: 0 50%; }
+.droite { right: 0; transform-origin: 100% 50%; }
+.centre { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.25s ease; }
+.centre > * { grid-area: 1 / 1; }
+.mot { height: clamp(5rem, 17vw, 11rem); color: var(--ciel); animation: efface 0.2s ease 1.15s forwards; }
+.sceau { width: clamp(7rem, 20vw, 12rem); height: auto; opacity: 0; animation: pose 0.45s var(--sortie) 1.2s forwards; }
+@keyframes efface { to { opacity: 0; } }
+@keyframes pose { 0% { opacity: 0; transform: scale(1.35); } 100% { opacity: 1; transform: none; } }
+.entree button { position: absolute; right: var(--pad); bottom: 1.5rem; min-height: 2.75rem; border: 0; background: none; color: var(--creme); cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.entree[data-ouvre] .gauche { transform: rotateY(-102deg); }
+.entree[data-ouvre] .droite { transform: rotateY(102deg); }
+.entree[data-ouvre] .centre, .entree[data-ouvre] button { opacity: 0; }

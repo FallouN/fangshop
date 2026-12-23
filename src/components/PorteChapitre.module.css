@@ -1,0 +1,8 @@
+.porte { position: relative; display: block; height: clamp(30rem, 88svh, 60rem); overflow: hidden; color: var(--encre); text-decoration: none; }
+.porte img { object-fit: cover; }
+.portrait { display: none; }
+.cartel { position: absolute; left: 0; bottom: 0; display: grid; gap: 0.7rem; justify-items: start; width: min(34rem, 100%); padding: clamp(1.3rem, 3vw, 2.4rem) clamp(1.3rem, 3vw, 2.4rem) clamp(1.3rem, 3vw, 2.4rem) var(--pad); background: var(--couleur); }
+.nom { font-family: var(--font-titre); font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: 1; }
+.accroche { font-size: 1.15rem; line-height: 1.4; }
+.entrer { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+@media (max-width: 860px) and (orientation: portrait) { .paysage { display: none; } .portrait { display: block; } }

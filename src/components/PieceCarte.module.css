@@ -1,0 +1,10 @@
+.carte { display: block; text-decoration: none; }
+.photo { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: rgb(0 0 0 / 0.12); }
+.photo img { object-fit: cover; }
+.autre { opacity: 0; transition: opacity 0.3s ease; }
+.texte { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.7rem 0 1.6rem; line-height: 1.3; }
+.texte strong { font-family: var(--font-titre); }
+.texte em { grid-column: 1 / -1; font-style: normal; font-size: 0.95rem; }
+.carte:focus-visible .autre { opacity: 1; }
+@media (hover: hover) { .carte:hover .autre { opacity: 1; } .carte:hover strong { text-decoration: underline; text-underline-offset: 0.2em; } }
+@media (max-width: 560px) { .texte { grid-template-columns: 1fr; } }

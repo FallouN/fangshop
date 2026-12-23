@@ -1,0 +1,20 @@
+.achat { display: grid; gap: 1.1rem; }
+.prix { font-size: 1.5rem; font-weight: 600; }
+.choix { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.choix legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
+.choix label { position: relative; cursor: pointer; }
+.choix input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.choix span { display: grid; place-items: center; min-width: 3.4rem; min-height: 3rem; padding: 0 0.9rem; background: var(--ombre); font-weight: 600; }
+.choix [data-large] span { padding: 0 1.2rem; }
+.choix input:checked + span { background: var(--ciel); color: var(--nuit); }
+.choix input:focus-visible + span { outline: 3px solid var(--braise); outline-offset: 2px; }
+.choix [data-epuise] span { text-decoration: line-through; text-decoration-thickness: 2px; }
+@media (hover: hover) { .choix label:hover input:not(:checked) + span { background: var(--creme); color: var(--nuit); } }
+.conseil button { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.mesures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.mesures p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--sable); }
+.prenom .ohaso, .prenom p { font-family: var(--font-ohaso); font-size: 3rem; line-height: 1.3; color: var(--ciel); overflow-wrap: anywhere; }
+.delai { color: var(--sable); }
+.fait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.7rem 0.7rem 0.7rem 1.1rem; background: var(--ombre); font-weight: 600; }
+.veux { display: grid; gap: 0.8rem; padding: 1.1rem; background: var(--ombre); }
+.veux input { background: var(--nuit) !important; }

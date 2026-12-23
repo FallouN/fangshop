@@ -1,0 +1,9 @@
+.page { padding: clamp(1.8rem, 4vw, 3.5rem) var(--pad) 5rem; }
+.page h1 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); }
+.outils { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: end; max-width: 52rem; margin-top: 1.6rem; }
+.fichier { position: relative; }
+.fichier:focus-within { outline: 3px solid var(--braise); outline-offset: 2px; }
+.note { margin: 0.9rem 0 2rem; color: var(--sable); }
+.grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 0.5rem; margin-inline: calc(0.5rem - var(--pad)); }
+.grille > a > span:last-child { padding-inline: 0.4rem; }
+@media (max-width: 860px) { .outils { grid-template-columns: 1fr; } .grille { grid-template-columns: 1fr 1fr; } }

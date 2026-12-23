@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { conseiller } from "../src/lib/tailles.ts";
+const T = ["S", "M", "L", "XL"];
+test("la zone la plus forte décide", () => assert.equal(conseiller({ poitrine: 90, taille: 86, hanches: 96 }, T).taille, "XL"));
+test("aux bornes, la plus petite taille qui passe", () => assert.equal(conseiller({ poitrine: 88, taille: 68, hanches: 94 }, T).taille, "S"));
+test("une seule mesure suffit", () => assert.equal(conseiller({ poitrine: 97 }, T).taille, "L"));
+test("au delà, sur mesure", () => assert.equal(conseiller({ poitrine: 120 }, T).taille, null));
+test("taille non proposée : la suivante", () => assert.equal(conseiller({ poitrine: 90 }, ["S", "L"]).taille, "L"));
+test("sans mesure, pas de conseil", () => assert.equal(conseiller({}, T), null));
+test("dit où elle est ample", () => assert.match(conseiller({ poitrine: 90, taille: 86 }, T).phrase, /ample à la poitrine/));

@@ -1,0 +1,8 @@
+.cadre { position: fixed; z-index: 40; inset: var(--tete) 0 0; overflow: hidden; perspective: 1500px; pointer-events: none; }
+.gauche, .droite { position: absolute; top: 0; bottom: 0; width: calc(50% + 1px); overflow: hidden; backface-visibility: hidden; background: var(--nuit); transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1); }
+.gauche { left: 0; transform-origin: 0 50%; }
+.droite { right: 0; transform-origin: 100% 50%; }
+.gauche div, .droite div { position: absolute; inset: 0 auto 0 0; width: calc(200% - 2px); background-size: cover; background-position: center; }
+.droite div { left: auto; right: 0; }
+.ouverte .gauche { transform: rotateY(-102deg); }
+.ouverte .droite { transform: rotateY(102deg); }

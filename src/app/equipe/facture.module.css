@@ -1,0 +1,15 @@
+.outils { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.5rem; }
+.facture { max-width: 50rem; padding: clamp(1.4rem, 5vw, 4rem); background: #fff; color: #1e1917; }
+.facture header { display: flex; justify-content: space-between; align-items: start; gap: 2rem; }
+.facture svg { width: 5rem; height: 5rem; }
+.facture h1 { font-size: 2.2rem; }
+.facture header div { text-align: right; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2.5rem 0; }
+.parties h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.facture table { width: 100%; border-collapse: collapse; }
+.facture th, .facture td { padding: 0.55rem 0.6rem 0.55rem 0; text-align: left; font-weight: 400; vertical-align: top; }
+.facture thead th { background: #1e1917; color: #fff; padding-left: 0.6rem; }
+.facture tbody td:first-child { padding-left: 0.6rem; }
+.facture :is(th, td):nth-child(n + 3), .facture tfoot :is(th, td) { text-align: right; }
+.total :is(th, td) { font-family: var(--font-titre); font-size: 1.35rem; }
+@media print { .outils { display: none; } .facture { max-width: none; padding: 0; } }

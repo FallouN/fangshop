@@ -3,9 +3,9 @@ import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { photo } from "@/lib/format";
 import { useReducedMotion, useWebGLSupport } from "@/hooks/useMotion";
-
-const publicUrl = (p: string) => `/${p.replace(/^\/+/, "")}`;
+import styles from "./ArchetypeModel.module.css";
 
 /** Cadre le modèle en pied, centré, comme les images fixes */
 function Model({ url, onReady }: { url: string; onReady: () => void }) {
@@ -41,35 +41,34 @@ type Props = {
   modelPath: string;
   coverPath: string;
   name: string;
-  className?: string;
 };
 
 /**
  * Archétype en 3D, qu'on fait tourner au doigt.
  * L'image fixe reste affichée tant que le modèle (environ 1,5 Mo) n'est pas prêt.
  */
-export function ArchetypeModel({ modelPath, coverPath, name, className }: Props) {
+export function ArchetypeModel({ modelPath, coverPath, name }: Props) {
   const webgl = useWebGLSupport();
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
-  const url = publicUrl(modelPath);
+  const url = photo(modelPath);
 
   useEffect(() => setReady(false), [url]);
   const markReady = useMemo(() => () => setReady(true), []);
 
   return (
-    <div className={`archetype-model${ready ? " is-ready" : ""}${className ? ` ${className}` : ""}`}>
+    <div className={styles.modele} data-pret={ready || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={publicUrl(coverPath)}
+        src={photo(coverPath)}
         alt={name}
-        className="archetype-model__cover"
+        className={styles.image}
         decoding="async"
         draggable={false}
       />
       {webgl ? (
         <Canvas
-          className="archetype-model__canvas"
+          className={styles.toile}
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 2.2], fov: 30, near: 0.01, far: 50 }}
           resize={{ debounce: 0 }}

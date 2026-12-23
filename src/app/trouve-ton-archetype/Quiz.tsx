@@ -2,7 +2,9 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { QUESTIONS, JUGEMENTS, scoreAnswers } from "@/content/questionnaire";
-import { OhasoSvg, type OhasoEntry } from "@/components/OhasoSvg";
+import Image from "next/image";
+import { Ohaso } from "@/components/Ohaso";
+import { photo } from "@/lib/format";
 import styles from "./quiz.module.css";
 
 export type QuizArchetype = {
@@ -12,7 +14,6 @@ export type QuizArchetype = {
   story: string | null;
   coverPath: string | null;
   pieces: number;
-  ohaso: OhasoEntry | null;
 };
 
 type Phase = "questions" | "case" | "resultat";
@@ -90,7 +91,7 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
             {JUGEMENTS.map((j, i) => <li key={j} style={{ animationDelay: `${0.25 + i * 0.18}s` }}>{j}</li>)}
           </ul>
         </div>
-        <p className="visually-hidden">Ton archétype arrive.</p>
+        <p className="cache">Ton archétype arrive.</p>
       </div>
     );
   }
@@ -99,18 +100,16 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
     return (
       <div className={styles.result}>
         <div className={styles.resultMedia}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {result.coverPath ? <img src={`/${result.coverPath}`} alt={result.name} /> : null}
+          {result.coverPath ? <Image src={photo(result.coverPath)} alt={result.name} width={360} height={1060} priority /> : null}
         </div>
         <div className={styles.resultText}>
-          <p className={styles.kicker}>Ton archétype</p>
-          {result.ohaso ? <OhasoSvg entry={result.ohaso} className={styles.ohaso} /> : null}
+          <Ohaso mot={result.name} className={styles.ohaso} />
           <h1 className={styles.name}>{result.name}</h1>
           {result.meaning ? <p className={styles.meaning}>{result.meaning}</p> : null}
           {result.story ? <p className={styles.story}>{result.story}</p> : null}
           <div className={styles.actions}>
-            <Link href={`/boutique/catalogue?archetype=${result.slug}`} className="btn btn--plein">Voir ses pièces, {result.pieces}</Link>
-            <button type="button" className="btn" onClick={share}>Partager</button>
+            <Link href={`/boutique/catalogue?archetype=${result.slug}`} className="bouton bouton--nuit">Voir ses pièces</Link>
+            <button type="button" className="bouton bouton--creme" onClick={share}>Partager</button>
           </div>
           <p className={styles.links}>
             <a href="https://fangunivers.com">Son histoire dans FANG Univers</a>
@@ -122,10 +121,9 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
   }
 
   return (
-    <div className={styles.page}>
-      <p className={styles.kicker}>Trouve ton archétype, question {step + 1} sur {questions.length}</p>
-      <h1 className={styles.title}>{q.title}</h1>
-      <p className={styles.help}>{q.help}</p>
+    <div className="page">
+      <h1 className="titre">{q.title}</h1>
+      <p className="chapeau">{q.help} Question {step + 1} sur {questions.length}.</p>
       <ul className={styles.choices}>
         {q.choices.map((c) => {
           const on = picked.includes(c.slug);
@@ -139,8 +137,8 @@ export function Quiz({ archetypes }: { archetypes: QuizArchetype[] }) {
         })}
       </ul>
       <div className={styles.nav}>
-        {step > 0 ? <button type="button" className="btn" onClick={() => setStep(step - 1)}>Retour</button> : <span />}
-        <button type="button" className="btn btn--plein" onClick={next} disabled={picked.length === 0}>
+        {step > 0 ? <button type="button" className="bouton bouton--sombre" onClick={() => setStep(step - 1)}>Retour</button> : <span />}
+        <button type="button" className="bouton" onClick={next} disabled={picked.length === 0}>
           {step < questions.length - 1 ? "Suivant" : "Voir mon archétype"}
         </button>
       </div>

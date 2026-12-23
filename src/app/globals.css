@@ -1,1 +1,72 @@
 @import "../styles/theme.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--tete) + 1rem); }
+body {
+  margin: 0; background: var(--nuit); color: var(--creme);
+  font-family: var(--font-texte); font-size: 1.0625rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-titre); font-weight: 700; line-height: 1.04; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; }
+button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+
+.ohaso { font-family: var(--font-ohaso); text-transform: lowercase; }
+.cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+a.cache:focus { position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem; width: auto; height: auto; clip-path: none; padding: 0.8rem 1.2rem; background: var(--creme); color: var(--nuit); }
+
+/* Boutons : aplat, angles droits comme le sceau */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.4rem;
+  border: 0; border-radius: 0; background: var(--ciel); color: var(--nuit);
+  font-family: var(--font-texte); font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.16s var(--sortie);
+}
+.bouton:active { transform: scale(0.98); }
+.bouton--sombre { background: var(--ombre); color: var(--creme); }
+.bouton--creme { background: var(--creme); color: var(--nuit); }
+.bouton--nuit { background: var(--nuit); color: var(--creme); }
+.bouton--large { width: 100%; }
+.bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) {
+  .bouton:hover:not(:disabled) { background: var(--creme); color: var(--nuit); }
+  .bouton--creme:hover:not(:disabled) { background: var(--ciel); }
+}
+
+/* Champs : les mêmes partout */
+.champ { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.champ > span { color: var(--sable); }
+.champ input:not([type="checkbox"]):not([type="file"]):not([type="color"]), .champ select, .champ textarea {
+  width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem; border: 0; border-radius: 0; background: var(--ombre); color: var(--creme); font-size: 1rem;
+}
+.champ textarea { min-height: 5.5rem; resize: vertical; line-height: 1.5; }
+.champ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23f0e8d3'%3E%3Cpath d='M0 0h12L6 8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem; }
+.case { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-size: 0.95rem; cursor: pointer; }
+.case input { width: 1.4rem; height: 1.4rem; margin: 0.05rem 0 0; accent-color: var(--ciel); }
+.message { padding: 0.8rem 1rem; background: var(--ombre); }
+.message--erreur { background: var(--braise); color: var(--nuit); }
+.message--ok { background: var(--ciel); color: var(--nuit); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
+
+.annonce { padding: 0.6rem var(--pad); background: var(--braise); color: var(--nuit); font-weight: 600; text-align: center; }
+main { min-height: 70vh; }
+
+/* L'espace équipe prend tout l'écran */
+body:has([data-atelier]) > footer, body:has([data-atelier]) footer:not([data-atelier] footer) { display: none; }
+
+/* Mise en page commune des pages simples */
+.page { max-width: 78rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) clamp(4rem, 9vw, 7rem); }
+.page--texte { max-width: 46rem; }
+.titre { font-size: clamp(2.2rem, 6vw, 4rem); }
+.chapeau { margin-top: 1rem; max-width: 38rem; color: var(--sable); font-size: 1.15rem; }
+.rangee { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+@media print { body { background: #fff; } header, footer, .annonce { display: none !important; } [data-imprimer] header { display: flex !important; } }

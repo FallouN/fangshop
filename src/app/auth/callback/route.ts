@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const code = url.searchParams.get("code");
   const suite = url.searchParams.get("suite");
-  const dest = suite && /^\/[a-z0-9/_-]*$/i.test(suite) ? suite : "/compte";
+  const dest = suite && /^\/(?!\/)[a-z0-9/_-]*$/i.test(suite) ? suite : "/compte";
   if (code) {
     const db = await supabaseServeur();
     await db.auth.exchangeCodeForSession(code);

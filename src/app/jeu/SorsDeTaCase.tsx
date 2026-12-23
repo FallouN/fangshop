@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { supabaseNavigateur } from "@/lib/supabase/client";
+import { base } from "@/lib/supabase/leger";
+import { photo } from "@/lib/format";
 import styles from "./jeu.module.css";
 
 type Joueur = { slug: string; name: string; meaning: string; cover: string };
@@ -44,7 +45,7 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
     } catch {}
     if (score < BUT) return;
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
-    const db = supabaseNavigateur();
+    const db = await base();
     const { data: u } = await db.auth.getUser();
     if (!u.user) { setGain("connecte"); return; }
     const { data, error } = await db.rpc("boutique_jeu_gagne", { p_jeu: JEU });
@@ -128,7 +129,6 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
     return (
       <div className={styles.page}>
         <div className={styles.intro}>
-          <p className={styles.kicker}>Le jeu de FANG</p>
           <h1 className={styles.title}>Sors de ta case</h1>
           <p className={styles.lede}>
             Tenku enferme les archétypes, un par un, dans une case. Touche un archétype pour le libérer avant que la case se referme.
@@ -139,7 +139,7 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
             <li>{NOUS} à la suite, et ils forment un « nous » : Tenku se fige deux secondes. Contre un nous, il ne sait rien faire.</li>
             <li>Connecté, une partie gagnée par jour te donne des points pour la boutique.</li>
           </ul>
-          <button type="button" className="btn btn--plein" onClick={commencer}>Jouer</button>
+          <button type="button" className="bouton" onClick={commencer}>Jouer</button>
           {record > 0 ? <p className={styles.record}>Ton record : {record}</p> : null}
         </div>
       </div>
@@ -149,7 +149,7 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
   return (
     <div className={styles.page}>
       <div className={styles.hud} aria-live="polite">
-        <span><strong>{libres}</strong> / {BUT} libérés</span>
+        <span><strong>{libres}</strong> libérés sur {BUT}</span>
         <span className={styles.temps}><strong>{phase === "fin" ? 0 : secondes}</strong> s</span>
         <span>Enfermés <strong>{enfermes}</strong></span>
       </div>
@@ -162,7 +162,7 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
             {c?.kind === "arch" ? (
               <span key={c.id} className={styles.perso} style={{ ["--ttl" as string]: `${c.ttl}ms` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/${joueurs[c.who].cover}`} alt="" draggable={false} />
+                <img src={photo(joueurs[c.who].cover)} alt="" draggable={false} />
                 <span className={styles.porte} aria-hidden="true" />
               </span>
             ) : null}
@@ -180,13 +180,13 @@ export function SorsDeTaCase({ joueurs }: { joueurs: Joueur[] }) {
       {phase === "fin" ? (
         <div className={styles.fin} role="dialog" aria-labelledby="fin-titre">
           <h2 id="fin-titre" className={styles.title}>{libres >= BUT ? "Tu as ouvert les cases." : "Tenku a gagné cette fois."}</h2>
-          <p className={styles.lede}>{libres} archétypes libérés, {enfermes} enfermés. {libres >= record && libres > 0 ? "C'est ton record." : ""}</p>
+          <p className={styles.lede}>{libres} archétypes libérés, {enfermes} enfermé{enfermes > 1 ? "s" : ""}. {libres >= record && libres > 0 ? "C'est ton record." : ""}</p>
           {gain?.startsWith("+") ? <p className={styles.gain}>{gain} points ajoutés à ton compte.</p> : null}
           {gain === "deja" ? <p className={styles.lede}>Tes points du jour pour ce jeu sont déjà gagnés. Reviens demain.</p> : null}
           {gain === "connecte" ? <p className={styles.lede}><Link href="/compte">Crée ton compte</Link> pour garder les points de tes parties gagnées.</p> : null}
           <div className={styles.actions}>
-            <button type="button" className="btn btn--plein" onClick={commencer}>Rejouer</button>
-            <Link href="/archetypes" className="btn">Rencontrer les archétypes</Link>
+            <button type="button" className="bouton" onClick={commencer}>Rejouer</button>
+            <Link href="/archetypes" className="bouton bouton--sombre">Rencontrer les archétypes</Link>
           </div>
         </div>
       ) : null}

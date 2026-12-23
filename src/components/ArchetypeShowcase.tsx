@@ -1,10 +1,12 @@
 "use client";
-import "./archetypes.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { OhasoSvg, type OhasoEntry } from "./OhasoSvg";
+import { photo } from "@/lib/format";
+import { Ohaso } from "./Ohaso";
+import styles from "./ArchetypeShowcase.module.css";
 
 /* three.js ne se charge que sur cette page, après l'affichage */
 const ArchetypeModel = dynamic(() => import("./ArchetypeModel").then((m) => m.ArchetypeModel), { ssr: false });
@@ -19,7 +21,6 @@ export type RosterEntry = {
   modelPath: string;
   coverPath: string;
   pieces: number;
-  ohaso: OhasoEntry | null;
 };
 
 export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
@@ -28,7 +29,7 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
   const pathname = usePathname();
   const start = Math.max(0, roster.findIndex((r) => r.slug === params.get("perso")));
   const [index, setIndex] = useState(start);
-  const listRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLElement>(null);
   const active = roster[index];
 
   const go = useCallback(
@@ -63,53 +64,39 @@ export function ArchetypeShowcase({ roster }: { roster: RosterEntry[] }) {
   const next = roster[(index + 1) % roster.length];
 
   return (
-    <section className="arch" aria-labelledby="arch-title">
-      <header className="arch__head">
-        <h1 id="arch-title" className="arch__title">Les archétypes</h1>
-        <p className="arch__intro">Chaque archétype vient de gens qui ont vécu la même chose. On le reconnaît parce qu&apos;il nous ressemble.</p>
-      </header>
-
-      <div className="arch__main">
-        <div className="arch__stage">
-          <div className="arch__halo" aria-hidden="true" />
-          <ArchetypeModel key={active.slug} modelPath={active.modelPath} coverPath={active.coverPath} name={active.name} className="arch__model" />
-          <div className="arch__ground" aria-hidden="true" />
-          <button type="button" className="arch__nav arch__nav--prev" onClick={() => go(index - 1)} aria-label={`Archétype précédent : ${prev.name}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button type="button" className="arch__nav arch__nav--next" onClick={() => go(index + 1)} aria-label={`Archétype suivant : ${next.name}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-          <p className="arch__hint">Fais-le tourner du doigt</p>
-        </div>
-
-        <article className="arch__sheet" key={active.slug} aria-live="polite">
-          {active.ohaso ? <OhasoSvg entry={active.ohaso} className="arch__ohaso" /> : null}
-          {active.meaning ? <p className="arch__meaning">{active.meaning}</p> : null}
-          <h2 className="arch__name">{active.name}</h2>
-          {active.story ? <p className="arch__story">{active.story}</p> : null}
-          <dl className="arch__facts">
-            {active.wears ? (<div className="arch__fact"><dt>Ce qu&apos;il porte</dt><dd>{active.wears}</dd></div>) : null}
-            {active.forWhom ? (<div className="arch__fact"><dt>Pour qui</dt><dd>{active.forWhom}</dd></div>) : null}
-          </dl>
-          {active.pieces > 0 ? (
-            <Link className="btn btn--plein arch__cta" href={`/boutique/catalogue?archetype=${active.slug}`}>Voir toutes ses pièces, {active.pieces}</Link>
-          ) : (
-            <p className="arch__soon">Arrive en saison 1</p>
-          )}
-        </article>
+    <section className={styles.page} aria-labelledby="archetypes">
+      <h1 id="archetypes" className="cache">Les archétypes</h1>
+      <div className={styles.scene}>
+        <ArchetypeModel key={active.slug} modelPath={active.modelPath} coverPath={active.coverPath} name={active.name} />
+        <p className={styles.aide}>Fais tourner {active.name}</p>
       </div>
 
-      <nav className="arch__index" aria-label="Tous les archétypes">
-        <div className="arch__index-track" ref={listRef}>
-          {roster.map((r, i) => (
-            <button key={r.slug} type="button" data-i={i} className={`arch__index-item${i === index ? " is-active" : ""}`} aria-current={i === index ? "true" : undefined} onClick={() => go(i)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/${r.coverPath}`} alt="" loading="lazy" decoding="async" />
-              <span>{r.name}</span>
-            </button>
-          ))}
+      <article className={styles.fiche} key={active.slug} aria-live="polite">
+        <Ohaso mot={active.name} className={styles.ohaso} />
+        <h2>{active.name}</h2>
+        {active.meaning ? <p className={styles.sens}>{active.meaning}</p> : null}
+        {active.story ? <p>{active.story}</p> : null}
+        {active.wears ? <p>{active.wears}</p> : null}
+        {active.forWhom ? <p>{active.forWhom}</p> : null}
+        <div className="rangee">
+          {active.pieces > 0 ? (
+            <Link className="bouton bouton--nuit" href={`/boutique/catalogue?archetype=${active.slug}`}>{active.pieces > 1 ? `Voir ses ${active.pieces} pièces` : "Voir sa pièce"}</Link>
+          ) : <p className={styles.bientot}>Ses pièces arrivent en saison 1.</p>}
+          <a className="bouton bouton--creme" href="https://fangunivers.com">Son histoire dans FANG Univers</a>
         </div>
+        <div className={styles.fleches}>
+          <button type="button" onClick={() => go(index - 1)}>{prev.name}</button>
+          <button type="button" onClick={() => go(index + 1)}>{next.name}</button>
+        </div>
+      </article>
+
+      <nav className={styles.tous} aria-label="Tous les archétypes" ref={listRef}>
+        {roster.map((r, i) => (
+          <button key={r.slug} type="button" data-i={i} aria-current={i === index ? "true" : undefined} onClick={() => go(i)}>
+            <Image src={photo(r.coverPath)} alt="" width={90} height={265} sizes="90px" />
+            <span>{r.name}</span>
+          </button>
+        ))}
       </nav>
     </section>
   );

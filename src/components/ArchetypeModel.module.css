@@ -1,0 +1,6 @@
+/* L'image fixe et la 3D se superposent : l'image s'efface quand le modèle est prêt */
+.modele { position: absolute; inset: 0; }
+.image { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: opacity 0.4s ease; user-select: none; }
+.modele[data-pret] .image { opacity: 0; }
+.toile { position: absolute !important; inset: 0; touch-action: pan-y; cursor: grab; }
+.toile:active { cursor: grabbing; }

@@ -1,23 +1,45 @@
-# Boutique FANG, version 2
+# Boutique FANG
 
 Next.js 15, Supabase, Vercel. Suit le cahier des charges « Boutique FANG ».
 
 ## Démarrer
+
 1. `npm install`
-2. Copier `.env.example` en `.env.local` (sans Supabase, le catalogue vient de `src/data/catalogue.json`).
+2. Copier `.env.example` en `.env.local` et remplir les deux valeurs.
 3. `npm run dev`
 
-## Base de données
-- Schéma : `supabase/migrations/0001_socle.sql` (sécurité par ligne sur chaque table, argent en FCFA entiers).
-- Données de départ : `supabase/seed.sql`, généré par
-  `node --experimental-strip-types scripts/export-catalogue.mjs ../fang-site > supabase/seed.sql`
-- Clients et commandes de l'ancien site : migration à part, après sauvegarde et accord de Fallou.
+Sans base, le site affiche la copie du catalogue livrée dans `src/data/catalogue.json`. Les commandes, elles, passent toujours par la base.
 
-## Règles
-Voir le cahier des charges : prix calculés sur le serveur, aucune clé dans Git, rien en production sans accord.
+## Où sont les choses
 
-## Base de données
+- `src/app` : les pages. `src/app/equipe` : l'espace équipe. `src/app/api` : les envois (devis, commande, mise à jour du site).
+- `src/components` : ce qui sert à plusieurs pages. `Portes` et `Passage` sont les portes des chapitres, `Ohaso` écrit un mot en Ohaso.
+- `src/styles/theme.css` : couleurs, polices, espacements. Rien en dur ailleurs, sauf la couleur de chaque chapitre qui vient de la base.
+- `src/content` : textes légaux et questionnaire. Les autres textes se changent dans l'espace équipe.
+- `supabase/migrations` : la base, dans l'ordre. `supabase/seed.sql` : le catalogue de départ.
 
-La boutique vit dans le projet Supabase FRD, dans des tables préfixées `boutique_` pour ne jamais toucher aux tables de FRD.
-Migrations : `supabase/migrations/0001_socle.sql` (tables et sécurité par ligne) et `0002_commande.sql` (fonction `boutique_passer_commande`, qui recalcule les prix dans la base et enregistre la commande).
-Variables Vercel (Preview) : `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Aucune clé secrète n'est utilisée ni versionnée.
+## La base
+
+Projet Supabase Ohaso, partagé avec FANG Univers pour n'avoir qu'un compte. Toutes les tables de la boutique commencent par `boutique_`.
+
+- Sécurité par ligne sur chaque table. L'API n'a que les droits donnés un par un à la fin de `0004_atelier.sql`.
+- Prix, stock, codes promo, points et livraison sont calculés par `boutique_calcul`, jamais par le navigateur.
+- L'équipe n'a ses droits qu'après la double vérification (`boutique_has_role`).
+- Chaque modification de l'équipe laisse une ligne dans `boutique_audit_log`.
+- Aucune clé secrète n'est utilisée, ni dans le code, ni sur Vercel.
+
+`0005_photos_et_chapitres.sql` ne contient que des données : à appliquer après la mise en ligne des photos qu'il cite.
+
+## Photos
+
+Les photos de départ sont dans `public/photos`, tirées des originaux. Celles changées par l'équipe vont dans l'espace `boutique` de Supabase, allégées par le navigateur avant l'envoi.
+Modèles 3D : `public/models`, un par archétype, environ 1,5 Mo.
+
+## Vérifier
+
+- `npm run lint`, `npm run types`, `npm test`
+- `npm run test:base` et `tests/api.mjs` : voir `tests/local/LISEZMOI.md`
+
+## Mettre en ligne
+
+Vercel déploie chaque branche en préversion et `main` en production. Signer les commits avec le compte GitHub FallouN, sinon Vercel bloque.

@@ -1,0 +1,195 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { cleLigne, useCart, type Ligne } from "@/components/CartProvider";
+import { photo, prix } from "@/lib/format";
+import type { Devis } from "@/lib/commande";
+import type { Zone } from "@/lib/types";
+import { lireConnecte } from "@/lib/supabase/leger";
+import styles from "./panier.module.css";
+
+type Faite = Devis & { number: string; whatsappUrl: string };
+type Moi = { nom: string; telephone: string | null; points: number };
+const VIDE = { nom: "", telephone: "", ville: "", adresse: "", note: "" };
+
+const pourServeur = (lines: Ligne[]) => lines.map(({ slug, variant, size, qty, surMesure, prenom }) => ({ slug, variant, size, qty, surMesure, prenom }));
+async function envoyer<T>(url: string, corps: unknown): Promise<{ data?: T; erreur?: string }> {
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+    const data = (await r.json()) as T & { error?: string };
+    return r.ok ? { data } : { erreur: data.error ?? "La boutique ne répond pas. Réessaie dans un instant." };
+  } catch {
+    return { erreur: "Pas de connexion. Vérifie ton réseau puis réessaie." };
+  }
+}
+
+export function Panier({ zones, consigne, whatsapp }: { zones: Zone[]; consigne: string; whatsapp: string }) {
+  const { lines, setQty, remove, clear, ready } = useCart();
+  const [client, setClient] = useState(VIDE);
+  const [zone, setZone] = useState("");
+  const [code, setCode] = useState("");
+  const [codeTape, setCodeTape] = useState("");
+  const [moi, setMoi] = useState<Moi | null>(null);
+  const [avecPoints, setAvecPoints] = useState(false);
+  const [conditions, setConditions] = useState(false);
+  const [devis, setDevis] = useState<Devis | null>(null);
+  const [probleme, setProbleme] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [envoi, setEnvoi] = useState(false);
+  const [faite, setFaite] = useState<Faite | null>(null);
+  const tour = useRef(0);
+
+  useEffect(() => {
+    void lireConnecte<Moi>("boutique_mon_compte").then((m) => {
+      if (!m) return;
+      setMoi(m);
+      setClient((c) => ({ ...c, nom: c.nom || m.nom, telephone: c.telephone || (m.telephone ?? "") }));
+    });
+  }, []);
+
+  // Le montant affiché vient toujours de la base, recalculé à chaque changement.
+  const cle = JSON.stringify(pourServeur(lines));
+  useEffect(() => {
+    if (!ready || !lines.length || faite) return;
+    const n = ++tour.current;
+    const t = window.setTimeout(async () => {
+      const corps = { lines: JSON.parse(cle) as unknown, zone: zone || null, points: avecPoints ? (moi?.points ?? 0) : 0 };
+      let r = await envoyer<Devis>("/api/devis", { ...corps, code: code || null });
+      let refus: string | null = null;
+      if (r.erreur && code) { // Un mauvais code ne doit pas cacher le total
+        refus = r.erreur;
+        r = await envoyer<Devis>("/api/devis", corps);
+      }
+      if (n !== tour.current) return;
+      if (refus && r.data) setCode("");
+      setDevis(r.data ?? null);
+      setProbleme(r.erreur ?? refus);
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [cle, zone, code, avecPoints, moi, ready, lines.length, faite]);
+
+  async function commander(e: React.FormEvent) {
+    e.preventDefault();
+    if (!zone) { setErreur("Choisis comment tu veux recevoir ta commande."); return; }
+    if (!conditions) { setErreur("Accepte les conditions de vente pour continuer."); return; }
+    setErreur(null);
+    setEnvoi(true);
+    let source: string | null = null;
+    try { source = window.sessionStorage.getItem("fang.source"); } catch { /* rien */ }
+    const r = await envoyer<Faite>("/api/commande", { lines: pourServeur(lines), client, conditions, zone, code: devis?.code ?? null, points: avecPoints ? (moi?.points ?? 0) : 0, source });
+    setEnvoi(false);
+    if (!r.data) { setErreur(r.erreur ?? null); return; }
+    setFaite(r.data);
+    clear();
+    window.scrollTo({ top: 0 });
+  }
+
+  if (!ready) return <div className="page" aria-busy="true" />;
+
+  if (faite) {
+    return (
+      <div className="page page--texte">
+        <h1 className="titre">Commande {faite.number}</h1>
+        <p className="chapeau">Elle est enregistrée. Envoie la à l&apos;atelier sur WhatsApp : on te confirme {faite.livraisonXof === null ? "le prix de la livraison et " : ""}le délai, puis tu paies.</p>
+        <p className={styles.montant}>{prix(faite.totalXof)}{faite.livraisonXof === null ? <span>sans la livraison</span> : null}</p>
+        {consigne ? <p className="message">{consigne}</p> : null}
+        <div className="rangee"><a href={faite.whatsappUrl} className="bouton">Envoyer sur WhatsApp</a></div>
+        <p className={styles.apres}>Pendant que ta pièce se prépare, <a href="https://fangunivers.com">entre dans FANG Univers</a>.{moi ? null : <> Ou <Link href="/compte">crée ton compte</Link> pour gagner des points sur tes prochaines commandes.</>}</p>
+      </div>
+    );
+  }
+
+  if (!lines.length) {
+    return (
+      <div className="page page--texte">
+        <h1 className="titre">Ton panier est vide</h1>
+        <p className="chapeau">Pousse la porte d&apos;un chapitre, ou commence par l&apos;archétype qui te ressemble.</p>
+        <div className="rangee"><Link href="/boutique" className="bouton">Voir les chapitres</Link><Link href="/trouve-ton-archetype" className="bouton bouton--sombre">Trouver mon archétype</Link></div>
+      </div>
+    );
+  }
+
+  const champ = (nom: keyof typeof VIDE, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label className="champ"><span>{label}</span><input value={client[nom]} onChange={(e) => setClient({ ...client, [nom]: e.target.value })} {...props} /></label>
+  );
+  const affiche = lines.reduce((n, l) => n + l.priceXof * l.qty, 0);
+
+  return (
+    <div className="page">
+      <h1 className="titre">Mon panier</h1>
+      <div className={styles.deux}>
+        <ul className={styles.lignes}>
+          {lines.map((l) => {
+            const k = cleLigne(l);
+            const d = devis?.lines.find((x) => x.slug === l.slug && x.variant === l.variant && x.size === l.size && (x.prenom ?? undefined) === l.prenom);
+            return (
+              <li key={k}>
+                <Link href={`/boutique/${l.slug}`} className={styles.photo} tabIndex={-1} aria-hidden="true"><Image src={photo(l.image)} alt="" fill sizes="128px" /></Link>
+                <div>
+                  <Link href={`/boutique/${l.slug}`} className={styles.nom}>{l.name}</Link>
+                  <p>{[l.variant !== "Pièce" ? l.variant : null, l.surMesure ? "À tes mesures" : `Taille ${l.size}`].filter(Boolean).join(", ")}</p>
+                  {l.prenom ? <p>Prénom en Ohaso : {l.prenom}</p> : null}
+                  <div className={styles.qte}>
+                    <button type="button" onClick={() => setQty(k, l.qty - 1)} disabled={l.qty <= 1} aria-label={`Une de moins, ${l.name}`}>-</button>
+                    <span aria-live="polite">{l.qty}</span>
+                    <button type="button" onClick={() => setQty(k, l.qty + 1)} disabled={l.qty >= 20} aria-label={`Une de plus, ${l.name}`}>+</button>
+                    <button type="button" className={styles.lien} onClick={() => remove(k)}>Retirer</button>
+                  </div>
+                </div>
+                <p className={styles.prix}>{prix(d?.lineTotalXof ?? l.priceXof * l.qty)}</p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <form className={styles.cote} onSubmit={commander} noValidate>
+          <fieldset className={styles.zones}>
+            <legend>Comment tu la reçois</legend>
+            {zones.map((z) => (
+              <label key={z.id}>
+                <input type="radio" name="zone" value={z.id} checked={zone === z.id} onChange={() => setZone(z.id)} />
+                <span>{z.nom}{z.delai ? <small>{z.delai}</small> : null}</span>
+                <b>{z.prixXof === null ? "À confirmer" : z.prixXof === 0 ? "Gratuit" : prix(z.prixXof)}</b>
+              </label>
+            ))}
+          </fieldset>
+
+          <div className={styles.champs}>
+            {champ("nom", "Nom", { autoComplete: "name", maxLength: 80 })}
+            {champ("telephone", "WhatsApp", { type: "tel", autoComplete: "tel", placeholder: "+221", maxLength: 20 })}
+            {champ("ville", "Ville", { autoComplete: "address-level2", maxLength: 80 })}
+            {zone && zone !== "retrait" ? champ("adresse", "Adresse ou quartier", { autoComplete: "street-address", maxLength: 200 }) : null}
+            <label className="champ"><span>Un mot pour l&apos;atelier, si tu veux</span><textarea value={client.note} onChange={(e) => setClient({ ...client, note: e.target.value })} rows={2} maxLength={500} /></label>
+          </div>
+
+          {devis?.code ? (
+            <p className={styles.code}>Code {devis.code} <button type="button" className={styles.lien} onClick={() => { setCode(""); setCodeTape(""); }}>Retirer</button></p>
+          ) : (
+            <div className={styles.code}>
+              <label className="champ"><span>Code promo</span><input value={codeTape} onChange={(e) => setCodeTape(e.target.value.toUpperCase())} maxLength={20} autoCapitalize="characters" autoComplete="off" /></label>
+              <button type="button" className="bouton bouton--sombre" onClick={() => { setProbleme(null); setCode(codeTape.trim()); }} disabled={!codeTape.trim()}>Utiliser</button>
+            </div>
+          )}
+          {moi && moi.points > 0 ? (
+            <label className="case"><input type="checkbox" checked={avecPoints} onChange={(e) => setAvecPoints(e.target.checked)} /><span>Utiliser mes points, j&apos;en ai {moi.points}</span></label>
+          ) : null}
+          {probleme ? <p className="message message--erreur" role="alert">{probleme}</p> : null}
+
+          <dl className={styles.total} aria-live="polite">
+            <div><dt>Pièces</dt><dd>{prix(devis?.subtotalXof ?? affiche)}</dd></div>
+            {devis?.codeXof ? <div><dt>Code {devis.code}</dt><dd>moins {prix(devis.codeXof)}</dd></div> : null}
+            {devis?.pointsXof ? <div><dt>{devis.points} points</dt><dd>moins {prix(devis.pointsXof)}</dd></div> : null}
+            {devis?.zone ? <div><dt>Livraison</dt><dd>{devis.livraisonXof === null ? "à confirmer" : devis.livraisonXof === 0 ? "gratuit" : prix(devis.livraisonXof)}</dd></div> : null}
+            <div className={styles.grand}><dt>Total</dt><dd>{prix(devis?.totalXof ?? affiche)}</dd></div>
+          </dl>
+
+          <label className="case"><input type="checkbox" checked={conditions} onChange={(e) => setConditions(e.target.checked)} /><span>J&apos;accepte les <a href="/pages/cgv" target="_blank" rel="noopener">conditions de vente</a></span></label>
+          {erreur ? <p className="message message--erreur" role="alert">{erreur}</p> : null}
+          <button type="submit" className="bouton bouton--large" disabled={envoi || Boolean(probleme && !devis)}>{envoi ? "Un instant" : "Commander sur WhatsApp"}</button>
+          <p className={styles.petit}>Wave, Orange Money, virement, ou espèces à Dakar. Une question ? <a href={`https://wa.me/${whatsapp}`}>Écris à l&apos;atelier</a>.</p>
+        </form>
+      </div>
+    </div>
+  );
+}
