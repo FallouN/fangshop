@@ -1,15 +1,16 @@
 {
-  "name": "fangshop-v2",
-  "version": "0.1.0",
+  "name": "boutique-fang",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:commande": "node --test tests/commande.test.mjs",
-    "catalogue:export": "node --experimental-strip-types scripts/export-catalogue.mjs ../fang-site --json > src/data/catalogue.json",
-    "ohaso:paths": "node scripts/ohaso-paths.mjs > src/data/ohaso-paths.json"
+    "types": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/tailles.test.mjs tests/reconnaitre.test.mjs",
+    "test:base": "tests/local/preparer.sh && node --test tests/local/base.test.mjs",
+    "ohaso": "node scripts/ohaso-glyphes.mjs > src/data/ohaso-glyphes.json"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

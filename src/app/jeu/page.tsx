@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCatalogue, ARCHETYPE_ORDER } from "@/lib/catalogue";
+import { archetypesSortis, getCatalogue } from "@/lib/catalogue";
 import { SorsDeTaCase } from "./SorsDeTaCase";
 
 export const metadata: Metadata = {
@@ -9,8 +9,7 @@ export const metadata: Metadata = {
 
 export default async function Jeu() {
   const { archetypes } = await getCatalogue();
-  const joueurs = ARCHETYPE_ORDER.map((s) => archetypes.find((a) => a.slug === s))
-    .filter((a) => a?.released && a.coverPath)
-    .map((a) => ({ slug: a!.slug, name: a!.name, meaning: a!.meaning ?? "", cover: a!.coverPath! }));
+  const joueurs = archetypesSortis(archetypes)
+    .flatMap((a) => (a.coverPath ? [{ slug: a.slug, name: a.name, meaning: a.meaning ?? "", cover: a.coverPath }] : []));
   return <SorsDeTaCase joueurs={joueurs} />;
 }

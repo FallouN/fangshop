@@ -1,0 +1,8 @@
+.pied { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2.5rem 2rem; padding: clamp(3rem, 7vw, 5.5rem) var(--pad) 2rem; background: var(--terracotta); color: #fff8e8; }
+.marque svg { width: clamp(5rem, 11vw, 9rem); height: auto; }
+.marque p { margin-top: 1.2rem; max-width: 14rem; font-family: var(--font-titre); font-size: 1.15rem; line-height: 1.2; }
+.pied nav { display: flex; flex-direction: column; align-items: flex-start; }
+.pied a { display: inline-flex; align-items: center; min-height: 2.4rem; text-decoration: none; }
+.pied a:hover { text-decoration: underline; }
+.bas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; font-size: 0.95rem; }
+@media (max-width: 860px) { .pied { grid-template-columns: 1fr 1fr; } .marque { grid-column: 1 / -1; display: flex; align-items: end; gap: 1.2rem; } .marque p { margin: 0; } }

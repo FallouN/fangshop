@@ -16,7 +16,7 @@ La boutique est tenue par FANG, maison de luxe créatif fondée par Fallou Ngom,
 Chaque pièce est faite à la main à Dakar, dans des tissus locaux ou chinés sur les marchés. Deux pièces d'un même modèle peuvent avoir de légères différences de tissu ou de motif : c'est le propre du travail à la main.
 
 ## La commande
-Tu choisis tes pièces et tes tailles, puis tu envoies la commande sur WhatsApp depuis le panier. L'atelier te confirme alors le prix total, la livraison et le délai. La commande est ferme quand le paiement est reçu.
+Tu choisis tes pièces, tes tailles et ta livraison, puis tu envoies la commande sur WhatsApp depuis le panier. L'atelier te confirme alors le prix total, la livraison et le délai. La commande est ferme quand le paiement est reçu.
 
 ## Les prix
 Les prix sont en francs CFA (FCFA). Le prix affiché est celui que le site calcule au moment de la commande. Les frais de livraison sont annoncés avant le paiement.
@@ -41,7 +41,7 @@ Ces conditions suivent le droit sénégalais, notamment la loi 2008-08 sur les t
     title: "Politique de confidentialité",
     intro: "Ce que FANG garde sur toi, pourquoi, et comment le voir ou l'effacer.",
     body: `## Ce que nous gardons
-Ton nom, ton téléphone, ta ville et le contenu de ta commande. Si tu crées un compte : ton e-mail, ton archétype et, si tu le souhaites, tes mesures.
+Ton nom, ton téléphone, ta ville et le contenu de ta commande. Si tu crées un compte : ton mail, ton archétype et, si tu le souhaites, tes mesures.
 
 ## Pourquoi
 Pour préparer et livrer ta commande, et te conseiller la bonne taille. Les messages sur les nouveautés ne partent qu'avec ton accord, que tu peux retirer à tout moment.
@@ -53,10 +53,10 @@ Seulement avec ceux qui livrent ta commande et ceux qui encaissent le paiement. 
 Trois ans après ta dernière commande, puis tout est effacé.
 
 ## Tes droits
-Tu peux voir, corriger ou faire supprimer tes données en écrivant à FANG sur WhatsApp ou par e-mail. Ces droits viennent de la loi 2008-12 sur la protection des données personnelles, contrôlée par la CDP (Commission de protection des données personnelles).
+Dans ton compte, tu peux corriger tes données, les télécharger et les effacer toi même. Tu peux aussi le demander à FANG sur WhatsApp. Ces droits viennent de la loi 2008-12 sur la protection des données personnelles, contrôlée par la CDP (Commission de protection des données personnelles).
 
 ## Les cookies
-Le site garde seulement ton panier sur ton téléphone. Aucun cookie de publicité n'est posé sans ton accord.`,
+Le site garde ton panier et tes mesures sur ton téléphone, et un cookie de connexion si tu as un compte. Aucun cookie de publicité. Si tu cherches une pièce avec une capture d'écran, l'image reste sur ton téléphone.`,
   },
   {
     slug: "retours",
@@ -84,14 +84,14 @@ Possible une fois par commande, selon le stock ou le temps de refaire la pièce.
     slug: "guide-tailles",
     title: "Guide des tailles",
     intro: "Des mesures pour t'aider à choisir. Toutes les morphologies sont les bienvenues.",
-    body: `## Les tailles
-S : poitrine 84 à 88 cm, taille 64 à 68 cm, hanches 90 à 94 cm.
-M : poitrine 88 à 94 cm, taille 68 à 74 cm, hanches 94 à 100 cm.
-L : poitrine 94 à 100 cm, taille 74 à 80 cm, hanches 100 à 106 cm.
-XL : poitrine 100 à 108 cm, taille 80 à 88 cm, hanches 106 à 114 cm.
+    body: `## Prendre ses mesures
+Passe le mètre autour de toi, bien à plat, sans serrer. La poitrine se prend sous les bras, la taille au creux, les hanches à l'endroit le plus large. Tout est en centimètres.
 
-## Entre deux tailles
-Écris à l'atelier sur WhatsApp avec tes mesures. Chaque pièce est faite à la main et peut être ajustée : longueur de manche, ourlet, largeur.`,
+## Sur chaque pièce
+Sous les tailles, touche « Je ne connais pas ma taille » et entre une mesure ou deux. Le site te dit laquelle prendre, et où la pièce sera ample.
+
+## Entre deux tailles, ou au delà du XL
+Choisis « À mes mesures ». L'atelier coupe la pièce pour toi.`,
   },
   {
     slug: "faq",
@@ -107,7 +107,7 @@ Wave, Orange Money, virement, ou espèces à Dakar. L'atelier te confirme tout s
 Oui. Le prix de la livraison t'est annoncé avant le paiement.
 
 ## Je peux commander une pièce à mes mesures ?
-Oui. Écris le dans la note du panier, l'atelier revient vers toi.
+Oui. Sur la fiche de la pièce, choisis « À mes mesures ». Si tes mesures sont dans ton compte, l'atelier les a déjà.
 
 ## Où est l'atelier ?
 À Dakar, avec une boutique à Ouakam.`,

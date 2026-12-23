@@ -1,0 +1,30 @@
+.fiche { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(20rem, 1fr); align-items: start; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.photos > div { position: relative; aspect-ratio: 2 / 3; background: var(--ombre); }
+.photos img { object-fit: cover; }
+.photos > div:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.photos[data-n="2"] > div { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.photos[data-n="4"] > div:last-child { grid-column: 1 / -1; aspect-ratio: 5 / 4; }
+.infos { position: sticky; top: var(--tete); display: grid; gap: 1.4rem; padding-bottom: 2.5rem; }
+.infos > :not(.nom) { margin-inline: clamp(1.2rem, 2.6vw, 2.4rem) var(--pad); }
+.nom { padding: clamp(1.4rem, 2.6vw, 2.4rem) var(--pad) clamp(1.3rem, 2.4vw, 2rem) clamp(1.2rem, 2.6vw, 2.4rem); }
+.nom h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
+.nom p { margin-top: 0.5rem; font-weight: 600; }
+.ohaso { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 0.9rem; }
+.question { justify-self: start; font-weight: 600; }
+.dit { display: grid; gap: 0.7rem; font-size: 1.1rem; }
+.voisines { padding: clamp(3rem, 7vw, 6rem) 0.5rem 2rem; }
+.voisines h2 { padding: 0 calc(var(--pad) - 0.5rem) 1.4rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.voisines > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 0.5rem; }
+.voisines > div > a > span:last-child { padding-inline: 0.4rem; }
+@media (max-width: 860px) {
+  .fiche { grid-template-columns: 1fr; }
+  .photos { display: flex; gap: 0.35rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos > div:nth-child(n) { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .photos > div:only-child { flex-basis: 100%; }
+  .infos { position: static; }
+  .infos > :not(.nom) { margin-inline: var(--pad); }
+  .nom { padding-inline: var(--pad); }
+  .voisines > div { grid-template-columns: 1fr 1fr; }
+}

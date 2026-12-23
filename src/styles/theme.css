@@ -1,76 +1,22 @@
-/* Charte FANG : définie une seule fois, utilisée partout */
-@font-face {
-  font-family: "Messapia";
-  src: url("/fonts/Messapia-Bold.otf") format("opentype");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Ohaso";
-  src: url("/fonts/Ohaso-v2.ttf") format("truetype");
-  font-display: swap;
-}
+/* Charte FANG : couleurs, polices et espacements définis ici, une seule fois */
+@font-face { font-family: "Messapia"; src: url("/fonts/Messapia-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Ohaso"; src: url("/fonts/Ohaso-v2.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/InstrumentSans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
   --ciel: #93c5ce;
-  --ciel-clair: #b5dbe2;
   --terracotta: #995d52;
-  --terracotta-clair: #a96d61;
-  --laterite: #642a1f;
-  --rouille: #b04e33;
   --braise: #db6645;
-  --encre: #322a28;
   --nuit: #1e1917;
-  --nuit-2: #241e1c;
+  --ombre: #2f2724;      /* aplat au dessus de la nuit : champs, boutons secondaires */
   --creme: #f0e8d3;
-  --taupe: #b6a999;
-  --muted: rgba(240, 232, 211, 0.62);
-  --line: rgba(240, 232, 211, 0.12);
+  --sable: #d8cdb8;      /* texte secondaire sur la nuit, contraste 11 */
 
-  --font-titre: "Messapia", "Helvetica Neue", Arial, sans-serif;
-  --font-texte: "Messapia", "Helvetica Neue", Arial, sans-serif;
+  --font-titre: "Messapia", "Arial Black", Arial, sans-serif;
+  --font-texte: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-ohaso: "Ohaso", serif;
 
-  --pad: clamp(1.25rem, 5vw, 4rem);
-  --header-h: 4.25rem;
-  --radius: 18px;
-}
-
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--nuit);
-  color: var(--creme);
-  font-family: var(--font-texte);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-.ohaso { font-family: var(--font-ohaso); text-transform: lowercase; }
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
-:focus-visible { outline: 2px solid var(--ciel); outline-offset: 3px; }
-
-/* Boutons : pilule, lettres espacées (comme la première version) */
-.btn, .cta {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 48px; padding: 0.85rem 1.5rem; border-radius: 999px;
-  border: 1px solid rgba(147, 197, 206, 0.45); background: transparent;
-  color: var(--creme); font: inherit; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-  text-decoration: none; cursor: pointer;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
-}
-.btn:hover, .cta:hover { border-color: var(--ciel); transform: translateY(-2px); }
-.btn--plein, .cta--plein { background: var(--terracotta); border-color: transparent; }
-.btn--plein:hover, .cta--plein:hover { background: var(--terracotta-clair); border-color: transparent; }
-.cta--sombre { color: var(--nuit-2); border-color: rgba(36, 30, 28, 0.3); }
-.cta--sombre:hover { border-color: var(--nuit-2); }
-.btn:disabled, .cta:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  --pad: clamp(1.1rem, 4vw, 3.5rem);
+  --tete: 4rem;
+  --sortie: cubic-bezier(0.22, 1, 0.36, 1);
 }

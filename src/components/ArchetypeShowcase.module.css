@@ -1,0 +1,25 @@
+.page { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--ciel); color: var(--nuit); }
+.scene { position: relative; height: calc(100svh - var(--tete) - 9.5rem); min-height: 30rem; margin: 1.2rem 0 0; }
+.aide { position: absolute; left: var(--pad); bottom: 0; font-weight: 600; }
+.fiche { align-self: center; padding: 2rem var(--pad) 1.5rem 1rem; }
+.fiche h2 { font-size: clamp(3rem, 7.4vw, 6.6rem); line-height: 0.95; }
+.ohaso { font-size: clamp(1.8rem, 3.6vw, 3.1rem); margin-bottom: 0.9rem; }
+.fiche p { max-width: 34rem; margin-top: 0.9rem; font-size: 1.1rem; }
+.fiche .sens { margin-top: 0.6rem; font-weight: 600; }
+.bientot { align-self: center; margin: 0 !important; font-weight: 600; }
+.fleches { display: flex; justify-content: space-between; max-width: 34rem; margin-top: 1.2rem; }
+.fleches button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.tous { grid-column: 1 / -1; display: flex; justify-content: center; background: var(--creme); color: var(--nuit); overflow-x: auto; scrollbar-width: none; }
+.tous::-webkit-scrollbar { display: none; }
+.tous button { flex: 0 1 7.5rem; min-width: 5.6rem; display: grid; justify-items: center; gap: 0.35rem; padding: 0.8rem 0 0.7rem; border: 0; background: none; color: inherit; cursor: pointer; }
+.tous img { height: 5.2rem; width: auto; object-fit: contain; }
+.tous button[aria-current="true"] { background: var(--terracotta); color: #fff8e8; font-weight: 600; }
+@media (hover: hover) { .tous button:hover:not([aria-current="true"]) { background: var(--ciel); } }
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .scene { height: 62svh; min-height: 24rem; }
+  .aide { position: static; display: none; }
+  .fiche { padding: 1.4rem var(--pad) 2rem; }
+  .tous { justify-content: flex-start; }
+  .tous button { flex: 0 0 5.6rem; }
+}

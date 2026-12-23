@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { getCatalogue } from "@/lib/catalogue";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Écrire à l'atelier" };
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "221773063356";
-
-export default function ContactPage() {
+export default async function Contact() {
+  const { whatsapp, textes } = await getCatalogue();
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "clamp(2rem, 6vh, 4rem) var(--pad) 0" }}>
-      <h1 style={{ fontFamily: "var(--font-titre)", fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>Écrire à FANG</h1>
-      <p style={{ color: "var(--muted)" }}>Une question sur une pièce, une taille, une commande ou le sur mesure : l&apos;atelier répond sur WhatsApp.</p>
-      <p style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-        <a className="btn btn--plein" href={`https://wa.me/${WHATSAPP}`}>WhatsApp, +221 77 306 33 56</a>
-        <a className="btn" href="https://www.instagram.com/fanglamarque/">Instagram, @fanglamarque</a>
-      </p>
+    <div className="page page--texte">
+      <h1 className="titre">Écrire à l&apos;atelier</h1>
+      <p className="chapeau">Une question sur une pièce, une taille, une commande ou le sur mesure : on répond sur WhatsApp.</p>
+      <div className="rangee">
+        <a className="bouton" href={`https://wa.me/${whatsapp}`}>Ouvrir WhatsApp</a>
+        {textes.email ? <a className="bouton bouton--sombre" href={`mailto:${textes.email}`}>{textes.email}</a> : null}
+        <a className="bouton bouton--sombre" href="https://www.instagram.com/fanglamarque/">Instagram</a>
+      </div>
+      {textes.adresse ? <p className="chapeau">{textes.adresse}</p> : null}
     </div>
   );
 }

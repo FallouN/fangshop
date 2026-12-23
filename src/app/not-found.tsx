@@ -1,10 +1,11 @@
 import Link from "next/link";
-export default function NotFound() {
+
+export default function Introuvable() {
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "6rem var(--pad)" }}>
-      <h1 style={{ fontFamily: "var(--font-titre)" }}>Cette page n&apos;existe pas</h1>
-      <p style={{ color: "var(--muted)" }}>Le lien est peut-être ancien. Les pièces sont toutes dans la boutique.</p>
-      <Link href="/boutique" className="btn btn--plein">Aller à la boutique</Link>
+    <div className="page page--texte">
+      <h1 className="titre">Derrière cette porte, il n&apos;y a rien</h1>
+      <p className="chapeau">Le lien est peut être ancien. Toutes les pièces sont dans la boutique.</p>
+      <div className="rangee"><Link href="/boutique" className="bouton">Voir les chapitres</Link><Link href="/recherche" className="bouton bouton--sombre">Chercher une pièce</Link></div>
     </div>
   );
 }

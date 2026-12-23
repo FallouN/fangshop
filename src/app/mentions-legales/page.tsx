@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
+import { getCatalogue } from "@/lib/catalogue";
 import styles from "../pages/[slug]/info.module.css";
 
 export const metadata: Metadata = { title: "Mentions légales" };
 
-/* À compléter avant la mise en ligne : raison sociale exacte, NINEA, RCCM, adresse. */
-export default function MentionsLegales() {
+/** Les informations de l'entreprise se remplissent dans l'espace équipe, onglet Réglages. */
+export default async function MentionsLegales() {
+  const { textes: t, whatsapp } = await getCatalogue();
+  const lignes = [
+    [t.raison_sociale || "FANG", t.forme_juridique].filter(Boolean).join(", "),
+    t.adresse, t.ninea && `NINEA : ${t.ninea}`, t.rccm && `RCCM : ${t.rccm}`,
+    `WhatsApp : +${whatsapp}`, t.email && `Mail : ${t.email}`, "Directeur de la publication : Fallou Ngom.",
+  ].filter(Boolean);
   return (
     <article className={styles.page}>
-      <h1 className={styles.title}>Mentions légales</h1>
-      <p className={styles.intro}>Qui édite ce site, et qui l&apos;héberge.</p>
-      <section className={styles.section}>
-        <h2>Éditeur</h2>
-        <p>FANG, maison de luxe créatif, Dakar, Sénégal.</p>
-        <p>Directeur de la publication : Fallou Ngom.</p>
-        <p>Contact : WhatsApp +221 77 306 33 56.</p>
-      </section>
-      <section className={styles.section}>
-        <h2>Hébergeur</h2>
-        <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
-      </section>
-      <section className={styles.section}>
-        <h2>Site</h2>
-        <p>Site réalisé par FangTech.</p>
-      </section>
-      <section className={styles.section}>
-        <h2>Propriété</h2>
-        <p>Les textes, photos, modèles 3D, l&apos;alphabet Ohaso et les archétypes appartiennent à FANG. Toute reproduction demande une autorisation écrite.</p>
-      </section>
+      <h1 className="titre">Mentions légales</h1>
+      <section><h2>Éditeur</h2>{lignes.map((l) => <p key={l}>{l}</p>)}</section>
+      {t.cdp ? <section><h2>Données personnelles</h2><p>Déclaration à la CDP, récépissé {t.cdp}.</p></section> : null}
+      <section><h2>Hébergement</h2><p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États Unis.</p><p>Base de données : Supabase.</p></section>
+      <section><h2>Propriété</h2><p>Les textes, les photos, les modèles 3D, l&apos;alphabet Ohaso et les archétypes appartiennent à FANG. Demande une autorisation écrite avant de les reprendre.</p></section>
+      <section><h2>Réalisation</h2><p>Site réalisé par FangTech.</p></section>
     </article>
   );
 }

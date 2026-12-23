@@ -1,0 +1,51 @@
+.boite { --vue: calc(100svh - var(--tete)); position: relative; background: var(--nuit); }
+.scene { position: relative; }
+.porte { position: relative; height: var(--vue); overflow: hidden; --t: 0; --vient: 1; }
+.vue { position: absolute; inset: 0; perspective: 1500px; cursor: pointer; }
+.battant { position: absolute; top: 0; bottom: 0; width: calc(50% + 1px); overflow: hidden; background: var(--nuit); }
+.gauche { left: 0; transform-origin: 0 50%; }
+.droite { right: 0; transform-origin: 100% 50%; }
+/* Chaque battant porte la photo entière, décalée. Ils se chevauchent d'un pixel : fermés, on ne voit qu'une image */
+.battant img { inset: 0 auto auto 0 !important; width: calc(200% - 2px) !important; max-width: none; height: 100% !important; object-fit: cover; }
+.droite img { left: auto !important; right: 0 !important; }
+.portrait { display: none; }
+
+.cartel {
+  position: absolute; left: var(--pad); bottom: clamp(1.2rem, 4vh, 2.8rem); width: min(27rem, calc(100% - 2 * var(--pad)));
+  padding: clamp(1.2rem, 2.4vw, 1.9rem); background: var(--couleur); color: var(--encre);
+}
+.ohaso { font-size: clamp(1.5rem, 3.4vw, 2.6rem); margin-bottom: 0.9rem; }
+.cartel h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.sens { margin-top: 0.45rem; font-weight: 600; }
+.accroche { margin-top: 0.9rem; font-size: 1.1rem; line-height: 1.45; }
+.entrer { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.2rem; padding: 0.7rem 1.6rem; background: var(--encre); color: var(--couleur); font-weight: 600; text-decoration: none; }
+
+.index { display: none; }
+
+/* Une seule scène fixe, les portes s'empilent dedans */
+.boite[data-anime] { height: calc(var(--vue) * var(--n)); }
+.boite[data-anime] .scene { position: sticky; top: var(--tete); height: var(--vue); overflow: hidden; }
+.boite[data-anime] .porte { position: absolute; inset: 0; }
+.boite[data-anime] .vue { transform: scale(calc(1.1 - 0.1 * var(--vient))); }
+.boite[data-anime] .battant { will-change: transform; backface-visibility: hidden; }
+.boite[data-anime] .gauche { transform: rotateY(calc(var(--t) * -104deg)); }
+.boite[data-anime] .droite { transform: rotateY(calc(var(--t) * 104deg)); }
+/* L'ombre tombe sur le battant qui s'ouvre et se lève sur la photo qui arrive */
+.boite[data-anime] .battant::after { content: ""; position: absolute; inset: 0; background: var(--nuit); opacity: calc(var(--t) * 0.75 + (1 - var(--vient)) * 0.6); }
+.boite[data-anime] .cartel { transform: translateY(calc((var(--t) * 2.6 + max(0, 1 - var(--vient) * 1.25)) * 100%)); }
+
+@media (min-width: 861px) {
+  .boite[data-anime] .index { position: absolute; z-index: 30; right: var(--pad); bottom: clamp(1.2rem, 4vh, 2.8rem); display: flex; flex-direction: column; align-items: stretch; background: var(--nuit); }
+  .index button, .index a { min-height: 2.5rem; padding: 0.3rem 1.1rem; border: 0; background: none; color: var(--creme); text-align: left; text-decoration: none; cursor: pointer; display: flex; align-items: center; }
+  .index button[aria-current="true"] { background: var(--creme); color: var(--nuit); font-weight: 600; }
+  .index a { background: var(--ciel); color: var(--nuit); font-weight: 600; }
+  .index button:hover:not([aria-current="true"]) { color: var(--ciel); }
+}
+@media (max-width: 860px) and (orientation: portrait) {
+  .paysage { display: none; }
+  .portrait { display: block; }
+  .cartel { left: 0; right: 0; bottom: 0; width: auto; padding: 1.3rem var(--pad) calc(1.4rem + env(safe-area-inset-bottom)); }
+  .accroche { font-size: 1.02rem; margin-top: 0.6rem; }
+  .entrer { width: 100%; justify-content: center; }
+}
+@media (max-height: 520px) { .ohaso, .sens { display: none; } .accroche { margin-top: 0.4rem; } .entrer { margin-top: 0.7rem; } }

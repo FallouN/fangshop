@@ -1,83 +1,34 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-import { cartLineSchema, priceCart } from "@/lib/pricing";
-import { formatXof } from "@/lib/catalogue";
-import { supabaseServeur, baseBranchee } from "@/lib/supabase/server";
+import { commandeSchema, type Devis } from "@/lib/commande";
+import { lireJson, reponseErreur } from "@/lib/api";
+import { getCatalogue } from "@/lib/catalogue";
+import { prix } from "@/lib/format";
+import { supabaseServeur } from "@/lib/supabase/server";
 
-const schema = z.object({
-  lines: z.array(cartLineSchema).min(1, "Ton panier est vide.").max(30, "Le panier contient trop de lignes."),
-  client: z.object({
-    nom: z.string().trim().min(2, "Ton nom est trop court.").max(80),
-    telephone: z.string().trim().regex(/^\+?[0-9 ]{8,16}$/, "Numéro de téléphone invalide."),
-    ville: z.string().trim().min(2, "Indique ta ville.").max(80),
-    note: z.string().trim().max(500).optional().default(""),
-  }),
-  conditions: z.literal(true, { message: "Accepte les conditions de vente pour continuer." }),
-  points: z.number().int().min(0).max(100000).optional().default(0),
-});
-
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "221773063356";
-
-/** Prépare la commande WhatsApp avec les prix du serveur */
+/** Enregistre la commande dans la base, puis prépare le message WhatsApp avec les montants de la base. */
 export async function POST(req: Request) {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Requête illisible." }, { status: 400 });
-  }
-  const parsed = schema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Données invalides." }, { status: 400 });
-  }
-  const priced = await priceCart(parsed.data.lines);
-  if ("error" in priced) return NextResponse.json({ error: priced.error }, { status: 400 });
+  const r = commandeSchema.safeParse(await lireJson(req));
+  if (!r.success) return NextResponse.json({ error: r.error.issues[0].message }, { status: 400 });
+  const { lines, client, conditions, zone, code, points, source } = r.data;
 
-  const { client } = parsed.data;
-  let lines = priced.lines;
-  let subtotalXof = priced.subtotalXof;
-  let numero: string | null = null;
-
-  // Quand la base est branchée, la commande y est enregistrée et la base refait le calcul des prix.
-  let remiseXof = 0;
-  if (baseBranchee()) {
-    // Client avec la session de la personne : la base sait si elle est connectée et peut utiliser ses points.
-    const db = await supabaseServeur();
-    const { data, error } = await db.rpc("boutique_passer_commande", {
-      p_lines: parsed.data.lines,
-      p_client: client,
-      p_conditions: parsed.data.conditions,
-      p_points: parsed.data.points,
-    });
-    if (error) {
-      const message = error.code === "P0001" ? error.message : "La commande n'a pas pu être enregistrée. Réessaie dans un instant.";
-      return NextResponse.json({ error: message }, { status: error.code === "P0001" ? 400 : 503 });
-    }
-    const saved = data as { number: string; subtotalXof: number; discountXof: number; lines: typeof lines };
-    numero = saved.number;
-    lines = saved.lines;
-    subtotalXof = saved.subtotalXof;
-    remiseXof = saved.discountXof;
-  }
-
-  const text = [
-    numero ? `Bonjour FANG, voici ma commande ${numero} :` : "Bonjour FANG, je voudrais commander :",
-    ...lines.map((l) => `• ${l.name}, ${l.variant}, taille ${l.size}, x${l.qty} : ${formatXof(l.lineTotalXof)}`),
-    remiseXof > 0 ? `Réduction avec mes points : ${formatXof(remiseXof)}` : "",
-    `${remiseXof > 0 ? "Total" : "Sous-total"} : ${formatXof(subtotalXof - remiseXof)} (livraison à confirmer)`,
-    `Nom : ${client.nom}`,
-    `Téléphone : ${client.telephone}`,
-    `Ville : ${client.ville}`,
-    client.note ? `Note : ${client.note}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return NextResponse.json({
-    numero,
-    lines,
-    subtotalXof,
-    remiseXof,
-    whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,
+  // Avec la session de la personne : la base sait si elle est connectée et peut utiliser ses points.
+  const { data, error } = await (await supabaseServeur()).rpc("boutique_passer_commande", {
+    p_lines: lines, p_client: client, p_conditions: conditions, p_points: points, p_zone: zone, p_code: code || null, p_source: source || null,
   });
+  if (error) return reponseErreur(error);
+
+  const d = data as Devis & { number: string };
+  const { whatsapp } = await getCatalogue();
+  const message = [
+    `Bonjour FANG, voici ma commande ${d.number} :`,
+    ...d.lines.map((l) => `${l.qty} x ${l.name}${l.variant !== "Pièce" ? `, ${l.variant}` : ""}, ${l.surMesure ? "à mes mesures" : `taille ${l.size}`}${l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""} : ${prix(l.lineTotalXof)}`),
+    d.codeXof ? `Code ${d.code} : moins ${prix(d.codeXof)}` : "",
+    d.pointsXof ? `Mes points : moins ${prix(d.pointsXof)}` : "",
+    `${d.zoneNom} : ${d.livraisonXof === null ? "prix à confirmer" : d.livraisonXof === 0 ? "gratuit" : prix(d.livraisonXof)}`,
+    `Total : ${prix(d.totalXof)}${d.livraisonXof === null ? " sans la livraison" : ""}`,
+    `${client.nom}, ${client.telephone}, ${[client.adresse, client.ville].filter(Boolean).join(", ")}`,
+    client.note,
+  ].filter(Boolean).join("\n");
+
+  return NextResponse.json({ ...d, whatsappUrl: `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` }, { headers: { "Cache-Control": "no-store" } });
 }
