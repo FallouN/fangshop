@@ -6,6 +6,7 @@ export function messageErreur(e: { code?: string; message?: string } | null | un
   if (/invalid.?login.?credentials|invalid_credentials/i.test(m)) return "Adresse ou mot de passe incorrect.";
   if (/email.?not.?confirmed/i.test(m)) return "Confirme d'abord ton adresse avec le lien reçu par mail.";
   if (/already registered|user_already_exists/i.test(m)) return "Un compte existe déjà avec cette adresse. Connecte toi.";
+  if (/not.?authorized|email_address_not_authorized/i.test(m)) return "Les comptes ouvrent bientôt. En attendant, tu peux commander sans compte.";
   if (/password should be|weak_password/i.test(m)) return "Choisis un mot de passe plus long, au moins 10 caractères.";
   if (/same_password|different from the old/i.test(m)) return "Choisis un mot de passe différent de l'ancien.";
   if (/rate.?limit|too many/i.test(m)) return "Trop d'essais. Attends quelques minutes.";
