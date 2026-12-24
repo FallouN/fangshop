@@ -46,6 +46,7 @@ export default async function PageSuivi({ params }: { params: Promise<{ code: st
 
       <div className="rangee">
         <a className="bouton" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Bonjour FANG, c'est pour ma commande ${s.numero}.`)}`}>Écrire à l&apos;atelier</a>
+        {s.recu > 0 && ["en_attente", "payee", "en_preparation"].includes(s.statut) && (!s.etape || s.etape === "coupe") && s.pieces.some((p) => p.taille === "À tes mesures") ? <Link className="bouton bouton--creme" href="/compte">Donner mes mesures</Link> : null}
         {s.etape === "prete" && s.statut === "en_preparation" && s.zone === "retrait" && reglages.rdv_ouverts === 1 ? <Link className="bouton bouton--sombre" href="/rendez-vous?pour=retrait">Choisir une heure pour passer</Link> : null}
       </div>
 

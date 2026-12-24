@@ -41,4 +41,6 @@ const NOMS = new Map(MESURES.map((x) => [x.cle, x.nom]));
 /** « Tour de poitrine 96, Tour de taille 80 », dans l'ordre de la fiche. */
 export const lireMesures = (v: Record<string, number>) =>
   [...MESURES.filter((x) => v[x.cle]).map((x) => `${x.nom} ${v[x.cle]}`), ...Object.entries(v).filter(([k]) => !NOMS.has(k)).map(([k, n]) => `${k} ${n}`)].join(", ");
+/** « Tour de taille, Tour de cou » : les mesures tirées de photos, que personne n'a encore vérifiées. */
+export const nommer = (cles: string[]) => MESURES.filter((x) => cles.includes(x.cle)).map((x) => x.nom).join(", ");
 export const manquantes = (v: Record<string, number> | null) => MESURES.filter((x) => !v?.[x.cle]).length;

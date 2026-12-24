@@ -14,6 +14,7 @@ import { Chapitres } from "./Chapitres";
 import { Archetypes } from "./Archetypes";
 import { Vendre } from "./Vendre";
 import { PrixPays } from "./PrixPays";
+import { PhotoEtMesures } from "./PhotoEtMesures";
 import { Calendrier } from "./Calendrier";
 import { Tissus } from "./Tissus";
 import { Textes } from "./Textes";
@@ -49,6 +50,7 @@ const ONGLETS: Onglet[] = [
   { id: "questionnaire", label: "Questionnaire", groupe: "Le site", roles: ADMIN, Vue: QuestionnaireEquipe },
   { id: "apparence", label: "Apparence", groupe: "Le site", roles: ADMIN, Vue: Apparence },
   { id: "compta", label: "Compta", groupe: "Gérer", roles: ["admin", "compta"], Vue: Compta },
+  { id: "essayage", label: "Photo et mesures", groupe: "Gérer", roles: ADMIN, Vue: PhotoEtMesures },
   { id: "reglages", label: "Réglages", groupe: "Gérer", roles: ADMIN, Vue: Reglages },
   { id: "equipe", label: "Équipe", groupe: "Gérer", roles: ADMIN, Vue: Equipe },
 ];

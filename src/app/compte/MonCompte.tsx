@@ -5,6 +5,7 @@ import Link from "next/link";
 import { photo, prix } from "@/lib/format";
 import { dansLaMonnaie } from "@/lib/prix";
 import { enOhaso } from "@/lib/ohaso";
+import { MesuresPhoto } from "@/components/MesuresPhoto";
 import { FicheMesures } from "@/components/FicheMesures";
 import { MOTIFS as VISITES, quand } from "@/lib/rdv";
 import { ouEnEst, type Etape } from "@/lib/suivi";
@@ -20,7 +21,7 @@ type Compte = {
   commandes: { numero: string; statut: string; etape: Etape | null; pretLe: string | null; suivi: string; devise: string | null; taux: number | null; total: number; date: string; pieces: { titre: string; taille: string; qty: number; image: string | null }[] | null }[];
   cartes: { numero: string; montant: number; prenom: string; statut: string }[];
   rdv: { code: string; motif: string; debut: string }[];
-  mesures: Record<string, number> | null; mesuresDate: string | null;
+  mesures: Record<string, number> | null; mesuresDate: string | null; mesuresEstimees: string[] | null; mesuresAttendues: boolean;
 };
 type Faire = (action: () => PromiseLike<{ error: { code?: string; message?: string } | null }>, ok: string) => Promise<boolean>;
 
@@ -116,7 +117,7 @@ export function MonCompte({ archetypes }: { archetypes: Arch[] }) {
         {c.rdv.length ? (
           <section className={styles.large}><h2>Mes rendez vous</h2><ul className={styles.mouvements}>{c.rdv.map((x) => <li key={x.code}><a href={`/rendez-vous?code=${x.code}`}>{VISITES[x.motif]}</a><b>{quand(x.debut)}</b></li>)}</ul></section>
         ) : null}
-        <Mesures c={c} faire={faire} />
+        <Mesures c={c} faire={faire} equipe={equipe} />
         <Profil c={c} archetypes={archetypes} faire={faire} />
         <Prenom c={c} faire={faire} />
         {r.cartes_ouvertes === 1 || c.cartes.length ? <Cartes c={c} faire={faire} /> : null}
@@ -133,13 +134,15 @@ export function MonCompte({ archetypes }: { archetypes: Arch[] }) {
   );
 }
 
-function Mesures({ c, faire }: { c: Compte; faire: Faire }) {
+function Mesures({ c, faire, equipe }: { c: Compte; faire: Faire; equipe: boolean }) {
   const db = supabaseNavigateur();
   return (
     <section className={styles.large}>
       <h2>Mes mesures</h2>
       <p className={styles.intro}>{c.mesuresDate ? `Notées le ${jour(c.mesuresDate)}. Elles ont changé ?` : "En centimètres. Tu les donnes une fois, le site te conseille ta taille et l'atelier les retrouve."}{c.reglages.rdv_ouverts === 1 ? <> <Link href="/rendez-vous?pour=mesures">On peut aussi les prendre à la boutique.</Link></> : null}</p>
-      <FicheMesures key={c.mesuresDate} valeurs={c.mesures} enregistrer={(mesures) => faire(() => db.rpc("boutique_mon_compte_maj", { p: { nom: c.nom, telephone: c.telephone ?? "", mesures } }), "Mesures enregistrées.")} />
+      {c.mesuresAttendues && !c.mesures ? <p className="message message--ok">Ton acompte est reçu. L&apos;atelier attend tes mesures pour couper ta pièce.</p> : null}
+      {(c.reglages.mesures_photo_ouvert === 1 && c.mesuresAttendues) || equipe ? <MesuresPhoto ouvert={c.reglages.mesures_photo_ouvert === 1} fini={(texte) => void faire(() => Promise.resolve({ error: null }), texte)} /> : null}
+      <FicheMesures key={c.mesuresDate} valeurs={c.mesures} estimees={c.mesuresEstimees ?? []} enregistrer={(mesures) => faire(() => db.rpc("boutique_mon_compte_maj", { p: { nom: c.nom, telephone: c.telephone ?? "", mesures } }), "Mesures enregistrées.")} />
     </section>
   );
 }

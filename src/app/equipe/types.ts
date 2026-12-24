@@ -7,7 +7,7 @@ export type StockTaille = { size: string; qty: number; alert_below: number };
 export type VarianteA = { id: string; product_id: string; label: string; price_xof: number; is_default: boolean; position: number; stock: StockTaille[] };
 export type PieceA = {
   id: string; slug: string; chapter_id: string | null; archetype_slug: string | null; name: string; description: string | null; material: string | null;
-  images: string[]; sizes: string[]; published: boolean; made_to_order: boolean; sur_mesure: boolean; prenom_ohaso: boolean; position: number;
+  images: string[]; sizes: string[]; published: boolean; made_to_order: boolean; sur_mesure: boolean; prenom_ohaso: boolean; essai: boolean; position: number;
   mesures: Record<string, MesuresPiece>; decoupe: string | null; tissus: { fabric_id: string; meters_per_size: Record<string, number>; is_shoot_fabric: boolean; preview_path: string | null }[];
   variantes: VarianteA[]; envies: number; vendue: boolean;
 };
@@ -39,7 +39,7 @@ export type Paiement = { moyen: string; ref: string; montant: number; frais: num
 export type CommandeA = {
   id: string; number: string; status: string; subtotal_xof: number; discount_xof: number; shipping_xof: number; total_xof: number; promo_code: string | null; shipping_zone: string | null;
   shipping_address: { nom?: string; telephone?: string; ville?: string; adresse?: string } | null; payment_method: string | null; notes: string | null; source: string | null; created_at: string;
-  client: string | null; telephone: string | null; mesures: Record<string, number> | null; paiements: Paiement[];
+  client: string | null; telephone: string | null; mesures: Record<string, number> | null; mesures_estimees: string[] | null; paiements: Paiement[];
   canal: "site" | "comptoir"; etape: Etape | null; pret_le: string | null; suivi_code: string; customer_id: string | null; pays: string | null; devise: string | null; taux: number | null; retours: RetourA[];
   lignes: { titre: string; taille: string; qty: number; prix: number; surMesure: boolean; prenom: string | null; tissu: string | null; image: string | null }[];
 };
@@ -50,7 +50,7 @@ export type Depense = { id: string; spent_on: string; category: string; label: s
 export type Ventes = { commandes: CommandeA[]; depenses: Depense[] };
 export type ClientA = {
   id: string; nom: string; telephone: string | null; email: string | null; archetype: string | null; messages: boolean; compte: boolean; inscrit: string;
-  commandes: number; total: number; derniere: string | null; points: number; mesures: { cm: Record<string, number>; date: string } | null; tailles: string | null; groupe: string;
+  commandes: number; total: number; derniere: string | null; points: number; mesures: { cm: Record<string, number>; estimees: string[]; date: string } | null; tailles: string | null; groupe: string;
 };
 
 export const STATUTS: Record<string, string> = { en_attente: "En attente", payee: "Payée", en_preparation: "À l'atelier", expediee: "Expédiée", livree: "Livrée", annulee: "Annulée", remboursee: "Remboursée" };

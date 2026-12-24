@@ -78,7 +78,7 @@ function Editeur({ p, fermer }: { p: PieceA; fermer: () => void }) {
   useHaut();
   const { a, enregistrer, dire } = useAtelier();
   const photos = usePhotos();
-  const [f, setF] = useState({ name: p.name, description: p.description ?? "", material: p.material ?? "", chapter_id: p.chapter_id ?? "", archetype_slug: p.archetype_slug ?? "", made_to_order: p.made_to_order, sur_mesure: p.sur_mesure, prenom_ohaso: p.prenom_ohaso, sizes: p.sizes });
+  const [f, setF] = useState({ name: p.name, description: p.description ?? "", material: p.material ?? "", chapter_id: p.chapter_id ?? "", archetype_slug: p.archetype_slug ?? "", made_to_order: p.made_to_order, sur_mesure: p.sur_mesure, prenom_ohaso: p.prenom_ohaso, essai: p.essai, sizes: p.sizes });
   const [vs, setVs] = useState<LigneV[]>(() => p.variantes.map((v) => ({ id: v.id, label: v.label, prix: String(v.price_xof), stock: Object.fromEntries(v.stock.map((s) => [s.size, String(s.qty)])) })));
   const [sur, setSur] = useState(false);
   const tailles = [...TAILLES, ...f.sizes.filter((t) => !TAILLES.includes(t))];
@@ -144,6 +144,7 @@ function Editeur({ p, fermer }: { p: PieceA; fermer: () => void }) {
         <label className="case"><input type="checkbox" checked={f.made_to_order} onChange={(e) => setF({ ...f, made_to_order: e.target.checked })} /><span>Même épuisée, on peut la commander : l&apos;atelier la refait</span></label>
         <label className="case"><input type="checkbox" checked={f.sur_mesure} onChange={(e) => setF({ ...f, sur_mesure: e.target.checked })} /><span>Le client peut la demander à ses mesures</span></label>
         <label className="case"><input type="checkbox" checked={f.prenom_ohaso} onChange={(e) => setF({ ...f, prenom_ohaso: e.target.checked })} /><span>Le client peut y mettre son prénom en Ohaso</span></label>
+        <label className="case"><input type="checkbox" checked={f.essai} onChange={(e) => setF({ ...f, essai: e.target.checked })} /><span>Le client peut l&apos;essayer sur sa photo (la première photo de la pièce doit montrer une seule personne)</span></label>
         <div className={styles.enligne}>
           <button type="submit" className="bouton">Enregistrer</button>
           {!p.vendue ? (sur

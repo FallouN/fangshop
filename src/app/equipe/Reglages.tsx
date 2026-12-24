@@ -3,16 +3,18 @@ import { useState } from "react";
 import { lireContenu } from "@/lib/contenu";
 import { messageErreur } from "@/lib/erreurs";
 import { useAtelier } from "./atelier";
+import { REGLAGES_PHOTO } from "./PhotoEtMesures";
 import { entier } from "./types";
 import styles from "./equipe.module.css";
 
 export function Reglages() {
   const { a, enregistrer } = useAtelier();
+  const reglages = a.reglages.filter((x) => !REGLAGES_PHOTO.test(x.cle));
   const [t, setT] = useState(() => Object.fromEntries(a.textes.map((x) => [x.cle, x.valeur])));
-  const [r, setR] = useState(() => Object.fromEntries(a.reglages.map((x) => [x.cle, String(x.valeur)])));
+  const [r, setR] = useState(() => Object.fromEntries(reglages.map((x) => [x.cle, String(x.valeur)])));
   const groupes = [...new Set(a.textes.map((x) => x.groupe))];
   const textesChanges = a.textes.filter((x) => t[x.cle] !== x.valeur);
-  const reglagesChanges = a.reglages.filter((x) => entier(r[x.cle]) !== x.valeur);
+  const reglagesChanges = reglages.filter((x) => entier(r[x.cle]) !== x.valeur);
   return (
     <>
       <h1>Réglages</h1>
@@ -26,7 +28,7 @@ export function Reglages() {
       </form>
       <form className={styles.editeur} onSubmit={(e) => { e.preventDefault(); void enregistrer((db) => Promise.all(reglagesChanges.map((x) => db.from("boutique_reglages").update({ valeur: entier(r[x.cle]) }).eq("cle", x.cle))), "Réglages enregistrés."); }}>
         <fieldset className={styles.groupe}><legend>Points, drops, cartes, rendez vous et retours</legend>
-          {a.reglages.map((x) => <label key={x.cle} className="champ"><span>{x.libelle}</span><input inputMode="numeric" value={r[x.cle]} onChange={(e) => setR({ ...r, [x.cle]: e.target.value })} maxLength={7} /></label>)}
+          {reglages.map((x) => <label key={x.cle} className="champ"><span>{x.libelle}</span><input inputMode="numeric" value={r[x.cle]} onChange={(e) => setR({ ...r, [x.cle]: e.target.value })} maxLength={7} /></label>)}
         </fieldset>
         <button type="submit" className="bouton" disabled={!reglagesChanges.length || reglagesChanges.some((x) => entier(r[x.cle]) === null)}>Enregistrer les réglages</button>
       </form>

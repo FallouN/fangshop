@@ -10,7 +10,7 @@ export type Piece = {
   slug: string; chapterId: string; archetypeSlug: string | null; name: string; description: string | null; material: string | null;
   images: string[]; sizes: string[]; mesures: Record<string, MesuresPiece>; tissus: Tissu[];
   /** La pièce seule, détourée, et ce qui est écrit derrière elle en Ohaso */
-  decoupe: string | null; fond?: string; madeToOrder: boolean; surMesure: boolean; prenomOhaso: boolean; variants: Variante[];
+  decoupe: string | null; fond?: string; madeToOrder: boolean; surMesure: boolean; prenomOhaso: boolean; essai?: boolean; variants: Variante[];
 };
 export type Chapitre = {
   id: string; slug: string; position: number; name: string; meaning: string | null; story: string | null; accroche: string | null; couleur: string;

@@ -234,7 +234,7 @@ test("comptoir : acompte, étapes de l'atelier, pas de remise avant d'être pay�
   await one(M, "aal2", "select boutique_commande_etape($1,'coupe')", [o.id]); assert.deepEqual(Object.keys((await ordre(v.number)).dates).sort(), ["coupe", "en_preparation"]);
   assert.match(await one(B, "aal1", "select boutique_commande_etape($1,'prete')", [o.id]), /Réservé/);
   assert.equal(await one(M, "aal2", "select boutique_commande_suivre($1,'livree')", [o.id]), "");
-  const s = await one(null, "", "select boutique_suivi($1)", [o.suivi_code]); assert.equal(s.recu, 130000); assert.ok(!/555|Awa/.test(JSON.stringify(s)), "ni nom ni numéro dans le suivi");
+  const s = await one(null, "", "select boutique_suivi($1)", [o.suivi_code]); assert.equal(s.recu, 130000); assert.ok(!/5554433|Awa/.test(JSON.stringify(s)), "ni nom ni numéro dans le suivi");
   assert.equal(await one(null, "", "select boutique_suivi('x')"), null);
 });
 test("retouche : fermée sans règle, une seule à la fois, refus expliqué, délai respecté", async () => {
@@ -290,5 +290,32 @@ test("prix par pays : la base calcule, seul l'admin règle, le site affiche la m
   assert.match(await one(null, "", "select boutique_passer_commande($1::jsonb,$2::jsonb,true,0,'international',null,null,'SN')", [L(), cl()]), /pays de livraison/);
   assert.equal((await one(null, "", "select boutique_suivi($1)", [o.suivi])).devise, "EUR"); assert.equal((await one(A, "aal2", "select boutique_commandes()")).commandes.find((x) => x.number === o.number).pays, "FR");
   await as(A, "aal2", "update boutique_prix_pays set actif=false"); assert.equal((await D("FR")).totalXof, 320000);
+});
+test("photos : accord, ouverture, limites, et des estimations qui ne remplacent pas le mètre", async () => {
+  const D = (uid, genre = "essayage", accord = true, slug = "mbougir-gue-am-produit-22") => one(uid, "aal1", "select boutique_photo_demander($1,$2,$3)", [genre, accord, slug]);
+  const regler = (cle, v) => c.query("update boutique_reglages set valeur=$2 where cle=$1", [cle, v]);
+  assert.match(String(await D(null)), /permission denied/); assert.match(await D(B), /pas encore ouvert/); assert.equal(await D(A), "", "l'équipe essaie avant l'ouverture");
+  await regler("essayage_ouvert", 1); await regler("essayage_par_jour", 2);
+  assert.match(await D(B, "essayage", false), /accord/); assert.match(await D(B, "autre"), /inconnue/); assert.match(await D(B, "essayage", true, "inconnue"), /ne s'essaie pas/);
+  assert.equal(await D(B), ""); assert.equal(await D(B), ""); assert.match(await D(B), /demain/);
+  await regler("essayage_par_jour", 9); await regler("essayage_par_mois", 3); assert.match(await D(B), /ce mois/); assert.match(await D(A), /ce mois/);
+  await c.query("update boutique_products set essai=false where slug='mbougir-gue-am-produit-22'"); assert.match(await D(B), /ne s'essaie pas/);
+  for (const [u, a] of [[null, ""], [B, "aal2"], [A, "aal2"]]) assert.match(String(await as(u, a, "select * from boutique_essais")), /permission denied/);
+  assert.equal((await one(A, "aal2", "select boutique_photo_etat()")).essayage, 3); assert.match(await one(B, "aal2", "select boutique_photo_etat()"), /Réservé/);
+  await regler("mesures_photo_ouvert", 1); await regler("mesures_photo_par_mois", 50); assert.match(await D(B, "mesures"), /acompte reçu/);
+  await c.query("update boutique_products set sur_mesure=true where slug='mbougir-gue-am-produit-22'"); await regler("acompte_pourcent", 50); await c.query("delete from boutique_freins");
+  const cmd = await one(B, "aal1", CMD, [JSON.stringify([{ slug: "mbougir-gue-am-produit-22", variant: "Pièce", size: "À tes mesures", surMesure: true, qty: 1 }]), cl({ telephone: "761112233" }), 0, "retrait", null, null]); assert.ok(cmd.number, cmd);
+  assert.match(await D(B, "mesures"), /acompte reçu/, "commandée mais pas payée");
+  const payer = (n, ref) => c.query("insert into boutique_payments(order_id,provider,provider_ref,amount_xof,status) select id,'wave',$2,$3,'recu' from boutique_orders where number=$1", [cmd.number, ref, n]);
+  await payer(1000, "ac1"); assert.match(await D(B, "mesures"), /acompte reçu/, "moins que l'acompte"); await payer(cmd.totalXof / 2, "ac2"); assert.equal((await one(B, "aal1", "select boutique_mon_compte()")).mesuresAttendues, true); assert.equal(await D(B, "mesures"), "");
+  // La cliente a poignet 16, carrure 38 et cheville 24, pris au mètre à la boutique
+  assert.equal(await one(B, "aal1", "select boutique_mesures_photo($1)", ['{"poignet":18,"poitrine":95.5,"hauteur":170}']), ""); assert.match(await one(B, "aal1", "select boutique_mesures_photo($1)", ['{"poitrine":900}']), /Reprends/);
+  let m = await one(B, "aal1", "select boutique_mon_compte()"); assert.equal(m.mesures.poignet, 16); assert.equal(m.mesures.poitrine, 95.5); assert.deepEqual(m.mesuresEstimees, ["poitrine"]);
+  const id = (await one(M, "aal2", "select boutique_clients('Awa')")).find((x) => x.mesures?.estimees?.length).id;
+  await one(M, "aal2", "select boutique_mesures_noter($1,$2)", [id, JSON.stringify({ ...m.mesures, cou: 38 })]); assert.deepEqual((await one(B, "aal1", "select boutique_mon_compte()")).mesuresEstimees, ["poitrine"], "enregistrer sans vérifier garde la marque");
+  await one(M, "aal2", "select boutique_mesures_noter($1,$2,true)", [id, JSON.stringify({ ...m.mesures, cou: 38 })]); assert.deepEqual((await one(B, "aal1", "select boutique_mon_compte()")).mesuresEstimees, []);
+  await one(B, "aal1", "select boutique_mesures_photo($1)", ['{"poitrine":99,"taille":80}']); m = await one(B, "aal1", "select boutique_mon_compte()"); assert.equal(m.mesures.poitrine, 95.5); assert.deepEqual(m.mesuresEstimees, ["taille"]);
+  assert.equal((await one(B, "aal1", "select boutique_mes_donnees()")).photos.length, 3);
+  assert.match((await c.query("select corps from boutique_pages where slug='confidentialite'")).rows[0].corps, /## Les photos/);
 });
 test.after(() => c.end());

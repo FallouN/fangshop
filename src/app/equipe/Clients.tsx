@@ -4,7 +4,7 @@ import { prix } from "@/lib/format";
 import { messageErreur } from "@/lib/erreurs";
 import { useAtelier } from "./atelier";
 import { FicheMesures } from "@/components/FicheMesures";
-import { lireMesures, manquantes, MESURES } from "@/lib/mesures";
+import { lireMesures, manquantes, MESURES, nommer } from "@/lib/mesures";
 import { jour, telComplet, telechargerCsv, wa, type ClientA } from "./types";
 import styles from "./equipe.module.css";
 
@@ -66,12 +66,12 @@ export function Clients() {
             <span>
               <b>{c.nom}</b>{[c.telephone, c.email, nomArch(c.archetype)].filter(Boolean).join(", ")}
               <br />{c.commandes ? `${c.commandes} commande${c.commandes > 1 ? "s" : ""}, ${prix(c.total)}, la dernière le ${jour(c.derniere!)}` : "Pas encore d'achat"}{c.tailles ? `, prend du ${c.tailles}` : ""}, {c.points} points
-              {c.mesures ? <><br />Mesures du {jour(c.mesures.date)} : {lireMesures(c.mesures.cm)}{manquantes(c.mesures.cm) ? `. Il en manque ${manquantes(c.mesures.cm)}` : ""}</> : null}
+              {c.mesures ? <><br />Mesures du {jour(c.mesures.date)} : {lireMesures(c.mesures.cm)}{manquantes(c.mesures.cm) ? `. Il en manque ${manquantes(c.mesures.cm)}` : ""}{c.mesures.estimees.length ? <><br /><b>Estimées par photo, à vérifier : {nommer(c.mesures.estimees)}</b></> : null}</> : null}
             </span>
             {c.telephone && c.messages ? <a className="bouton bouton--sombre" target="_blank" rel="noopener noreferrer" href={wa(c.telephone, mot.replaceAll("{prenom}", c.nom.split(" ")[0]))}>WhatsApp</a> : null}
             <button type="button" className="bouton bouton--sombre" aria-expanded={fiche === c.id} onClick={() => setFiche(fiche === c.id ? null : c.id)}>{c.mesures ? "Changer ses mesures" : "Noter ses mesures"}</button>
             {memes(c).map((x) => <button key={x.id} type="button" className="bouton bouton--sombre" onClick={async () => { if (await enregistrer((d) => d.rpc("boutique_reunir", { p_compte: c.id, p_fiche: x.id }), "Les deux fiches n'en font plus qu'une.")) await relire(); }}>Réunir avec la fiche de {x.nom}, même numéro</button>)}
-            {fiche === c.id ? <div className={styles.large}><FicheMesures ouverte valeurs={c.mesures?.cm ?? null} enregistrer={async (m) => { const ok = await enregistrer((d) => d.rpc("boutique_mesures_noter", { p_client: c.id, p_mesures: m }), `Mesures de ${c.nom} enregistrées.`); if (ok) { setFiche(null); await relire(); } return ok; }} /></div> : null}
+            {fiche === c.id ? <div className={styles.large}>{c.mesures?.estimees.length ? <button type="button" className="bouton" onClick={async () => { if (await enregistrer((d) => d.rpc("boutique_mesures_noter", { p_client: c.id, p_mesures: c.mesures!.cm, p_verifiees: true }), `Mesures de ${c.nom} vérifiées.`)) { setFiche(null); await relire(); } }}>J&apos;ai tout vérifié au mètre, les chiffres sont bons</button> : null}<FicheMesures ouverte estimees={c.mesures?.estimees} valeurs={c.mesures?.cm ?? null} enregistrer={async (m) => { const ok = await enregistrer((d) => d.rpc("boutique_mesures_noter", { p_client: c.id, p_mesures: m }), `Mesures de ${c.nom} enregistrées.`); if (ok) { setFiche(null); await relire(); } return ok; }} /></div> : null}
             {role === "admin" ? <button type="button" className="bouton bouton--sombre" onClick={() => setPts(pts?.id === c.id ? null : { id: c.id, n: "", raison: "" })}>Points</button> : null}
             {pts?.id === c.id ? (
               <form className={styles.rang} onSubmit={async (e) => { e.preventDefault(); if (await enregistrer((d) => d.rpc("boutique_corriger_points", { p_client: c.id, p_points: Number(pts.n), p_raison: pts.raison }), "Points corrigés.")) { setPts(null); void relire(); } }}>

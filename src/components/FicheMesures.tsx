@@ -3,10 +3,10 @@ import { useState } from "react";
 import { COUPE, manquantes, MESURES, TAILLE, type Mesure } from "@/lib/mesures";
 import styles from "./FicheMesures.module.css";
 
-type Props = { valeurs: Record<string, number> | null; enregistrer: (v: Record<string, number>) => Promise<boolean>; ouverte?: boolean };
+type Props = { valeurs: Record<string, number> | null; enregistrer: (v: Record<string, number>) => Promise<boolean>; ouverte?: boolean; estimees?: string[] };
 
 /** La fiche courte pour choisir une taille, et la fiche complète pour une pièce coupée à ses mesures. */
-export function FicheMesures({ valeurs, enregistrer, ouverte = false }: Props) {
+export function FicheMesures({ valeurs, enregistrer, ouverte = false, estimees = [] }: Props) {
   const [v, setV] = useState<Record<string, string>>(() => Object.fromEntries(MESURES.map(({ cle }) => [cle, valeurs?.[cle]?.toString().replace(".", ",") ?? ""])));
   const [tout, setTout] = useState(ouverte);
   const [envoi, setEnvoi] = useState(false);
@@ -15,7 +15,7 @@ export function FicheMesures({ valeurs, enregistrer, ouverte = false }: Props) {
   const champ = ({ cle, nom, aide }: Mesure) => (
     <label key={cle} className="champ"><span>{nom}</span>
       <input inputMode="decimal" value={v[cle]} maxLength={5} aria-describedby={`aide-${cle}`} aria-invalid={fausses.some((f) => f.cle === cle) || undefined} onChange={(e) => setV({ ...v, [cle]: e.target.value })} />
-      <small id={`aide-${cle}`}>{aide}</small>
+      <small id={`aide-${cle}`}>{estimees.includes(cle) ? <b>Estimée. </b> : null}{aide}</small>
     </label>
   );
   const reste = manquantes(valeurs);

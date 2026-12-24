@@ -128,11 +128,11 @@ export function Achat({ piece, nom, acompte, mots, precommande, rdv }: { piece: 
 
       {taille && !epuisee ? (
         <p className={styles.delai}>
-          {surMesure ? `${mots.mesure}${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} L'atelier a besoin de ta fiche de mesures.`
+          {surMesure ? `${mots.mesure}${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} Une fois ${acompte > 0 ? "l'acompte" : "le paiement"} reçu, tu donnes tes mesures.`
             : etat(taille) === "stock" ? "Prête à partir."
             : etat(taille) === "dernieres" ? "Prête à partir, il en reste très peu."
             : mots.commande}
-          {surMesure ? <> <Link href="/compte">La remplir dans mon compte</Link>{rdv ? <>, ou <Link href="/rendez-vous?pour=mesures">passer à la boutique</Link></> : null}.</> : null}
+          {surMesure ? <> <Link href="/compte">Dans ton compte</Link>{rdv ? <>, ou <Link href="/rendez-vous?pour=mesures">à la boutique</Link></> : null}.</> : null}
         </p>
       ) : null}
       {aide ? <p className="message message--erreur" role="alert">{aide}</p> : null}

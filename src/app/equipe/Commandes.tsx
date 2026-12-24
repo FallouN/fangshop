@@ -5,7 +5,7 @@ import { photo, prix } from "@/lib/format";
 import { useAtelier } from "./atelier";
 import { Facture } from "./Facture";
 import { ETAPES, GENRES, type Etape } from "@/lib/suivi";
-import { lireMesures, manquantes } from "@/lib/mesures";
+import { lireMesures, manquantes, nommer } from "@/lib/mesures";
 import { dansLaMonnaie, nomDuPays } from "@/lib/prix";
 import { useVentes } from "./useVentes";
 import { entier, jour, MOYENS, STATUTS, wa, type CommandeA, type RetourA } from "./types";
@@ -83,6 +83,7 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
           <li key={i}>{l.image ? <Image src={photo(l.image)} alt="" width={56} height={84} sizes="56px" /> : <i />}<div><b>{l.qty > 1 ? `${l.qty} x ` : ""}{l.titre}</b><p>{l.surMesure ? "À ses mesures" : `Taille ${l.taille}`}{l.tissu ? `, en ${l.tissu}` : ""}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</p></div><span>{prix(l.prix * l.qty)}</span></li>
         ))}
       </ul>
+      {c.mesures_estimees?.length && c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Ne coupe pas encore. Ces mesures sont estimées par photo : {nommer(c.mesures_estimees)}. <a href="#clients">Les vérifier dans sa fiche</a></p> : null}
       {c.mesures ? <p className={styles.dit}>Mesures : {lireMesures(c.mesures)}.{c.lignes.some((l) => l.surMesure) && manquantes(c.mesures) ? ` Il en manque ${manquantes(c.mesures)} pour la fiche complète.` : ""}</p> : c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Il manque ses mesures. <a href="#clients">Les noter dans sa fiche</a></p> : null}
       {c.notes ? <p className="message">{c.notes}</p> : null}
       <p>{[c.discount_xof ? `Réduction ${prix(c.discount_xof)}${c.promo_code ? ` (${c.promo_code})` : ""}` : "", zone ? `${zone.nom} : ${c.shipping_xof ? prix(c.shipping_xof) : zone.prix_xof === null ? "prix à fixer" : "gratuit"}` : "", c.source ? `Venue du lien ${a.liens.find((x) => x.code === c.source)?.nom ?? c.source}` : ""].filter(Boolean).join(". ")}</p>

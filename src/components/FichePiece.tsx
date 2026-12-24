@@ -3,14 +3,15 @@ import Link from "next/link";
 import { encreSur, nomPiece, photo } from "@/lib/format";
 import { estOuvert, type Archetype, type Chapitre, type Piece } from "@/lib/types";
 import { Achat, type MotsAchat } from "./Achat";
+import { EssayerPiece } from "./EssayerPiece";
 import { Ohaso } from "./Ohaso";
 import { Partager } from "./Partager";
 import { PieceCarte } from "./PieceCarte";
 import styles from "./FichePiece.module.css";
 
-type Props = { piece: Piece; archetype?: Archetype; chapitre?: Chapitre; voisines: Piece[]; whatsapp: string; acompte: number; mots: MotsAchat; rdv: boolean };
+type Props = { piece: Piece; archetype?: Archetype; chapitre?: Chapitre; voisines: Piece[]; whatsapp: string; acompte: number; mots: MotsAchat; rdv: boolean; essayage: boolean };
 
-export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, acompte, mots, rdv }: Props) {
+export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, acompte, mots, rdv, essayage }: Props) {
   const { nom, note } = nomPiece(piece.name);
   const question = encodeURIComponent(`Bonjour FANG, j'ai une question sur ${nom}.`);
   const attente = chapitre && !estOuvert(chapitre) ? `le ${new Date(chapitre.opensAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Dakar" })}` : null;
@@ -31,6 +32,7 @@ export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, aco
             {chapitre ? <p>Chapitre <Link href={`/chapitres/${chapitre.slug}`}>{chapitre.name}</Link></p> : null}
           </div>
           <Achat piece={piece} nom={nom} acompte={acompte} mots={mots} precommande={attente} rdv={rdv} />
+          {piece.essai !== false ? <EssayerPiece slug={piece.slug} nom={nom} ouvert={essayage} /> : null}
           <a className={styles.question} href={`https://wa.me/${whatsapp}?text=${question}`}>Poser une question sur WhatsApp</a>
           <Partager nom={nom} className={styles.question} />
           <div className={styles.dit}>
