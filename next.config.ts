@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
         ],
       },
       // Les pages personnelles reçoivent la leur, plus stricte, dans src/middleware.ts
-      { source: "/((?!compte|equipe|avance).*)", headers: [{ key: "Content-Security-Policy", value: politique(supabase?.origin ?? "", null, process.env.NODE_ENV === "development") }] },
+      { source: "/((?!compte|equipe|avance|suivi).*)", headers: [{ key: "Content-Security-Policy", value: politique(supabase?.origin ?? "", null, process.env.NODE_ENV === "development") }] },
       { source: "/:dossier(models|photos|fonts|video|audio)/:reste*", headers: UN_AN },
     ];
   },

@@ -7,7 +7,7 @@ const CLE = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 /** Pages personnelles et envois : session tenue à jour, et politique de sécurité signée pour chaque visite. */
 export async function middleware(req: NextRequest) {
-  const page = /^\/(compte|equipe|avance)(\/|$)/.test(req.nextUrl.pathname);
+  const page = /^\/(compte|equipe|avance|suivi)(\/|$)/.test(req.nextUrl.pathname);
   const nonce = page ? btoa(crypto.randomUUID()) : null;
   const csp = nonce ? politique(SUPABASE, nonce, process.env.NODE_ENV === "development") : null;
   const suivant = () => {
@@ -37,4 +37,4 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/compte/:path*", "/equipe/:path*", "/avance/:path*", "/auth/:path*", "/api/:path*"] };
+export const config = { matcher: ["/compte/:path*", "/equipe/:path*", "/avance/:path*", "/suivi/:path*", "/auth/:path*", "/api/:path*"] };

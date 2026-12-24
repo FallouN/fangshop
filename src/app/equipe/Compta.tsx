@@ -35,7 +35,7 @@ export function Compta() {
       <h1>Compta</h1>
       <div className={styles.enligne}>
         <label className="champ"><span>Mois</span><select value={m} onChange={(e) => setM(e.target.value)}>{liste.map((x) => <option key={x} value={x}>{nomMois(x)}</option>)}<option value="">Depuis le début</option></select></label>
-        <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv(`ventes-fang-${m || "tout"}`, [["Date", "Commande", "Client", "Pièces", "Moyen", "Référence", "Reçu", "Frais", "Livraison", "Réduction", "Total commande", "Statut"], ...paiements.map((p) => [jour(p.date), p.c.number, p.c.client, p.c.lignes.map((l) => `${l.qty} ${l.titre}`).join(", "), MOYENS[p.moyen], p.ref, p.montant, p.frais, p.c.shipping_xof, p.c.discount_xof, p.c.total_xof, p.c.status])])}>Ventes pour Excel</button>
+        <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv(`ventes-fang-${m || "tout"}`, [["Date", "Commande", "Vendue", "Client", "Pièces", "Moyen", "Référence", "Reçu", "Frais", "Livraison", "Réduction", "Total commande", "Statut"], ...paiements.map((p) => [jour(p.date), p.c.number, p.c.canal === "comptoir" ? "Boutique" : "Site", p.c.client ?? p.c.shipping_address?.nom, p.c.lignes.map((l) => `${l.qty} ${l.titre}`).join(", "), MOYENS[p.moyen], p.ref, p.montant, p.frais, p.c.shipping_xof, p.c.discount_xof, p.c.total_xof, p.c.status])])}>Ventes pour Excel</button>
         <button type="button" className="bouton bouton--sombre" onClick={() => telechargerCsv(`depenses-fang-${m || "tout"}`, [["Date", "Catégorie", "Détail", "Montant"], ...depenses.map((d) => [jour(d.spent_on), d.category, d.label, d.amount_xof])])}>Dépenses pour Excel</button>
         {m ? <button type="button" className="bouton" onClick={() => setRapport(true)}>Rapport du mois</button> : null}
       </div>
@@ -53,7 +53,7 @@ export function Compta() {
       </form>
 
       <div className={styles.deux}>
-        <section><h2>Reçu</h2>{paiements.length ? <ul className={styles.liste}>{paiements.map((p) => <li key={p.moyen + p.ref}><span><b>{p.c.number}, {p.c.client}</b>{jour(p.date)}, {MOYENS[p.moyen]}, {p.ref}{p.c.status === "remboursee" ? ", remboursé" : ""}</span><b>{prix(p.montant)}</b></li>)}</ul> : <p className={styles.dit}>Aucun paiement enregistré.</p>}</section>
+        <section><h2>Reçu</h2>{paiements.length ? <ul className={styles.liste}>{paiements.map((p) => <li key={p.moyen + p.ref}><span><b>{p.c.number}, {p.c.client ?? p.c.shipping_address?.nom}</b>{jour(p.date)}, {MOYENS[p.moyen]}, {p.ref}{p.c.status === "remboursee" ? ", remboursé" : ""}</span><b>{prix(p.montant)}</b></li>)}</ul> : <p className={styles.dit}>Aucun paiement enregistré.</p>}</section>
         <section><h2>Dépenses</h2>{depenses.length ? <ul className={styles.liste}>{depenses.map((d) => <li key={d.id}><span><b>{d.label}</b>{jour(d.spent_on)}, {d.category}</span><b>{prix(d.amount_xof)}</b><button type="button" className="bouton bouton--sombre" onClick={() => void enregistrer((db) => db.from("boutique_expenses").delete().eq("id", d.id), "Dépense retirée.")}>Retirer</button></li>)}</ul> : <p className={styles.dit}>Aucune dépense notée.</p>}</section>
       </div>
     </>

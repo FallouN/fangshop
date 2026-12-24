@@ -45,6 +45,7 @@ a.cache:focus { position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem; width:
 .champ input:not([type="checkbox"]):not([type="file"]):not([type="color"]), .champ select, .champ textarea {
   width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem; border: 0; border-radius: 0; background: var(--ombre); color: var(--creme); font-size: 1rem;
 }
+.champ :is([type="date"], [type="time"], [type="datetime-local"]) { color-scheme: dark; }
 .champ textarea { min-height: 5.5rem; resize: vertical; line-height: 1.5; }
 .champ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23f0e8d3'%3E%3Cpath d='M0 0h12L6 8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem; }
 .case { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-size: 0.95rem; cursor: pointer; }

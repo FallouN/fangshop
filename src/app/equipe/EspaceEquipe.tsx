@@ -5,6 +5,8 @@ import { supabaseNavigateur } from "@/lib/supabase/client";
 import { AtelierProvider } from "./atelier";
 import { DoubleAuth } from "./DoubleAuth";
 import { Aujourdhui } from "./Aujourdhui";
+import { Comptoir } from "./Comptoir";
+import { RendezVousEquipe } from "./RendezVousEquipe";
 import { Commandes } from "./Commandes";
 import { Photos } from "./Photos";
 import { Pieces } from "./Pieces";
@@ -25,26 +27,28 @@ import { ROLES, type Role } from "./types";
 import styles from "./equipe.module.css";
 
 type Etat = { connecte: boolean; role: Role | null; nom: string; aal: string; facteur: string | null };
-type Onglet = { id: string; label: string; roles: Role[]; Vue: () => React.ReactNode };
+type Onglet = { id: string; label: string; groupe: string; roles: Role[]; Vue: () => React.ReactNode };
 const TOUS: Role[] = ["admin", "cm", "compta"], VENTE: Role[] = ["admin", "cm"], ADMIN: Role[] = ["admin"];
 const ONGLETS: Onglet[] = [
-  { id: "accueil", label: "Aujourd'hui", roles: TOUS, Vue: Aujourdhui },
-  { id: "commandes", label: "Commandes", roles: TOUS, Vue: Commandes },
-  { id: "clients", label: "Clients", roles: VENTE, Vue: Clients },
-  { id: "vendre", label: "Vendre", roles: VENTE, Vue: Vendre },
-  { id: "calendrier", label: "Calendrier", roles: VENTE, Vue: Calendrier },
-  { id: "photos", label: "Photos", roles: VENTE, Vue: Photos },
-  { id: "pieces", label: "Pièces et stock", roles: VENTE, Vue: Pieces },
-  { id: "tissus", label: "Tissus", roles: VENTE, Vue: Tissus },
-  { id: "chapitres", label: "Chapitres", roles: VENTE, Vue: Chapitres },
-  { id: "archetypes", label: "Archétypes", roles: VENTE, Vue: Archetypes },
-  { id: "pages", label: "Pages et journal", roles: VENTE, Vue: Pages },
-  { id: "textes", label: "Textes", roles: ADMIN, Vue: Textes },
-  { id: "questionnaire", label: "Questionnaire", roles: ADMIN, Vue: QuestionnaireEquipe },
-  { id: "apparence", label: "Apparence", roles: ADMIN, Vue: Apparence },
-  { id: "compta", label: "Compta", roles: ["admin", "compta"], Vue: Compta },
-  { id: "reglages", label: "Réglages", roles: ADMIN, Vue: Reglages },
-  { id: "equipe", label: "Équipe", roles: ADMIN, Vue: Equipe },
+  { id: "accueil", label: "Aujourd'hui", groupe: "Chaque jour", roles: TOUS, Vue: Aujourdhui },
+  { id: "comptoir", label: "Comptoir", groupe: "Chaque jour", roles: VENTE, Vue: Comptoir },
+  { id: "commandes", label: "Commandes", groupe: "Chaque jour", roles: TOUS, Vue: Commandes },
+  { id: "rendezvous", label: "Rendez vous", groupe: "Chaque jour", roles: VENTE, Vue: RendezVousEquipe },
+  { id: "clients", label: "Clients", groupe: "Chaque jour", roles: VENTE, Vue: Clients },
+  { id: "pieces", label: "Pièces et stock", groupe: "Les pièces", roles: VENTE, Vue: Pieces },
+  { id: "tissus", label: "Tissus", groupe: "Les pièces", roles: VENTE, Vue: Tissus },
+  { id: "photos", label: "Photos", groupe: "Les pièces", roles: VENTE, Vue: Photos },
+  { id: "chapitres", label: "Chapitres", groupe: "Les pièces", roles: VENTE, Vue: Chapitres },
+  { id: "archetypes", label: "Archétypes", groupe: "Les pièces", roles: VENTE, Vue: Archetypes },
+  { id: "vendre", label: "Vendre", groupe: "Faire venir", roles: VENTE, Vue: Vendre },
+  { id: "calendrier", label: "Calendrier", groupe: "Faire venir", roles: VENTE, Vue: Calendrier },
+  { id: "pages", label: "Pages et journal", groupe: "Le site", roles: VENTE, Vue: Pages },
+  { id: "textes", label: "Textes", groupe: "Le site", roles: ADMIN, Vue: Textes },
+  { id: "questionnaire", label: "Questionnaire", groupe: "Le site", roles: ADMIN, Vue: QuestionnaireEquipe },
+  { id: "apparence", label: "Apparence", groupe: "Le site", roles: ADMIN, Vue: Apparence },
+  { id: "compta", label: "Compta", groupe: "Gérer", roles: ["admin", "compta"], Vue: Compta },
+  { id: "reglages", label: "Réglages", groupe: "Gérer", roles: ADMIN, Vue: Reglages },
+  { id: "equipe", label: "Équipe", groupe: "Gérer", roles: ADMIN, Vue: Equipe },
 ];
 
 export function EspaceEquipe() {
@@ -98,7 +102,7 @@ function Coquille({ role, nom }: { role: Role; nom: string }) {
       <aside className={styles.barre}>
         <p><b>{nom}</b>{ROLES[role]}</p>
         <nav aria-label="Outils de l'équipe">
-          {permis.map((o) => <a key={o.id} href={`#${o.id}`} aria-current={actif === o.id ? "page" : undefined}>{o.label}</a>)}
+          {[...new Set(permis.map((o) => o.groupe))].map((g) => <div key={g}><b>{g}</b>{permis.filter((o) => o.groupe === g).map((o) => <a key={o.id} href={`#${o.id}`} aria-current={actif === o.id ? "page" : undefined}>{o.label}</a>)}</div>)}
         </nav>
         <button type="button" onClick={async () => { await db.auth.signOut(); window.location.assign("/"); }}>Me déconnecter</button>
       </aside>

@@ -3,6 +3,7 @@ import { commandeSchema, type Devis } from "@/lib/commande";
 import { lireJson, reponseErreur } from "@/lib/api";
 import { getCatalogue } from "@/lib/catalogue";
 import { prix } from "@/lib/format";
+import { SITE } from "@/lib/site";
 import { supabaseServeur } from "@/lib/supabase/server";
 
 /** Enregistre la commande dans la base, puis prépare le message WhatsApp avec les montants de la base. */
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   });
   if (error) return reponseErreur(error);
 
-  const d = data as Devis & { number: string };
+  const d = data as Devis & { number: string; suivi: string };
   const { whatsapp } = await getCatalogue();
   const message = [
     `Bonjour FANG, voici ma commande ${d.number} :`,
@@ -28,6 +29,7 @@ export async function POST(req: Request) {
     `Total : ${prix(d.totalXof)}${d.livraisonXof === null ? " sans la livraison" : ""}`,
     `${client.nom}, ${client.telephone}, ${[client.adresse, client.ville].filter(Boolean).join(", ")}`,
     client.note,
+    `Suivi : ${SITE}/suivi/${d.suivi}`,
   ].filter(Boolean).join("\n");
 
   return NextResponse.json({ ...d, whatsappUrl: `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` }, { headers: { "Cache-Control": "no-store" } });

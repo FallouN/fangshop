@@ -37,7 +37,7 @@ export default async function PagePiece({ params }: { params: Params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, "\\u003c") }} />
-      <FichePiece piece={piece} archetype={archetypeDe(piece)} chapitre={chapters.find((c) => c.id === piece.chapterId)} voisines={proches} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} mots={{ commande: t("piece.commande"), mesure: t("piece.mesure"), tissu: t("piece.tissu") }} />
+      <FichePiece piece={piece} archetype={archetypeDe(piece)} chapitre={chapters.find((c) => c.id === piece.chapterId)} voisines={proches} whatsapp={whatsapp} acompte={reglages.acompte_pourcent ?? 0} rdv={reglages.rdv_ouverts === 1} mots={{ commande: t("piece.commande"), mesure: t("piece.mesure"), tissu: t("piece.tissu") }} />
     </>
   );
 }

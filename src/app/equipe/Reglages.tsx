@@ -25,7 +25,7 @@ export function Reglages() {
         <button type="submit" className="bouton" disabled={!textesChanges.length}>Enregistrer les textes</button>
       </form>
       <form className={styles.editeur} onSubmit={(e) => { e.preventDefault(); void enregistrer((db) => Promise.all(reglagesChanges.map((x) => db.from("boutique_reglages").update({ valeur: entier(r[x.cle]) }).eq("cle", x.cle))), "Réglages enregistrés."); }}>
-        <fieldset className={styles.groupe}><legend>Points, drops et cartes</legend>
+        <fieldset className={styles.groupe}><legend>Points, drops, cartes, rendez vous et retours</legend>
           {a.reglages.map((x) => <label key={x.cle} className="champ"><span>{x.libelle}</span><input inputMode="numeric" value={r[x.cle]} onChange={(e) => setR({ ...r, [x.cle]: e.target.value })} maxLength={7} /></label>)}
         </fieldset>
         <button type="submit" className="bouton" disabled={!reglagesChanges.length || reglagesChanges.some((x) => entier(r[x.cle]) === null)}>Enregistrer les réglages</button>

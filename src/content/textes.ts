@@ -36,6 +36,8 @@ export const TEXTES: Texte[] = [
   ...g("Autres pages", [
     ["contact.titre", "Contact, titre", "Écrire à l'atelier"],
     ["contact.phrase", "Contact, phrase", "Une question sur une pièce, une taille, une commande ou le sur mesure : on répond sur WhatsApp.", true],
+    ["rdv.titre", "Rendez vous, titre", "Passe nous voir à Ouakam"],
+    ["rdv.phrase", "Rendez vous, phrase", "Pour essayer une pièce, faire prendre tes mesures ou retirer ta commande.", true],
     ["recherche.note", "Recherche par photo", "Tu as vu une pièce sur Instagram ou dans un statut ? Donne la capture. L'image reste sur ton téléphone.", true],
     ["journal.titre", "Journal, titre", "Le journal"],
     ["journal.phrase", "Journal, phrase", "Ce qui se passe à l'atelier, entre deux chapitres.", true],

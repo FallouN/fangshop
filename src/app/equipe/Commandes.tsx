@@ -4,21 +4,34 @@ import Image from "next/image";
 import { photo, prix } from "@/lib/format";
 import { useAtelier } from "./atelier";
 import { Facture } from "./Facture";
+import { ETAPES, GENRES, type Etape } from "@/lib/suivi";
+import { lireMesures, manquantes } from "@/lib/mesures";
 import { useVentes } from "./useVentes";
-import { entier, jour, MOYENS, STATUTS, wa, type CommandeA } from "./types";
+import { entier, jour, MOYENS, STATUTS, wa, type CommandeA, type RetourA } from "./types";
 import styles from "./equipe.module.css";
 
-const SUIVANT: Record<string, [string, string]> = { payee: ["en_preparation", "Commencer à l'atelier"], en_preparation: ["expediee", "Marquer expédiée"], expediee: ["livree", "Marquer livrée"] };
-const FILTRES = [["ouvertes", "À traiter"], ["en_attente", "En attente"], ["payee", "Payées"], ["en_preparation", "À l'atelier"], ["expediee", "Expédiées"], ["livree", "Livrées"], ["annulee", "Annulées"], ["", "Toutes"]] as const;
+/** Le geste suivant, selon l'endroit où en est la commande. */
+function suivant(c: CommandeA, recu: number): { etape?: Etape; statut?: string; label: string } | null {
+  if (c.status === "en_attente") return recu > 0 ? { etape: "coupe", label: "Commencer avec l'acompte" } : null;
+  if (c.status === "payee") return { etape: "coupe", label: "Commencer à l'atelier" };
+  if (c.status === "expediee") return { statut: "livree", label: "Marquer livrée" };
+  if (c.status !== "en_preparation") return null;
+  if (c.etape === "prete") return c.shipping_zone === "retrait" ? { statut: "livree", label: "Remise au client" } : { statut: "expediee", label: "Marquer expédiée" };
+  return c.etape === "couture" ? { etape: "prete", label: "Elle est prête" } : { etape: "couture", label: "Passer à la couture" };
+}
+const FILTRES = [["ouvertes", "À traiter"], ["en_attente", "En attente"], ["payee", "Payées"], ["en_preparation", "À l'atelier"], ["expediee", "Expédiées"], ["retours", "Retouches et échanges"], ["livree", "Livrées"], ["annulee", "Annulées"], ["", "Toutes"]] as const;
+const jourLong = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 const message = (c: CommandeA) => {
   const debut = `Bonjour ${(c.shipping_address?.nom ?? c.client ?? "").split(" ")[0]}, ici FANG. `;
+  const lien = `\n\nPour la suivre : ${window.location.origin}/suivi/${c.suivi_code}`;
+  const pret = c.pret_le ? ` Elle est prévue pour ${jourLong(c.pret_le)}.` : "";
   return debut + ({
     en_attente: `Ta commande ${c.number} est prête à être lancée. Le total est de ${prix(c.total_xof)}.`,
     payee: `Ton paiement pour ${c.number} est bien reçu, merci. L'atelier commence.`,
-    en_preparation: `Ta commande ${c.number} est à l'atelier.`,
+    en_preparation: c.etape === "prete" ? `Ta commande ${c.number} est prête.${c.shipping_zone === "retrait" ? " Elle t'attend à la boutique de Ouakam." : ""}` : `Ta commande ${c.number} est à l'atelier.${pret}`,
     expediee: `Ta commande ${c.number} est en route.`,
     livree: `Ta commande ${c.number} est arrivée. Comment tu la portes ?`,
-  }[c.status] ?? "");
+  }[c.status] ?? "") + lien;
 };
 
 export function Commandes() {
@@ -28,7 +41,7 @@ export function Commandes() {
   const [facture, setFacture] = useState<CommandeA | null>(null);
   const liste = useMemo(() => {
     const q = cherche.trim().toLowerCase();
-    return (v?.commandes ?? []).filter((c) => (filtre === "ouvertes" ? !["livree", "annulee", "remboursee"].includes(c.status) : !filtre || c.status === filtre))
+    return (v?.commandes ?? []).filter((c) => (filtre === "retours" ? c.retours.some((r) => ["nouvelle", "acceptee"].includes(r.statut)) : filtre === "ouvertes" ? !["livree", "annulee", "remboursee"].includes(c.status) : !filtre || c.status === filtre))
       .filter((c) => !q || [c.number, c.client, c.telephone, c.shipping_address?.nom, c.shipping_address?.ville].some((x) => x?.toLowerCase().includes(q)));
   }, [v, filtre, cherche]);
 
@@ -54,23 +67,25 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
   const recu = c.paiements.reduce((n, p) => n + p.montant, 0);
   const tel = c.shipping_address?.telephone ?? c.telephone;
   const zone = a.zones.find((z) => z.id === c.shipping_zone);
-  const suivant = SUIVANT[c.status];
+  const suite = suivant(c, recu);
+  const [pret, setPret] = useState(c.pret_le ?? "");
+  const etape = (e: Etape) => void enregistrer((db) => db.rpc("boutique_commande_etape", { p_id: c.id, p_etape: e }), `${c.number} : ${ETAPES[e].toLowerCase()}.`);
   const statut = (s: string, ok: string) => void enregistrer((db) => db.rpc("boutique_commande_suivre", { p_id: c.id, p_statut: s }), ok);
   const finie = ["annulee", "remboursee"].includes(c.status);
 
   return (
     <article className={styles.fiche}>
-      <header><h2>{c.number}</h2><b data-statut={c.status}>{STATUTS[c.status]}</b><span>{jour(c.created_at, true)}</span></header>
-      <p><b>{c.shipping_address?.nom ?? c.client}</b>, {[c.shipping_address?.adresse, c.shipping_address?.ville].filter(Boolean).join(", ")}</p>
+      <header><h2>{c.number}</h2><b data-statut={c.status}>{c.status === "en_preparation" ? ETAPES[c.etape ?? "coupe"] : STATUTS[c.status]}</b><span>{jour(c.created_at, true)}{c.canal === "comptoir" ? ", à la boutique" : ""}</span></header>
+      <p><b>{c.shipping_address?.nom ?? c.client}</b>{[c.shipping_address?.adresse, c.shipping_address?.ville].filter(Boolean).map((x) => `, ${x}`).join("")}</p>
       <ul className={styles.lignes}>
         {c.lignes.map((l, i) => (
           <li key={i}>{l.image ? <Image src={photo(l.image)} alt="" width={56} height={84} sizes="56px" /> : <i />}<div><b>{l.qty > 1 ? `${l.qty} x ` : ""}{l.titre}</b><p>{l.surMesure ? "À ses mesures" : `Taille ${l.taille}`}{l.tissu ? `, en ${l.tissu}` : ""}{l.prenom ? `, prénom en Ohaso : ${l.prenom}` : ""}</p></div><span>{prix(l.prix * l.qty)}</span></li>
         ))}
       </ul>
-      {c.mesures ? <p className={styles.dit}>Mesures : {Object.entries(c.mesures).map(([k, x]) => `${k} ${x}`).join(", ")}</p> : c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Mesures à demander au client.</p> : null}
+      {c.mesures ? <p className={styles.dit}>Mesures : {lireMesures(c.mesures)}.{c.lignes.some((l) => l.surMesure) && manquantes(c.mesures) ? ` Il en manque ${manquantes(c.mesures)} pour la fiche complète.` : ""}</p> : c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Il manque ses mesures. <a href="#clients">Les noter dans sa fiche</a></p> : null}
       {c.notes ? <p className="message">{c.notes}</p> : null}
       <p>{[c.discount_xof ? `Réduction ${prix(c.discount_xof)}${c.promo_code ? ` (${c.promo_code})` : ""}` : "", zone ? `${zone.nom} : ${c.shipping_xof ? prix(c.shipping_xof) : zone.prix_xof === null ? "prix à fixer" : "gratuit"}` : "", c.source ? `Venue du lien ${a.liens.find((x) => x.code === c.source)?.nom ?? c.source}` : ""].filter(Boolean).join(". ")}</p>
-      <p className={styles.somme}><b>{prix(c.total_xof)}</b>{recu > 0 ? <span>{recu >= c.total_xof ? `Payée, ${c.paiements.map((p) => MOYENS[p.moyen]).join(" et ")}` : `${prix(recu)} reçus, reste ${prix(c.total_xof - recu)}`}</span> : null}</p>
+      <p className={styles.somme}><b>{prix(c.total_xof)}</b>{recu > 0 ? <span>{recu >= c.total_xof ? `Payée, ${[...new Set(c.paiements.map((p) => MOYENS[p.moyen]))].join(" et ")}` : `${prix(recu)} reçus, reste ${prix(c.total_xof - recu)}`}</span> : null}</p>
 
       {vend && c.status === "en_attente" && c.shipping_zone !== "retrait" ? (
         <form className={styles.enligne} onSubmit={(e) => { e.preventDefault(); void enregistrer((db) => db.rpc("boutique_livraison_fixer", { p_id: c.id, p_prix: entier(liv) }), "Prix de livraison enregistré."); }}>
@@ -78,6 +93,14 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
           <button type="submit" className="bouton bouton--sombre" disabled={entier(liv) === null}>Fixer</button>
         </form>
       ) : null}
+
+      {vend && ["payee", "en_preparation"].includes(c.status) && c.etape !== "prete" ? (
+        <form className={styles.enligne} onSubmit={(e) => { e.preventDefault(); void enregistrer((db) => db.rpc("boutique_commande_jour", { p_id: c.id, p_jour: pret }), "Jour enregistré. Le client le voit dans son suivi."); }}>
+          <label className="champ"><span>Prête pour le</span><input type="date" value={pret} onChange={(e) => setPret(e.target.value)} /></label>
+          <button type="submit" className="bouton bouton--sombre" disabled={!pret || pret === c.pret_le}>Enregistrer</button>
+        </form>
+      ) : null}
+      {vend ? c.retours.map((r) => <Retour key={r.id} r={r} />) : null}
 
       {encaisser ? (
         <form className={styles.encaisser} onSubmit={(e) => {
@@ -93,8 +116,10 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
       ) : null}
 
       <footer>
-        {suivant && vend ? <button type="button" className="bouton" onClick={() => statut(suivant[0], `${c.number} : ${STATUTS[suivant[0]].toLowerCase()}.`)}>{suivant[1]}</button> : null}
-        {!finie && recu < c.total_xof ? <button type="button" className={`bouton ${suivant ? "bouton--sombre" : ""}`} onClick={() => setEncaisser((x) => !x)}>{encaisser ? "Fermer" : "Encaisser"}</button> : null}
+        {suite && vend ? <button type="button" className="bouton" onClick={() => (suite.etape ? etape(suite.etape) : statut(suite.statut!, `${c.number} : ${STATUTS[suite.statut!].toLowerCase()}.`))}>{suite.label}</button> : null}
+        {vend && (c.status === "payee" || (c.status === "en_preparation" && c.etape === "coupe")) ? <button type="button" className="bouton bouton--sombre" onClick={() => etape("prete")}>Déjà prête</button> : null}
+        {vend && c.status === "en_preparation" && c.etape !== "coupe" ? <button type="button" className="bouton bouton--sombre" onClick={() => etape(c.etape === "prete" ? "couture" : "coupe")}>Étape précédente</button> : null}
+        {!finie && recu < c.total_xof ? <button type="button" className={`bouton ${suite ? "bouton--sombre" : ""}`} onClick={() => setEncaisser((x) => !x)}>{encaisser ? "Fermer" : "Encaisser"}</button> : null}
         {tel && vend ? <a className="bouton bouton--sombre" href={wa(tel, message(c))} target="_blank" rel="noopener noreferrer">WhatsApp</a> : null}
         <button type="button" className="bouton bouton--sombre" onClick={voirFacture}>Facture</button>
         {vend && !finie ? (annuler
@@ -102,5 +127,25 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
           : <button type="button" className="bouton bouton--sombre" onClick={() => setAnnuler(true)}>Annuler</button>) : null}
       </footer>
     </article>
+  );
+}
+
+/** Une retouche ou un échange demandé depuis le suivi. La réponse écrite ici s'affiche chez le client. */
+function Retour({ r }: { r: RetourA }) {
+  const { enregistrer } = useAtelier();
+  const [mot, setMot] = useState(r.reponse ?? "");
+  const repondre = (s: string, ok: string) => void enregistrer((db) => db.rpc("boutique_retour_repondre", { p_id: r.id, p_statut: s, p_reponse: mot }), ok);
+  const ouverte = r.statut === "nouvelle" || r.statut === "acceptee";
+  return (
+    <div className={styles.retourFiche}>
+      <p><b>{GENRES[r.genre]}, {jour(r.created_at)}{ouverte ? "" : r.statut === "refusee" ? ", refusé" : ", fait"}</b><br />{r.message}</p>
+      {ouverte ? <>
+        <label className="champ"><span>Ta réponse, le client la lit dans son suivi</span><textarea rows={2} value={mot} maxLength={1000} onChange={(e) => setMot(e.target.value)} /></label>
+        <div className={styles.enligne}>
+          {r.statut === "nouvelle" ? <button type="button" className="bouton" onClick={() => repondre("acceptee", "Demande acceptée.")}>Accepter</button> : <button type="button" className="bouton" onClick={() => repondre("terminee", "C'est fait.")}>C&apos;est fait</button>}
+          <button type="button" className="bouton bouton--sombre" onClick={() => repondre("refusee", "Demande refusée.")}>Refuser</button>
+        </div>
+      </> : r.reponse ? <p>{r.reponse}</p> : null}
+    </div>
   );
 }

@@ -1,3 +1,5 @@
+import type { Horaire } from "@/lib/rdv";
+import type { Etape } from "@/lib/suivi";
 import type { MesuresPiece } from "@/lib/types";
 
 export type Role = "admin" | "cm" | "compta";
@@ -38,8 +40,12 @@ export type CommandeA = {
   id: string; number: string; status: string; subtotal_xof: number; discount_xof: number; shipping_xof: number; total_xof: number; promo_code: string | null; shipping_zone: string | null;
   shipping_address: { nom?: string; telephone?: string; ville?: string; adresse?: string } | null; payment_method: string | null; notes: string | null; source: string | null; created_at: string;
   client: string | null; telephone: string | null; mesures: Record<string, number> | null; paiements: Paiement[];
+  canal: "site" | "comptoir"; etape: Etape | null; pret_le: string | null; suivi_code: string; customer_id: string | null; retours: RetourA[];
   lignes: { titre: string; taille: string; qty: number; prix: number; surMesure: boolean; prenom: string | null; tissu: string | null; image: string | null }[];
 };
+export type RetourA = { id: string; genre: string; message: string; statut: string; reponse: string | null; created_at: string };
+export type RdvA = { id: string; motif: string; debut: string; minutes: number; nom: string; telephone: string; note: string | null; statut: "prevu" | "venu" | "absent" | "annule" };
+export type Agenda = { rdv: RdvA[]; horaires: Horaire[]; fermetures: string[] };
 export type Depense = { id: string; spent_on: string; category: string; label: string; amount_xof: number };
 export type Ventes = { commandes: CommandeA[]; depenses: Depense[] };
 export type ClientA = {
@@ -53,9 +59,9 @@ export const MOYENS: Record<string, string> = { wave: "Wave", orange_money: "Ora
 export const ROLES: Record<Role, string> = { admin: "Admin", cm: "CM et ventes", compta: "Comptabilité" };
 export const jour = (d: string, heure = false) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", ...(heure ? { hour: "2-digit", minute: "2-digit" } : {}), timeZone: "Africa/Dakar" });
 /** wa.me veut le numéro complet : un numéro sénégalais écrit sans indicatif reçoit le 221. */
+export const telComplet = (tel: string) => { const n = tel.replace(/\D/g, "").replace(/^00/, ""); return n.length === 9 && /^[37]/.test(n) ? `221${n}` : n; };
 export const wa = (tel: string, texte = "") => {
-  const n = tel.replace(/\D/g, "").replace(/^00/, "");
-  return `https://wa.me/${n.length === 9 && /^[37]/.test(n) ? `221${n}` : n}${texte ? `?text=${encodeURIComponent(texte)}` : ""}`;
+  return `https://wa.me/${telComplet(tel)}${texte ? `?text=${encodeURIComponent(texte)}` : ""}`;
 };
 export const enSlug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 export const entier = (s: string): number | null => (/^\d{1,9}$/.test(s.replace(/\s/g, "")) ? Number(s.replace(/\s/g, "")) : null);

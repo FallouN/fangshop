@@ -9,7 +9,7 @@ import type { Zone } from "@/lib/types";
 import { lireConnecte } from "@/lib/supabase/leger";
 import styles from "./panier.module.css";
 
-type Faite = Devis & { number: string; whatsappUrl: string };
+type Faite = Devis & { number: string; suivi: string; whatsappUrl: string };
 type Moi = { nom: string; telephone: string | null; points: number };
 const VIDE = { nom: "", telephone: "", ville: "", adresse: "", note: "" };
 
@@ -96,7 +96,7 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
         <p className="chapeau">{mots.fait}{faite.livraisonXof === null ? " Le prix de la livraison te sera donné avant de payer." : ""}</p>
         <p className={styles.montant}>{prix(faite.totalXof)}{faite.livraisonXof === null ? <span>sans la livraison</span> : null}</p>
         {consigne ? <p className="message">{consigne}</p> : null}
-        <div className="rangee"><a href={faite.whatsappUrl} className="bouton">Envoyer sur WhatsApp</a></div>
+        <div className="rangee"><a href={faite.whatsappUrl} className="bouton">Envoyer sur WhatsApp</a><a href={`/suivi/${faite.suivi}`} className="bouton bouton--sombre">Suivre ma commande</a></div>
         <p className={styles.apres}>Pendant que ta pièce se prépare, <a href="https://fangunivers.com">entre dans FANG Univers</a>.{moi ? null : <> Ou <Link href="/compte">crée ton compte</Link> pour gagner des points sur tes prochaines commandes.</>}</p>
       </div>
     );

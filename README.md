@@ -30,6 +30,10 @@ Projet Supabase Ohaso, partagé avec FANG Univers pour n'avoir qu'un compte. Tou
 - Aucune clé secrète n'est utilisée, ni dans le code, ni sur Vercel.
 
 - Chaque texte, page, pièce, chapitre et archétype garde ses 30 dernières versions (`boutique_versions`).
+- Une vente au comptoir (`boutique_vendre`) porte une clé : envoyée deux fois, elle ne compte qu'une fois.
+- Le lien de suivi (`/suivi/…`) s'ouvre sans compte et ne montre ni nom, ni numéro, ni adresse.
+- Rendez vous et retouches sont fermés tant que l'équipe n'a pas mis les horaires et les jours (Réglages).
+- La fiche de mesures est dans `src/lib/mesures.ts` ; la base refuse toute autre clé (`boutique_mesures_valables`).
 - Une migration s'applique avant la mise en ligne du code qui s'en sert.
 
 ## Photos

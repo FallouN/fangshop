@@ -23,7 +23,7 @@
 .vignettes { display: flex; gap: 0.25rem; min-width: 4rem; }
 .vignettes img { width: 4rem; height: 6rem; object-fit: cover; }
 .mouvements li { display: flex; justify-content: space-between; gap: 1rem; }
-.six { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 0.5rem; }
+.intro { max-width: 38rem; margin-bottom: 1.4rem; }
 .apercu { margin-top: 0.8rem; font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1.25; color: var(--ciel); overflow-wrap: anywhere; }
 .carte { display: grid; align-content: space-between; max-width: 25rem; aspect-ratio: 1.6; margin-top: 1rem; padding: 1.3rem; background: var(--terracotta); color: #fff8e8; overflow: hidden; }
 .carte > p:first-child { font-size: 4rem; line-height: 1.1; }

@@ -15,7 +15,7 @@ const CHAMPS = [["poitrine", "Poitrine"], ["taille", "Taille"], ["hanches", "Han
 
 export type MotsAchat = { commande: string; mesure: string; tissu: string };
 
-export function Achat({ piece, nom, acompte, mots, precommande }: { piece: Piece; nom: string; acompte: number; mots: MotsAchat; precommande: string | null }) {
+export function Achat({ piece, nom, acompte, mots, precommande, rdv }: { piece: Piece; nom: string; acompte: number; mots: MotsAchat; precommande: string | null; rdv: boolean }) {
   const { add } = useCart();
   const [variante, setVariante] = useState((piece.variants.find((v) => v.isDefault) ?? piece.variants[0]).label);
   const [tissu, setTissu] = useState(() => piece.tissus.find((x) => x.tournage) ?? piece.tissus.find((x) => x.tailles.length));
@@ -127,10 +127,11 @@ export function Achat({ piece, nom, acompte, mots, precommande }: { piece: Piece
 
       {taille && !epuisee ? (
         <p className={styles.delai}>
-          {surMesure ? `${mots.mesure}${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} L'atelier te demande tes mesures si elles ne sont pas dans ton compte.`
+          {surMesure ? `${mots.mesure}${acompte > 0 ? ` Un acompte de ${acompte} % lance le travail.` : ""} L'atelier a besoin de ta fiche de mesures.`
             : etat(taille) === "stock" ? "Prête à partir."
             : etat(taille) === "dernieres" ? "Prête à partir, il en reste très peu."
             : mots.commande}
+          {surMesure ? <> <Link href="/compte">La remplir dans mon compte</Link>{rdv ? <>, ou <Link href="/rendez-vous?pour=mesures">passer à la boutique</Link></> : null}.</> : null}
         </p>
       ) : null}
       {aide ? <p className="message message--erreur" role="alert">{aide}</p> : null}

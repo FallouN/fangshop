@@ -9,7 +9,7 @@ type Ligne = { nom: string; qte: number };
 type Tableau = {
   jour: number; semaine: number; mois: number; panierMoyen: number; enAttente: number; aPreparer: number; clients: number; depensesMois: number; fraisMois: number; pubMois: number; liensMois: number; cartes: number; cartesTotal: number;
   jours: { jour: string; total: number }[]; top: Ligne[]; archetypes: Ligne[]; tailles: Ligne[];
-  stockBas: { nom: string; taille: string; reste: number }[]; envies: { nom: string; taille: string; qte: number }[]; seuilEnvies: number;
+  stockBas: { nom: string; taille: string; reste: number }[]; envies: { nom: string; taille: string; qte: number }[]; seuilEnvies: number; aEncaisser: number; comptoirMois: number; rdvJour: number; retours: number;
 };
 
 export function Aujourdhui() {
@@ -20,6 +20,8 @@ export function Aujourdhui() {
 
   const demandees = t.envies.filter((e) => e.qte >= t.seuilEnvies);
   const aFaire = [
+    t.rdvJour && role !== "compta" ? <a key="r" href="#rendezvous">{t.rdvJour} rendez vous aujourd&apos;hui</a> : null,
+    t.retours ? <a key="x" href="#commandes">{t.retours} retouche{t.retours > 1 ? "s" : ""} ou échange{t.retours > 1 ? "s" : ""} en cours</a> : null,
     t.enAttente ? <a key="a" href="#commandes">{t.enAttente} commande{t.enAttente > 1 ? "s" : ""} en attente de paiement</a> : null,
     t.aPreparer ? <a key="b" href="#commandes">{t.aPreparer} commande{t.aPreparer > 1 ? "s" : ""} à préparer</a> : null,
     ...t.stockBas.map((s) => <a key={`s${s.nom}${s.taille}`} href="#pieces">{nomPiece(s.nom).nom} en {s.taille} : {s.reste === 0 ? "épuisée" : `il en reste ${s.reste}`}</a>),
@@ -33,6 +35,8 @@ export function Aujourdhui() {
         <p><span>Aujourd&apos;hui</span><b>{prix(t.jour)}</b></p>
         <p><span>7 jours</span><b>{prix(t.semaine)}</b></p>
         <p><span>Ce mois</span><b>{prix(t.mois)}</b></p>
+        {t.comptoirMois ? <p><span>Dont à la boutique, ce mois</span><b>{prix(t.comptoirMois)}</b></p> : null}
+        {t.aEncaisser ? <p><span>Reste à encaisser sur les commandes en cours</span><b>{prix(t.aEncaisser)}</b></p> : null}
         <p><span>Panier moyen</span><b>{prix(t.panierMoyen)}</b></p>
         {role !== "cm" ? <p><span>Reste ce mois, dépenses et frais retirés</span><b>{prix(t.mois - t.depensesMois - t.fraisMois)}</b></p> : null}
         <p><span>Clients</span><b>{t.clients}</b></p>
