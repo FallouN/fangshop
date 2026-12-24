@@ -6,6 +6,7 @@ import { useAtelier } from "./atelier";
 import { Facture } from "./Facture";
 import { ETAPES, GENRES, type Etape } from "@/lib/suivi";
 import { lireMesures, manquantes } from "@/lib/mesures";
+import { dansLaMonnaie, nomDuPays } from "@/lib/prix";
 import { useVentes } from "./useVentes";
 import { entier, jour, MOYENS, STATUTS, wa, type CommandeA, type RetourA } from "./types";
 import styles from "./equipe.module.css";
@@ -26,7 +27,7 @@ const message = (c: CommandeA) => {
   const lien = `\n\nPour la suivre : ${window.location.origin}/suivi/${c.suivi_code}`;
   const pret = c.pret_le ? ` Elle est prévue pour ${jourLong(c.pret_le)}.` : "";
   return debut + ({
-    en_attente: `Ta commande ${c.number} est prête à être lancée. Le total est de ${prix(c.total_xof)}.`,
+    en_attente: `Ta commande ${c.number} est prête à être lancée. Le total est de ${dansLaMonnaie(c.total_xof, c.devise && c.taux ? { devise: c.devise, taux: c.taux } : null)}.`,
     payee: `Ton paiement pour ${c.number} est bien reçu, merci. L'atelier commence.`,
     en_preparation: c.etape === "prete" ? `Ta commande ${c.number} est prête.${c.shipping_zone === "retrait" ? " Elle t'attend à la boutique de Ouakam." : ""}` : `Ta commande ${c.number} est à l'atelier.${pret}`,
     expediee: `Ta commande ${c.number} est en route.`,
@@ -85,6 +86,8 @@ function Fiche({ c, voirFacture }: { c: CommandeA; voirFacture: () => void }) {
       {c.mesures ? <p className={styles.dit}>Mesures : {lireMesures(c.mesures)}.{c.lignes.some((l) => l.surMesure) && manquantes(c.mesures) ? ` Il en manque ${manquantes(c.mesures)} pour la fiche complète.` : ""}</p> : c.lignes.some((l) => l.surMesure) ? <p className="message message--erreur">Il manque ses mesures. <a href="#clients">Les noter dans sa fiche</a></p> : null}
       {c.notes ? <p className="message">{c.notes}</p> : null}
       <p>{[c.discount_xof ? `Réduction ${prix(c.discount_xof)}${c.promo_code ? ` (${c.promo_code})` : ""}` : "", zone ? `${zone.nom} : ${c.shipping_xof ? prix(c.shipping_xof) : zone.prix_xof === null ? "prix à fixer" : "gratuit"}` : "", c.source ? `Venue du lien ${a.liens.find((x) => x.code === c.source)?.nom ?? c.source}` : ""].filter(Boolean).join(". ")}</p>
+      {!c.pays && c.canal === "site" ? <p className={styles.dit}>Pays de connexion inconnu : prix du Sénégal.</p> : null}
+      {c.pays && c.pays !== "SN" ? <p className={styles.dit}>Prix de ce pays : {nomDuPays(c.pays)}{c.devise && c.taux && c.devise !== "XOF" ? `, le client a vu ${dansLaMonnaie(c.total_xof, { devise: c.devise, taux: c.taux })}` : ""}.</p> : null}
       <p className={styles.somme}><b>{prix(c.total_xof)}</b>{recu > 0 ? <span>{recu >= c.total_xof ? `Payée, ${[...new Set(c.paiements.map((p) => MOYENS[p.moyen]))].join(" et ")}` : `${prix(recu)} reçus, reste ${prix(c.total_xof - recu)}`}</span> : null}</p>
 
       {vend && c.status === "en_attente" && c.shipping_zone !== "retrait" ? (

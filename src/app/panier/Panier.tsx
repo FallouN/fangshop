@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cleLigne, useCart, type Ligne } from "@/components/CartProvider";
+import { usePays } from "@/components/Prix";
 import { photo, prix } from "@/lib/format";
+import { dansLaMonnaie, nomDuPays, PAYS, prixDuPays, regleDu } from "@/lib/prix";
 import type { Devis } from "@/lib/commande";
 import type { Zone } from "@/lib/types";
 import { lireConnecte } from "@/lib/supabase/leger";
@@ -41,6 +43,12 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
   const [envoi, setEnvoi] = useState(false);
   const [faite, setFaite] = useState<Faite | null>(null);
   const tour = useRef(0);
+  const { pays, regles } = usePays();
+  const [vers, setVers] = useState("");
+  const destination = zone === "international" ? vers || (pays && pays !== "SN" && PAYS.some(([c]) => c === pays) ? pays : "") : "";
+  // La même règle que la base : le pays de livraison, sinon celui de la connexion.
+  const regle = regleDu(regles, destination || pays);
+  const montant = (xof: number) => dansLaMonnaie(xof, faite ?? devis ?? regle);
 
   useEffect(() => {
     void lireConnecte<Moi>("boutique_mon_compte").then((m) => {
@@ -56,7 +64,7 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
     if (!ready || !lines.length || faite) return;
     const n = ++tour.current;
     const t = window.setTimeout(async () => {
-      const corps = { lines: JSON.parse(cle) as unknown, zone: zone || null, points: avecPoints ? (moi?.points ?? 0) : 0 };
+      const corps = { lines: JSON.parse(cle) as unknown, zone: zone || null, destination: destination || null, points: avecPoints ? (moi?.points ?? 0) : 0 };
       let r = await envoyer<Devis>("/api/devis", { ...corps, code: code || null });
       let refus: string | null = null;
       if (r.erreur && code) { // Un mauvais code ne doit pas cacher le total
@@ -69,17 +77,18 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
       setProbleme(r.erreur ?? refus);
     }, 200);
     return () => window.clearTimeout(t);
-  }, [cle, zone, code, avecPoints, moi, ready, lines.length, faite]);
+  }, [cle, zone, destination, code, avecPoints, moi, ready, lines.length, faite]);
 
   async function commander(e: React.FormEvent) {
     e.preventDefault();
     if (!zone) { setErreur("Choisis comment tu veux recevoir ta commande."); return; }
+    if (zone === "international" && !destination) { setErreur("Choisis le pays de livraison."); return; }
     if (!conditions) { setErreur("Accepte les conditions de vente pour continuer."); return; }
     setErreur(null);
     setEnvoi(true);
     let source: string | null = null;
     try { source = window.sessionStorage.getItem("fang.source"); } catch { /* rien */ }
-    const r = await envoyer<Faite>("/api/commande", { lines: pourServeur(lines), client, conditions, zone, code: devis?.code ?? null, points: avecPoints ? (moi?.points ?? 0) : 0, source });
+    const r = await envoyer<Faite>("/api/commande", { lines: pourServeur(lines), client, conditions, zone, destination: destination || null, code: devis?.code ?? null, points: avecPoints ? (moi?.points ?? 0) : 0, source });
     setEnvoi(false);
     if (!r.data) { setErreur(r.erreur ?? null); return; }
     setFaite(r.data);
@@ -94,7 +103,7 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
       <div className="page page--texte">
         <h1 className="titre">Commande {faite.number}</h1>
         <p className="chapeau">{mots.fait}{faite.livraisonXof === null ? " Le prix de la livraison te sera donné avant de payer." : ""}</p>
-        <p className={styles.montant}>{prix(faite.totalXof)}{faite.livraisonXof === null ? <span>sans la livraison</span> : null}</p>
+        <p className={styles.montant}>{montant(faite.totalXof)}{faite.livraisonXof === null ? <span>sans la livraison</span> : null}</p>
         {consigne ? <p className="message">{consigne}</p> : null}
         <div className="rangee"><a href={faite.whatsappUrl} className="bouton">Envoyer sur WhatsApp</a><a href={`/suivi/${faite.suivi}`} className="bouton bouton--sombre">Suivre ma commande</a></div>
         <p className={styles.apres}>Pendant que ta pièce se prépare, <a href="https://fangunivers.com">entre dans FANG Univers</a>.{moi ? null : <> Ou <Link href="/compte">crée ton compte</Link> pour gagner des points sur tes prochaines commandes.</>}</p>
@@ -115,7 +124,7 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
   const champ = (nom: keyof typeof VIDE, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className="champ"><span>{label}</span><input value={client[nom]} onChange={(e) => setClient({ ...client, [nom]: e.target.value })} {...props} /></label>
   );
-  const affiche = lines.reduce((n, l) => n + l.priceXof * l.qty, 0);
+  const affiche = lines.reduce((n, l) => n + prixDuPays(l.priceXof, regle) * l.qty, 0);
 
   return (
     <div className="page">
@@ -139,7 +148,7 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
                     <button type="button" className={styles.lien} onClick={() => remove(k)}>Retirer</button>
                   </div>
                 </div>
-                <p className={styles.prix}>{prix(d?.lineTotalXof ?? l.priceXof * l.qty)}</p>
+                <p className={styles.prix}>{montant(d?.lineTotalXof ?? prixDuPays(l.priceXof, regle) * l.qty)}</p>
               </li>
             );
           })}
@@ -152,12 +161,13 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
               <label key={z.id}>
                 <input type="radio" name="zone" value={z.id} checked={zone === z.id} onChange={() => setZone(z.id)} />
                 <span>{z.nom}{z.delai ? <small>{z.delai}</small> : null}</span>
-                <b>{z.prixXof === null ? "À confirmer" : z.prixXof === 0 ? "Gratuit" : prix(z.prixXof)}</b>
+                <b>{z.prixXof === null ? "À confirmer" : z.prixXof === 0 ? "Gratuit" : montant(z.prixXof)}</b>
               </label>
             ))}
           </fieldset>
 
           <div className={styles.champs}>
+            {zone === "international" ? <label className="champ"><span>Pays de livraison</span><select value={destination} onChange={(e) => setVers(e.target.value)}><option value="">Choisir</option>{PAYS.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label> : null}
             {champ("nom", "Nom", { autoComplete: "name", maxLength: 80 })}
             {champ("telephone", "WhatsApp", { type: "tel", autoComplete: "tel", placeholder: "+221", maxLength: 20 })}
             {champ("ville", "Ville", { autoComplete: "address-level2", maxLength: 80 })}
@@ -179,12 +189,14 @@ export function Panier({ zones, consigne, whatsapp, mots }: { zones: Zone[]; con
           {probleme ? <p className="message message--erreur" role="alert">{probleme}</p> : null}
 
           <dl className={styles.total} aria-live="polite">
-            <div><dt>Pièces</dt><dd>{prix(devis?.subtotalXof ?? affiche)}</dd></div>
-            {devis?.codeXof ? <div><dt>Code {devis.code}</dt><dd>moins {prix(devis.codeXof)}</dd></div> : null}
-            {devis?.pointsXof ? <div><dt>{devis.points} points</dt><dd>moins {prix(devis.pointsXof)}</dd></div> : null}
-            {devis?.zone ? <div><dt>Livraison</dt><dd>{devis.livraisonXof === null ? "à confirmer" : devis.livraisonXof === 0 ? "gratuit" : prix(devis.livraisonXof)}</dd></div> : null}
-            <div className={styles.grand}><dt>Total</dt><dd>{prix(devis?.totalXof ?? affiche)}</dd></div>
+            <div><dt>Pièces</dt><dd>{montant(devis?.subtotalXof ?? affiche)}</dd></div>
+            {devis?.codeXof ? <div><dt>Code {devis.code}</dt><dd>moins {montant(devis.codeXof)}</dd></div> : null}
+            {devis?.pointsXof ? <div><dt>{devis.points} points</dt><dd>moins {montant(devis.pointsXof)}</dd></div> : null}
+            {devis?.zone ? <div><dt>Livraison</dt><dd>{devis.livraisonXof === null ? "à confirmer" : devis.livraisonXof === 0 ? "gratuit" : montant(devis.livraisonXof)}</dd></div> : null}
+            <div className={styles.grand}><dt>Total</dt><dd>{montant(devis?.totalXof ?? affiche)}</dd></div>
+            {devis && devis.devise !== "XOF" ? <div><dt>En FCFA</dt><dd>{prix(devis.totalXof)}</dd></div> : null}
           </dl>
+          {devis?.pays && regle ? <p className={styles.petit}>Prix pour ce pays : {nomDuPays(devis.pays)}.</p> : null}
 
           <label className="case"><input type="checkbox" checked={conditions} onChange={(e) => setConditions(e.target.checked)} /><span>J&apos;accepte les <a href="/pages/cgv" target="_blank" rel="noopener">conditions de vente</a></span></label>
           {erreur ? <p className="message message--erreur" role="alert">{erreur}</p> : null}

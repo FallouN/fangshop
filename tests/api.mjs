@@ -23,7 +23,18 @@ test("une commande passe, avec le message WhatsApp", async () => {
   assert.match(d.number, /^FANG-\d+$/);
   assert.match(decodeURIComponent(d.whatsappUrl), /Total : 160.000.FCFA/);
 });
+const depuis = (pays) => ({ "x-vercel-ip-country": pays });
+test("le prix suit le pays de connexion, ou le pays de livraison", async () => {
+  const devis = async (corps, pays) => (await poster("/api/devis", { lines: [piece], ...corps }, depuis(pays))).json();
+  assert.equal((await devis({}, "SN")).totalXof, 160000);
+  const fr = await devis({}, "FR"); assert.equal(fr.devise, "EUR"); assert.ok(fr.totalXof > 160000);
+  assert.equal((await devis({ pays: "SN", devise: "XOF", p_pays: "SN" }, "FR")).totalXof, fr.totalXof, "le navigateur ne choisit pas");
+  assert.equal((await devis({ zone: "international", destination: "FR" }, "SN")).totalXof, fr.totalXof);
+  const d = await (await poster("/api/commande", { ...commande, client: { ...client, telephone: "+33611223344" }, zone: "international", destination: "FR" }, depuis("SN"))).json();
+  assert.match(decodeURIComponent(d.whatsappUrl).replace(/\s/g, " "), /Total : 314 € sans la livraison, soit 205 970 FCFA/);
+});
 for (const [nom, corps] of [
+  ["livraison à l'étranger sans pays", { ...commande, zone: "international" }], ["livraison au Sénégal au tarif international", { ...commande, zone: "international", destination: "SN" }],
   ["sans conditions", { ...commande, conditions: false }], ["sans livraison", { ...commande, zone: undefined }], ["quantité négative", { ...commande, lines: [{ ...piece, qty: -1 }] }],
   ["panier vide", { ...commande, lines: [] }], ["pièce inconnue", { ...commande, lines: [{ ...piece, slug: "inconnue" }] }], ["points sans compte", { ...commande, points: 500 }],
   ["injection", { ...commande, lines: [{ ...piece, slug: "x'; drop table boutique_orders;--" }] }], ["corps illisible", "{"], ["corps énorme", "x".repeat(30000)],

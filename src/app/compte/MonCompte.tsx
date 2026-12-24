@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { photo, prix } from "@/lib/format";
+import { dansLaMonnaie } from "@/lib/prix";
 import { enOhaso } from "@/lib/ohaso";
 import { FicheMesures } from "@/components/FicheMesures";
 import { MOTIFS as VISITES, quand } from "@/lib/rdv";
@@ -16,7 +17,7 @@ type Compte = {
   nom: string; telephone: string | null; email: string | null; archetype: string | null; messages: boolean; code: string; parraine: boolean;
   points: number; pointsGagnes: number; avanceHeures: number; reglages: Record<string, number>;
   historique: { delta: number; motif: string; date: string }[];
-  commandes: { numero: string; statut: string; etape: Etape | null; pretLe: string | null; suivi: string; total: number; date: string; pieces: { titre: string; taille: string; qty: number; image: string | null }[] | null }[];
+  commandes: { numero: string; statut: string; etape: Etape | null; pretLe: string | null; suivi: string; devise: string | null; taux: number | null; total: number; date: string; pieces: { titre: string; taille: string; qty: number; image: string | null }[] | null }[];
   cartes: { numero: string; montant: number; prenom: string; statut: string }[];
   rdv: { code: string; motif: string; debut: string }[];
   mesures: Record<string, number> | null; mesuresDate: string | null;
@@ -105,7 +106,7 @@ export function MonCompte({ archetypes }: { archetypes: Arch[] }) {
                 <li key={o.numero}>
                   <div className={styles.vignettes}>{(o.pieces ?? []).slice(0, 3).map((p, i) => (p.image ? <Image key={i} src={photo(p.image)} alt="" width={64} height={96} sizes="64px" /> : null))}</div>
                   <div><b>{o.numero}</b><p>{(o.pieces ?? []).map((p) => `${p.qty > 1 ? `${p.qty} ` : ""}${p.titre}`).join(", ")}</p><p>{jour(o.date)}</p></div>
-                  <div><b>{prix(o.total)}</b><p>{ouEnEst(o.statut, o.etape)}</p><a href={`/suivi/${o.suivi}`} aria-label={`Suivre la commande ${o.numero}`}>Suivre</a></div>
+                  <div><b>{dansLaMonnaie(o.total, o.devise && o.taux ? { devise: o.devise, taux: o.taux } : null)}</b><p>{ouEnEst(o.statut, o.etape)}</p><a href={`/suivi/${o.suivi}`} aria-label={`Suivre la commande ${o.numero}`}>Suivre</a></div>
                 </li>
               ))}
             </ul>

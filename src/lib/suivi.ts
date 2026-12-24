@@ -1,7 +1,7 @@
 /** Le chemin d'une commande, dit au client avec les mêmes mots partout. */
 export type Etape = "coupe" | "couture" | "prete";
 export type Suivi = {
-  numero: string; statut: string; etape: Etape | null; dates: Record<string, string>; pretLe: string | null; date: string; zone: string | null;
+  numero: string; statut: string; etape: Etape | null; dates: Record<string, string>; pretLe: string | null; date: string; zone: string | null; devise: string | null; taux: number | null;
   total: number; recu: number; livraisonAFixer: boolean;
   pieces: { titre: string; taille: string; qty: number; tissu: string | null; image: string | null }[];
   retourJusque: string | null; retours: { genre: string; statut: string; reponse: string | null; date: string }[];

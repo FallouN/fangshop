@@ -172,3 +172,6 @@ section > .copier { background: var(--ombre); }
 .retourFiche :global(.champ) textarea { background-color: var(--nuit) !important; }
 .qr { display: grid; gap: 0.6rem; justify-items: start; }
 .qr svg { width: 11rem; height: 11rem; background: #fff; }
+.nompays { margin: 0 !important; font-size: 1.4rem !important; }
+.puce { min-height: 2.4rem; margin: 0 0.3rem 0.3rem 0; padding: 0 0.8rem; border: 0; background: var(--nuit); color: inherit; cursor: pointer; }
+.question .liste li { padding: 0.6rem 1rem; }

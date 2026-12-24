@@ -43,6 +43,7 @@ http.createServer(async (q, r) => {
     if (P.startsWith("/rest/v1/rpc/")) { const n = P.slice(13); const b = J(); const k = Object.keys(b); const v = k.map((x) => (b[x] !== null && typeof b[x] === "object" ? JSON.stringify(b[x]) : b[x])); const d = await comme(jwt, async (c) => (await c.query(`select ${id(n)}(${k.map((x, i) => `${id(x)} => $${i + 1}`).join(",")}) x`, v)).rows[0].x); return rep(200, JSON.stringify(d === "" ? null : d)); }
     if (P.startsWith("/rest/v1/")) {
       const t = `public.${id(P.slice(9))}`; const vals = []; const js = await enJson(P.slice(9)); const val = (k, v) => (js.has(k) && v !== null ? JSON.stringify(v) : v);
+      if (q.method === "GET") return rep(200, await comme(jwt, async (c) => { const tri = /^[a-z_]+$/.test(u.searchParams.get("order")?.split(".")[0] ?? "") ? ` order by ${u.searchParams.get("order").split(".")[0]}` : ""; return (await c.query(`select * from ${t}${filtres(u.searchParams, vals)}${tri}`, vals)).rows; }));
       await comme(jwt, async (c) => {
         const poser = (o) => Object.keys(o).map((k) => { vals.push(val(k, o[k])); return `$${vals.length}`; });
         if (q.method === "PATCH") { const o = J(); const s = Object.keys(o).map((k) => { vals.push(val(k, o[k])); return `${id(k)}=$${vals.length}`; }); await c.query(`update ${t} set ${s.join(",")}${filtres(u.searchParams, vals)}`, vals); }

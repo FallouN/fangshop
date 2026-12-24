@@ -13,6 +13,7 @@ import { Pieces } from "./Pieces";
 import { Chapitres } from "./Chapitres";
 import { Archetypes } from "./Archetypes";
 import { Vendre } from "./Vendre";
+import { PrixPays } from "./PrixPays";
 import { Calendrier } from "./Calendrier";
 import { Tissus } from "./Tissus";
 import { Textes } from "./Textes";
@@ -41,6 +42,7 @@ const ONGLETS: Onglet[] = [
   { id: "chapitres", label: "Chapitres", groupe: "Les pièces", roles: VENTE, Vue: Chapitres },
   { id: "archetypes", label: "Archétypes", groupe: "Les pièces", roles: VENTE, Vue: Archetypes },
   { id: "vendre", label: "Vendre", groupe: "Faire venir", roles: VENTE, Vue: Vendre },
+  { id: "prix", label: "Prix par pays", groupe: "Faire venir", roles: ADMIN, Vue: PrixPays },
   { id: "calendrier", label: "Calendrier", groupe: "Faire venir", roles: VENTE, Vue: Calendrier },
   { id: "pages", label: "Pages et journal", groupe: "Le site", roles: VENTE, Vue: Pages },
   { id: "textes", label: "Textes", groupe: "Le site", roles: ADMIN, Vue: Textes },

@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { photo, prix } from "@/lib/format";
+import { photo } from "@/lib/format";
 import { conseiller, type Mesures } from "@/lib/tailles";
 import { messageErreur } from "@/lib/erreurs";
 import { base, lireConnecte } from "@/lib/supabase/leger";
 import type { EtatStock, Piece } from "@/lib/types";
+import { Prix } from "./Prix";
 import { useCart } from "./CartProvider";
 import styles from "./Achat.module.css";
 
@@ -63,14 +64,14 @@ export function Achat({ piece, nom, acompte, mots, precommande, rdv }: { piece: 
 
   return (
     <div className={styles.achat}>
-      <p className={styles.prix}>{prix(v.priceXof)}</p>
+      <p className={styles.prix}><Prix xof={v.priceXof} /></p>
       {precommande ? <p className="message">Précommande. Elle part après l&apos;ouverture du chapitre, {precommande}.</p> : null}
 
       {piece.variants.length > 1 ? (
         <fieldset className={styles.choix}>
           <legend>Version</legend>
           {piece.variants.map((x) => (
-            <label key={x.label} data-large=""><input type="radio" name="version" checked={variante === x.label} onChange={() => { setVariante(x.label); setAjoute(false); }} /><span>{x.label}, {prix(x.priceXof)}</span></label>
+            <label key={x.label} data-large=""><input type="radio" name="version" checked={variante === x.label} onChange={() => { setVariante(x.label); setAjoute(false); }} /><span>{x.label}, <Prix xof={x.priceXof} /></span></label>
           ))}
         </fieldset>
       ) : null}

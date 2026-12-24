@@ -40,7 +40,7 @@ export type CommandeA = {
   id: string; number: string; status: string; subtotal_xof: number; discount_xof: number; shipping_xof: number; total_xof: number; promo_code: string | null; shipping_zone: string | null;
   shipping_address: { nom?: string; telephone?: string; ville?: string; adresse?: string } | null; payment_method: string | null; notes: string | null; source: string | null; created_at: string;
   client: string | null; telephone: string | null; mesures: Record<string, number> | null; paiements: Paiement[];
-  canal: "site" | "comptoir"; etape: Etape | null; pret_le: string | null; suivi_code: string; customer_id: string | null; retours: RetourA[];
+  canal: "site" | "comptoir"; etape: Etape | null; pret_le: string | null; suivi_code: string; customer_id: string | null; pays: string | null; devise: string | null; taux: number | null; retours: RetourA[];
   lignes: { titre: string; taille: string; qty: number; prix: number; surMesure: boolean; prenom: string | null; tissu: string | null; image: string | null }[];
 };
 export type RetourA = { id: string; genre: string; message: string; statut: string; reponse: string | null; created_at: string };

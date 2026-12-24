@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCatalogue } from "@/lib/catalogue";
-import { nomPiece, photo, prix } from "@/lib/format";
+import { dansLaMonnaie } from "@/lib/prix";
+import { nomPiece, photo } from "@/lib/format";
 import { chemin, GENRES, ouEnEst, REPONSES, type Suivi } from "@/lib/suivi";
 import { supabaseServeur } from "@/lib/supabase/server";
 import { DemandeRetour } from "./DemandeRetour";
@@ -41,7 +42,7 @@ export default async function PageSuivi({ params }: { params: Promise<{ code: st
         ))}</ol>
       )}
 
-      {reste > 0 ? <div className={styles.reste}><p>Il reste à payer</p><b>{prix(reste)}</b>{s.livraisonAFixer ? <p>sans la livraison, que l&apos;atelier te confirme.</p> : null}{textes.consigne_paiement ? <p>{textes.consigne_paiement}</p> : null}</div> : null}
+      {reste > 0 ? <div className={styles.reste}><p>Il reste à payer</p><b>{dansLaMonnaie(reste, s.devise && s.taux ? { devise: s.devise, taux: s.taux } : null)}</b>{s.livraisonAFixer ? <p>sans la livraison, que l&apos;atelier te confirme.</p> : null}{textes.consigne_paiement ? <p>{textes.consigne_paiement}</p> : null}</div> : null}
 
       <div className="rangee">
         <a className="bouton" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Bonjour FANG, c'est pour ma commande ${s.numero}.`)}`}>Écrire à l&apos;atelier</a>

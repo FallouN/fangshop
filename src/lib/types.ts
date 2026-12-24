@@ -1,3 +1,5 @@
+import type { RegleDePrix } from "./prix";
+
 export type EtatStock = "stock" | "dernieres" | "epuise";
 export type Variante = { label: string; priceXof: number; isDefault: boolean; stock: Record<string, EtatStock> };
 /** Mesures de la pièce elle même, en centimètres */
@@ -23,7 +25,7 @@ export type Page = { slug: string; genre: "page" | "journal"; titre: string; int
 export type Soutien = { total: number; mur: string[] } | null;
 export type Catalogue = {
   chapters: Chapitre[]; archetypes: Archetype[]; products: Piece[]; zones: Zone[];
-  textes: Record<string, string>; reglages: Record<string, number>; contenu: Record<string, unknown>; pages: Page[]; soutien: Soutien;
+  textes: Record<string, string>; reglages: Record<string, number>; contenu: Record<string, unknown>; pages: Page[]; soutien: Soutien; prixPays?: RegleDePrix[];
 };
 
 export const variantePrincipale = (p: Piece): Variante => p.variants.find((v) => v.isDefault) ?? p.variants[0];

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { encreSur, nomPiece, photo, prix } from "@/lib/format";
-import { estOuvert, variantePrincipale, type Archetype, type Chapitre, type Piece } from "@/lib/types";
+import { encreSur, nomPiece, photo } from "@/lib/format";
+import { estOuvert, type Archetype, type Chapitre, type Piece } from "@/lib/types";
 import { Achat, type MotsAchat } from "./Achat";
 import { Ohaso } from "./Ohaso";
 import { Partager } from "./Partager";
@@ -12,7 +12,7 @@ type Props = { piece: Piece; archetype?: Archetype; chapitre?: Chapitre; voisine
 
 export function FichePiece({ piece, archetype, chapitre, voisines, whatsapp, acompte, mots, rdv }: Props) {
   const { nom, note } = nomPiece(piece.name);
-  const question = encodeURIComponent(`Bonjour FANG, j'ai une question sur ${nom} (${prix(variantePrincipale(piece).priceXof)}).`);
+  const question = encodeURIComponent(`Bonjour FANG, j'ai une question sur ${nom}.`);
   const attente = chapitre && !estOuvert(chapitre) ? `le ${new Date(chapitre.opensAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Dakar" })}` : null;
   const couleur = chapitre?.couleur ?? "#93c5ce";
   return (

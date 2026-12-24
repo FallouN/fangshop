@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nomPiece, photo, prix } from "@/lib/format";
+import { nomPiece, photo } from "@/lib/format";
 import { variantePrincipale, type Piece } from "@/lib/types";
+import { Prix } from "./Prix";
 import styles from "./PieceCarte.module.css";
 
 /** Une pièce dans une liste. Détourée, elle est posée sur son nom écrit en Ohaso et la photo portée vient au survol. Sinon, la photo portée, puis un autre angle. Ni cadre ni ombre, la photo fait le travail. */
@@ -20,7 +21,7 @@ export function PieceCarte({ piece, sousTitre, sizes = "(max-width: 860px) 50vw,
       </span>
       <span className={styles.texte}>
         <strong>{nom}</strong>
-        <span>{epuisee ? "Épuisée" : piece.variants.length > 1 ? `Dès ${prix(Math.min(...piece.variants.map((x) => x.priceXof)))}` : prix(v.priceXof)}</span>
+        <span>{epuisee ? "Épuisée" : piece.variants.length > 1 ? <>Dès <Prix xof={Math.min(...piece.variants.map((x) => x.priceXof))} /></> : <Prix xof={v.priceXof} />}</span>
         {detail ? <em>{detail}</em> : null}
       </span>
     </Link>

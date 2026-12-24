@@ -24,7 +24,7 @@ async function charger(): Promise<Catalogue> {
 }
 
 export const ETIQUETTE = "catalogue";
-const charge = unstable_cache(charger, ["catalogue-v3"], { revalidate: 60, tags: [ETIQUETTE] });
+const charge = unstable_cache(charger, ["catalogue-v4"], { revalidate: 60, tags: [ETIQUETTE] });
 
 export async function getCatalogue() {
   const c = await charge();
@@ -35,6 +35,7 @@ export async function getCatalogue() {
     ...c,
     ...lireContenu(c.contenu),
     products,
+    prixPays: c.prixPays ?? [],
     t: (cle: string) => lireTexte(c.contenu, cle),
     archetypeDe: (p: Piece): Archetype | undefined => c.archetypes.find((a) => a.slug === p.archetypeSlug),
     whatsapp: (c.textes.whatsapp ?? "").replace(/\D/g, "") || "221773063356",

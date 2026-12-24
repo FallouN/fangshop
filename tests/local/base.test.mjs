@@ -273,4 +273,22 @@ test("mesures prises à la boutique, puis réunies avec le compte", async () => 
   assert.equal(await one(M, "aal2", "select boutique_reunir($1,$2)", [compte, id]), ""); assert.equal((await one(B, "aal1", "select boutique_mon_compte()")).mesures.poignet, 16);
   const t = await one(A, "aal2", "select boutique_tableau()"); assert.equal(t.comptoirMois, 130000); assert.equal(t.rdvJour >= 0, true);
 });
+test("prix par pays : la base calcule, seul l'admin règle, le site affiche la même chose", async () => {
+  const { prixDuPays } = await import("../../src/lib/prix.ts");
+  const D = (pays) => one(null, "", "select boutique_devis($1::jsonb,null,null,0,$2)", [L({ qty: 2 }), pays]);
+  assert.equal((await D(null)).totalXof, 320000); assert.equal((await D("SN")).devise, "XOF");
+  const fr = await D("FR"); assert.equal(fr.devise, "EUR"); assert.equal(fr.lines[0].unitPriceXof, Math.round(314 * 655.957)); assert.equal(fr.totalXof, 2 * fr.lines[0].unitPriceXof);
+  for (const [qui, aal] of [[null, ""], [B, "aal2"], [M, "aal2"], [A, "aal1"]]) assert.match(String(await as(qui, aal, "insert into boutique_prix_pays(nom,pays) values ('Mali','{ML}')")), /ERR/);
+  for (const x of ["('Sénégal','{SN}','XOF',1)", "('Faux','{fr}','EUR',655.957)", "('Euro','{BE}','EUR',600)", "('Deux','{}','EUR',655.957)"]) assert.match(String(await as(A, "aal2", `insert into boutique_prix_pays(nom,pays,devise,taux) values ${x}`)), /ERR/, x);
+  await as(A, "aal2", "insert into boutique_prix_pays(nom,pays,devise,taux,mode,valeur,arrondi) values ('Mali','{ML,CI}','XOF',1,'montant',5000,500),('USA','{US}','USD',600,'pourcent',25,5)");
+  assert.equal((await D("ML")).lines[0].unitPriceXof, 165000); assert.equal((await D("CI")).devise, "XOF"); assert.equal((await D("US")).lines[0].unitPriceXof, 335 * 600);
+  assert.equal((await one(null, "", "select boutique_catalogue()")).prixPays.at(-1).pays.length, 0);
+  const regles = (await c.query("select * from boutique_prix_pays")).rows.map((r) => ({ ...r, taux: +r.taux, valeur: +r.valeur, arrondi: +r.arrondi })); let n = 0;
+  for (const r of regles) for (const { p, xof } of (await c.query("select boutique_prix_pour(x, r) p, x xof from boutique_prix_pays r, generate_series(500, 400000, 1500) x where r.id=$1", [r.id])).rows) { assert.equal(prixDuPays(xof, r), p, `${r.nom} ${xof}`); n++; }
+  assert.ok(n > 700);
+  const o = await one(null, "", "select boutique_passer_commande($1::jsonb,$2::jsonb,true,0,'international',null,null,'FR')", [L(), cl({ telephone: "+33 6 11 22 33 44" })]); assert.equal(o.totalXof, fr.lines[0].unitPriceXof);
+  assert.match(await one(null, "", "select boutique_passer_commande($1::jsonb,$2::jsonb,true,0,'international',null,null,'SN')", [L(), cl()]), /pays de livraison/);
+  assert.equal((await one(null, "", "select boutique_suivi($1)", [o.suivi])).devise, "EUR"); assert.equal((await one(A, "aal2", "select boutique_commandes()")).commandes.find((x) => x.number === o.number).pays, "FR");
+  await as(A, "aal2", "update boutique_prix_pays set actif=false"); assert.equal((await D("FR")).totalXof, 320000);
+});
 test.after(() => c.end());

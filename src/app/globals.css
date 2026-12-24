@@ -58,6 +58,8 @@ a.cache:focus { position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem; width:
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
 
+[data-prix="attente"] { visibility: hidden; }
+
 .annonce { padding: 0.6rem var(--pad); background: var(--braise); color: var(--nuit); font-weight: 600; text-align: center; }
 main { min-height: 70vh; }
 

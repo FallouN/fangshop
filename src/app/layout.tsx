@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Tete } from "@/components/Tete";
 import { Pied } from "@/components/Pied";
 import { CartProvider } from "@/components/CartProvider";
+import { PrixProvider } from "@/components/Prix";
 import { Passage } from "@/components/Passage";
 import { Source } from "@/components/Source";
 import { getCatalogue } from "@/lib/catalogue";
@@ -30,7 +31,7 @@ export async function generateViewport(): Promise<Viewport> {
 export const revalidate = 60;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const { chapters, textes, whatsapp, menu, couleurs, pages, soutien, t } = await getCatalogue();
+  const { chapters, textes, whatsapp, menu, couleurs, pages, soutien, prixPays, t } = await getCatalogue();
   const ou = { chapitre: chapters.find((c) => c.isCurrent)?.slug ?? null, whatsapp };
   const pied = menu.pied.map((g) => ({ titre: g.titre, liens: resoudre(g.liens, ou) }));
   if (pied[0] && pages.some((p) => p.genre === "journal")) pied[0].liens.push({ label: "Le journal", href: "/journal" });
@@ -46,6 +47,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         <a href="#contenu" className="cache">Aller au contenu</a>
+        <noscript><style>{`[data-prix]{visibility:visible!important}`}</style></noscript>
+        <PrixProvider regles={prixPays}>
         <CartProvider>
           <Passage>
             {textes.annonce ? <p className="annonce">{textes.annonce}</p> : null}
@@ -55,6 +58,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Source />
           </Passage>
         </CartProvider>
+        </PrixProvider>
       </body>
     </html>
   );
